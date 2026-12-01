@@ -4,7 +4,7 @@ Jacob Hollenbeck
 
 November 30, 2026
 
-Companion to [The Linearization Boundary](linearization-boundary-paper.md). Unqualified theorem and section numbers refer to this note. References to the expanded theory paper are marked `tower-paper`.
+Companion to [The Linearization Boundary](linearization-boundary-paper.md). Theorem and section numbers without a document name refer to that paper.
 
 ## Summary
 
@@ -12,7 +12,7 @@ The prime 109 is the running example of the main paper and of the program behind
 
 ## 1. Why a Separate Note
 
-The odd-prime congruence and return-fidelity results in Sections 2–3 of the main paper apply at every odd prime. The expanded tower theorem likewise applies at every odd prime and uses the period data $h$, $k$ and the reduction type. The prime 109 serves as a worked example, including for the count of hidden two-dimensional sectors in the expanded paper. It is the smallest prime at which several independently useful properties coincide. This note gives the evidence for that choice and the precise sense in which 109 is distinguished. [Main paper, Section 5.1](linearization-boundary-paper.md#51-the-golden-return-orbit) · [`tower-paper`, Theorem 4.1](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/linearization-boundary-paper.md#4-the-tower-theorem)
+Every theorem in Sections 2–4 of the main paper holds at every odd prime, and Theorem 4.1 depends on the prime only through the period data $h$, $k$ and the type. Nothing there requires 109. Yet the computations, the counts of hidden two-dimensional sectors and the examples are all at 109, and a reader is entitled to ask whether the prime was chosen because something special happens there. Two answers are possible. One is numerology, in which 109 is claimed to carry structure that other primes lack. The other is that 109 is a convenient example, the smallest prime at which several independently useful properties coincide. This note gives the evidence for the second answer and the precise sense in which 109 is distinguished.
 
 ## 2. Definitions
 
@@ -46,29 +46,29 @@ The name records that the traits are independently motivated and that the intere
 
 *Proof.* $g$ is primitive if and only if $g^{(p-1)/q}\ne1$ for each prime $q\mid p-1$, and here $q\in\{2,3\}$. $\square$
 
-**Lemma 3.4 (What T1 and T2 give the golden matrix).** If T2 holds, then $C$ is a split element at $p$ with $h_p=(p-1)/2$, which is even by Lemma 3.1. Its half-period satisfies $C^{(p-1)/4\cdot p^{\max(0,e-k)}}\equiv-I\pmod{p^e}$ at every level, with Weil lift a phase times spatial parity. At $e=k+1$ it carries $p^{e-k}-1=p-1$ hidden eigenvalue pairs of multiplicity $(p-1)p^{k-1}/h_p=2p^{k-1}$. When $k=1$ this is $2(p-1)$ hidden two-dimensional sectors at $p^2$. [Main paper, Proposition 3.4](linearization-boundary-paper.md#32-principal-returns) · [`tower-paper`, Theorem 4.6(4)](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/linearization-boundary-paper.md#42-hidden-two-dimensional-sectors)
+**Lemma 3.4 (What T1 and T2 give the golden matrix).** If T2 holds, then $C$ is a split element at $p$ with $h_p=(p-1)/2$, which is even by Lemma 3.1. Its half-period satisfies $C^{(p-1)/4\cdot p^{\max(0,e-k)}}\equiv-I\pmod{p^e}$ at every level, with Weil lift a phase times spatial parity (Theorem 3.6), and at $e=k+1$ it carries $p^{e-k}-1=p-1$ hidden eigenvalue pairs of multiplicity $(p-1)p^{k-1}/h_p=2p^{k-1}$ (Theorem 4.6(4)). When $k=1$ this is $2(p-1)$ hidden two-dimensional sectors at $p^2$.
 
-*Proof.* The eigenvalues of $C$ modulo $p$ are the squares of the golden roots, each of order $(p-1)/2$ when the roots are primitive. Apply the main paper’s half-period identity and the expanded paper’s sector count with this $h$. $\square$
+*Proof.* The eigenvalues of $C$ modulo $p$ are the squares of the golden roots, each of order $(p-1)/2$ when the roots are primitive. The rest is Theorems 3.6 and 4.6 with this $h$. $\square$
 
-At 109 this gives $h=54$, the half-period $C^{27\cdot109^{e-1}}\equiv-I$, and $216$ hidden two-dimensional sectors at $109^2$. The Fibonacci matrix formula gives the threshold $k_p=v_p(F_{2h_p})$, which is $1$ unless $p$ is a Wall–Sun–Sun prime; none is known. [Main paper, Section 5.1](linearization-boundary-paper.md#51-the-golden-return-orbit) · [`tower-paper`, Section 6.1](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/linearization-boundary-paper.md#61-the-golden-return-orbit)
+At 109 this gives $h=54$, the half-period $C^{27\cdot109^{e-1}}\equiv-I$, and $216$ hidden two-dimensional sectors at $109^2$, the numbers quoted in Section 6.1 of the main paper. The threshold is $k_p=v_p(F_{2h_p})$ (Section 6.1), which is $1$ unless $p$ is a Wall–Sun–Sun prime; none is known.
 
 ## 4. What Each Trait Does in the Main Paper
 
-The traits decide which optional features the running example exhibits. The tower theorem applies at every odd prime. [`tower-paper`, Theorem 4.1](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/linearization-boundary-paper.md#4-the-tower-theorem)
+The traits do not make the tower theorem true; Theorem 4.1 holds at every odd prime. They decide which optional features the running example exhibits.
 
 | Trait | Where it is used | What happens without it |
 |---|---|---|
-| T1 | Regime I over $\mathbb F_p$ needs $\zeta_4\in\mathbb F_p$, and the copy-recovery law has $\varepsilon=1$. Reversors of null elements exist modulo $p^e$ only when $p\equiv1\pmod4$. Section 8 collects the number theory that T1 gives by itself. [Main paper, Theorem 4.2](linearization-boundary-paper.md#41-the-polarization-map) · [Main paper, Corollary 3.6](linearization-boundary-paper.md#33-top-digit-return-family-and-copy-recovery) · [`tower-paper`, Theorem 4.6(1)](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/linearization-boundary-paper.md#42-hidden-two-dimensional-sectors) | $\mathbb F_p$ has no $\zeta_4$ for the ordinary two-copy construction, while $u^2+v^2$ is still surjective and the copy-recovery law applies with $\varepsilon=-1$ ($P_2=0.9415$ at $p=7$) |
+| T1 | Regime I of Theorem 5.2 over $\mathbb F_p$ needs $\zeta_4\in\mathbb F_p$; Corollary 3.9 has $\epsilon_p=1$; reversors of null elements exist modulo $p^e$ only when $p\equiv1\pmod4$ (Theorem 4.6(1)); Section 8 collects the number theory that T1 gives by itself | the ordinary two-copy construction of Theorem 5.2 has no $\zeta_4$ in $\mathbb F_p$, though $u^2+v^2$ is still surjective and Corollary 3.9 still applies, with $\epsilon_p=-1$ ($P_2=0.9415$ at $p=7$) |
 | T2 | the golden matrix has the longest possible split period $(p-1)/2$, which is even, so $-I$ is a power of $C$ (Lemma 3.4) | the period is a proper divisor, and it may be odd, in which case there is no half-period identity and half as many pairs of sectors |
 | T3 | every split period divides $2^a3^b$, so all cyclic subgroups of the reduction have orders built from 2s and 3s | none of the theorems changes; the lattice of divisors of the period is different |
 | T4 | the base-6 digit arithmetic in *109 and a Mathematics of Hidden Information* | not used in the main paper |
 | T5 | the $K$-theory side of the program | not used in the main paper |
 
-T1–T3 are the structural traits for the main paper's examples, and T4 and T5 connect the same prime to other parts of the program. At every prime $p\ge5$, the split, null, and non-split types attain periods $p-1$, $p$ (and $2p$), and $p+1$, respectively. At 109 the split period, the positive null period, and the non-split period are 108, 109, and 110. [Main paper, Proposition 3.4](linearization-boundary-paper.md#32-principal-returns) · [`tower-paper`, Theorem 3.5](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/linearization-boundary-paper.md#33-reduction-types-and-the-half-period-identity)
+So T1–T3 are the structural traits for the main paper's examples, and T4 and T5 connect the same prime to other parts of the program. Note one correction to earlier drafts: the three reduction types do not depend on T3. They exist at every prime $p\ge5$, with maximal lengths $p-1$, $p$ (and $2p$), and $p+1$ (Theorem 3.5). At 109 these are 108, 109 and 110.
 
 ## 5. Results of the Search
 
-The search script tests every prime below $10^6$ and every prime $2^a3^b+1$ with $a\ge2$, $b\ge1$ below $10^{60}$, in exact integer arithmetic. Primitivity uses the standard test with $p-1$ factored, so every reported member of the structural family is certified prime by a golden root of full order (a Lucas certificate). [Search script](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/confluence_prime_search.py)
+The [search script](verification/confluence_prime_search.py) tests every prime below $10^6$ and every prime $2^a3^b+1$ with $a\ge2$, $b\ge1$ below $10^{60}$, in exact integer arithmetic. Primitivity uses the standard test with $p-1$ factored, so every reported member of the structural family is certified prime by a golden root of full order (a Lucas certificate).
 
 | Condition | Primes below $10^6$ | Smallest | Pierpont primes below $10^{60}$ |
 |---|---|---|---|
@@ -83,7 +83,7 @@ The search script tests every prime below $10^6$ and every prime $2^a3^b+1$ with
 
 The search scans from 7, so its output counts 39,174 primes with T1; with 5 the count is 39,175. The primes below 400 with T2 are 41, 61, 109, 149, 241, 269 and 389. Without T3, the smallest primes with T1 and T2 are 41 and 61, where the golden periods are 20 and 30, both even, so these primes also have an even period, as 109 does. T3 is what puts 109 first, and it is a choice.
 
-The script computes the following golden-matrix data for the first members. [Golden clock check](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/confluence_clock_data.py)
+The golden-matrix data at the first members, computed by [confluence_clock_data.py](verification/confluence_clock_data.py):
 
 | $p$ | $p-1$ | $h_p$ | $k_p$ | golden roots | order of 6 |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ The script computes the following golden-matrix data for the first members. [Gol
 
 At every row the golden matrix is split with $h_p=(p-1)/2$, $C^{h_p/2}\equiv-I$, and $2(p-1)$ hidden two-dimensional sectors at $p^2$. Among the family rows, 6 is primitive only at 109.
 
-**Growth.** Every family member is a Pierpont prime. The growth script lists every prime $2^a3^b+1$ with $a\ge2$, $b\ge1$ below $10^{150}$ and splits T2 into its conditions using Lemmas 3.2 and 3.3. [Growth script](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/confluence_family_growth.py)
+**Growth.** Every family member is a Pierpont prime. The [growth script](verification/confluence_family_growth.py) lists every prime $2^a3^b+1$ with $a\ge2$, $b\ge1$ below $10^{150}$ and splits T2 into its conditions using Lemmas 3.2 and 3.3.
 
 | Measured below $10^{150}$ | Count | Fraction | Naive expectation |
 |---|---|---|---|
@@ -139,8 +139,8 @@ Several observations made at 109 turn out to hold at every prime or to follow fr
 
 - *The cyclotomic orbit.* The 36 roots of $\Phi_{108}$ modulo 109 are the 36 primitive roots of $\mathbb F_{109}$. With conductor $p-1$ in place of 108 this holds at every prime, since the roots of $\Phi_{p-1}$ in $\mathbb F_p$ are by definition the elements of order $p-1$; the search checks it at all 77 primes below 400. With the conductor fixed at 108 it holds only when $q-1=108$.
 - *One cyclic orbit for the golden root and the radix.* $11\equiv6^{83}\pmod{109}$ places a golden root in the cyclic orbit of 6. This holds at every prime where 6 is primitive, so it is covered by T4.
-- *Generation.* The two golden reductions of the binary icosahedral group generate $\mathrm{SL}_2(\mathbb Z/109^e)$ for every $e$ (*Golden-clock fidelity and $\mathrm{SL}_2$ generation at 109*, Theorem 5.9). By Serre's lifting lemma this reduces to generation modulo $p$, which the proof note checks also at $p=29,41,61,89,101$ (Section 5.5 of that note). Only the explicit unipotent witness of trace 2 is particular to 109.
-- *Blind censuses.* A rarity-weighted census of 79 frozen arithmetic properties ranked 109 fifteenth of 664,576 primes, behind 37 and 73 under every score (*Why 109 Keeps Turning Up*, November 26, 2026), and a panel of 17 physical-style tests singled it out in none (*Depth Five and Beyond in the Digit Tower*, November 27, 2026). 109 wins only on scores built from the arithmetic the criterion already names, which is what a confluence of chosen traits predicts and what a distinguished prime would not.
+- *Generation.* The two golden reductions of the binary icosahedral group generate $\mathrm{SL}_2(\mathbb Z/109^e)$ for every $e$ (*Golden-clock fidelity and $\mathrm{SL}_2$ generation at 109*, Theorem 5.9). By Serre's lifting lemma this reduces to generation modulo $p$, which the proof note checks also at $p=29,41,61,89,101$ (§5.5). Only the explicit unipotent witness of trace 2 is particular to 109.
+- *Blind censuses.* A rarity-weighted census of 79 frozen arithmetic properties ranked 109 fifteenth of 664,576 primes, behind 37 and 73 under every score (why 109 keeps turning up), and a panel of 17 physical-style tests singled it out in none (depth five and beyond). 109 wins only on scores built from the arithmetic the criterion already names, which is what a confluence of chosen traits predicts and what a distinguished prime would not.
 
 ## 8. Gaussian Shells under Trait T1
 
@@ -151,11 +151,9 @@ T1 says that $p\equiv1\pmod4$, which is the condition that $p$ splits in the Gau
 *Proof.* $\mathbb Z[i]$ is Euclidean for $N$, hence a unique factorization domain. (a) The group $\mathbb F_p^\times$ is cyclic of order divisible by 4, so there is an integer $\iota_0$ with $\iota_0^2\equiv-1\pmod p$. Then $p\mid(\iota_0+i)(\iota_0-i)=\iota_0^2+1$, but $p$ divides neither factor in $\mathbb Z[i]$, since the quotient by $p$ has imaginary part $\pm1/p$. So $p$ is not prime, and $p=\alpha\beta$ with neither factor a unit. From $p^2=N(\alpha)N(\beta)$ we get $N(\alpha)=p$. An element whose norm is a rational prime is prime, since a proper factorization would contain a factor of norm 1. Put $\varpi=\alpha$; then $\bar\varpi$ is also prime and $\varpi\bar\varpi=p$. If $\bar\varpi=uJ$ for a unit $u$, then $u=1$ gives $b=0$, $u=-1$ gives $a=0$, and $u=\pm i$ gives $a=\pm b$, so $p=2a^2$. None of these is possible for an odd prime. (b) If $p=\alpha\beta$ with non-units, then $N(\alpha)=p=a^2+b^2$, which is impossible because squares are $0$ or $1$ modulo 4. So $p$ is prime, the only prime factor of $m+ni$ when its norm is $p^\ell$, and $m+ni=u\,p^j$ with $2j=\ell$. $\square$
 
 **Theorem 8.2 (The shell).** Let $p\equiv1\pmod4$ with $p=\varpi\bar\varpi$ as in Lemma 8.1. For $\ell\ge0$, the integer solutions of $m^2+n^2=p^\ell$ are exactly
-
 $$
 m+ni=u\,\varpi^a\bar\varpi^{\,\ell-a},\qquad u\in\{1,-1,i,-i\},\quad 0\le a\le \ell,
 $$
-
 and these $4(\ell+1)$ Gaussian integers are pairwise distinct.
 
 *Proof.* Put $z=m+ni$, so $N(z)=p^\ell$. Every prime factor of $z$ divides $z\bar z=p^\ell$, hence divides $p=\varpi\bar\varpi$, hence is associate to $\varpi$ or to $\bar\varpi$. So $z=u\varpi^a\bar\varpi^{\,b}$ with $N(z)=p^{a+b}$, which forces $a+b=\ell$. Conversely each such element has norm $p^\ell$. Since $\varpi$ and $\bar\varpi$ are non-associate primes, unique factorization determines $u$, $a$ and $b$ from $z$. $\square$
@@ -169,12 +167,10 @@ At 109, take $\varpi=3+10i$. For $\ell=1$ the eight points are $(\pm3,\pm10)$ an
 *Proof.* We have $\mathrm{ev}_\iota(\varpi)\mathrm{ev}_\iota(\bar\varpi)=p$, so exactly one of the two factors has valuation 1 and the other is a unit. Since $\mathrm{ev}_{-\iota}(\varpi)=\mathrm{ev}_\iota(\bar\varpi)$, exactly one of $\mathrm{ev}_{\pm\iota}$ sends $\varpi$ to valuation 1, and we call it $\mathrm{ev}$. Then $v(\mathrm{ev}(z))=a\cdot1+(\ell-a)\cdot0$. The values $\mathrm{ev}(u)\in\{\pm1,\pm\iota\}$ are pairwise incongruent modulo $p$ because $p$ is odd and $\iota^2=-1$, so $\iota\not\equiv\pm1$. $\square$
 
 **Theorem 8.4 (Ranks along one line and two lines).** Let $S_\ell$ be the set of $4(\ell+1)$ points of Theorem 8.2, let $e\ge1$, and let $\iota_e\in\mathbb Z$ represent $\mathrm{ev}(i)$ modulo $p^e$. For $c\in\mathbb C^{S_\ell}$ put $f_c(q)=\sum_{s\in S_\ell}c_s\,e^{2\pi i\,s\cdot q}$ on $\mathbb R^2/\mathbb Z^2$, and consider the two cyclic lines $q_j=j(1,\iota_e)/p^e$ and $q_j'=j(1,-\iota_e)/p^e$, for $j\in\mathbb Z/p^e$. Let $K_e$ be the space of $c$ with $f_c(q_j)=0$ for all $j$, and $K_e'$ the space with $f_c(q_j)=f_c(q'_j)=0$ for all $j$. Then
-
 $$
 \dim K_e=\max\{4\max(\ell-e+1,0)-1,\,0\},\qquad
 \dim K_e'=\max\{4\max(\ell-2e+1,0)-1,\,0\}.
 $$
-
 The rank of the sampling map is $4(\ell+1)$ minus the dimension. In particular one line resolves the whole shell if and only if $e\ge \ell+1$, and two lines do so if and only if $2e\ge \ell+1$.
 
 *Proof.* For $s=(m,n)$ identified with $z=m+ni$ we have $s\cdot q_j=j(m+n\iota_e)/p^e$, so $f_c(q_j)=\sum_rT(c)_r\,e^{2\pi i\,rj/p^e}$ where $T(c)_r=\sum_{s:\,\beta(s)=r}c_s$ (we call a point $s\in S_\ell$ a mode of $f_c$, and the residue $r$ its frequency bin) and $\beta(z)=\mathrm{ev}(z)\bmod p^e$. The discrete Fourier transform on $\mathbb Z/p^e$ is invertible, so $K_e=\ker T$. Write $z=u\varpi^a\bar\varpi^{\,\ell-a}$. By Lemma 8.3, if $a\ge e$ then $\beta(z)=0$. If $a<e$, then $\beta(z)\ne0$, and two such modes with the same $\beta$ have the same $a$, because $v(\mathrm{ev}(z))=a$ is determined by the class modulo $p^e$. Then $\mathrm{ev}(u)w\equiv\mathrm{ev}(u')w\pmod{p^e}$ with $w=\mathrm{ev}(\varpi)^a\mathrm{ev}(\bar\varpi)^{\ell-a}$ of valuation $a<e$, so $\mathrm{ev}(u)\equiv\mathrm{ev}(u')\pmod p$ and $u=u'$. Thus each mode with $a<e$ has its own frequency bin, and all $4\max(\ell-e+1,0)$ modes with $a\ge e$ share the bin 0. Hence $\ker T=\{c:\ c_s=0\text{ for }a<e,\ \sum_{a\ge e}c_s=0\}$, of dimension $\max(m_0-1,0)$ with $m_0=4\max(\ell-e+1,0)$.
@@ -188,11 +184,9 @@ At 109 with $\ell=2$ (twelve modes) the ranks are $5,9,12$ for one line at $e=1,
 **Lemma 8.5 (The Jacobi sum).** (a) $\mathcal J_\chi\bar{\mathcal J}_\chi=p$, so $\mathcal J_\chi$ is a Gaussian prime of norm $p$. (b) Under the map $\overline{\mathrm{ev}}\colon\mathbb Z[i]\to\mathbb F_p$, $i\mapsto g^{(p-1)/4}$, we have $\overline{\mathrm{ev}}(\mathcal J_\chi)=0$. So the adapted root of Lemma 8.3 for $\varpi=\mathcal J_\chi$ satisfies $\iota\equiv g^{(p-1)/4}\pmod p$. (c) $\mathcal J(\chi,\eta)=\eta(2)\mathcal J_\chi$.
 
 *Proof.* (a) Let $\zeta=e^{2\pi i/p}$ and $G(\psi)=\sum_x\psi(x)\zeta^x$ for a nontrivial character $\psi$. First, $|G(\psi)|^2=p$: writing $x=ty$,
-
 $$
 G(\psi)\overline{G(\psi)}=\sum_{t\ne0}\psi(t)\sum_{y\ne0}\zeta^{y(t-1)}=(p-1)-\sum_{t\ne0,1}\psi(t)=(p-1)+1=p,
 $$
-
 because $\sum_{t\ne0,1}\psi(t)=-\psi(1)=-1$.
 Second, if $\psi_1\psi_2$ is nontrivial then $G(\psi_1)G(\psi_2)=\mathcal J(\psi_1,\psi_2)\,G(\psi_1\psi_2)$: group the terms of $\sum_{x,y}\psi_1(x)\psi_2(y)\zeta^{x+y}$ by $s=x+y$. For $s\ne0$ write $x=su$, $y=s(1-u)$, which gives $\psi_1\psi_2(s)\zeta^s\psi_1(u)\psi_2(1-u)$. For $s=0$ the terms sum to $\psi_2(-1)\sum_x\psi_1\psi_2(x)=0$. Applying this with $\psi_1=\psi_2=\chi$ gives $G(\chi)^2=\mathcal J_\chi G(\eta)$, so $|\mathcal J_\chi|^2=p^2/p=p$.
 
@@ -203,30 +197,26 @@ Second, if $\psi_1\psi_2$ is nontrivial then $G(\psi_1)G(\psi_2)=\mathcal J(\psi
 Part (a) is Ireland and Rosen, Chapter 8, and it gives another proof that $p$ is a sum of two squares for $p\equiv1\pmod4$. The Jacobi sum is a particular associate of $\varpi$ or $\bar\varpi$ fixed by the choice of $\chi$, and it is classical (Ireland and Rosen, Chapter 9) that $-\chi(-1)\mathcal J_\chi$ is the primary associate, congruent to $1$ modulo $2+2i$.
 
 **Theorem 8.6 (A character sum with Gaussian value).** For $p\equiv1\pmod4$,
-
 $$
 \sum_{x\in\mathbb F_p}\eta(x^3-9x)=2\,\eta(6)\operatorname{Re}\mathcal J_\chi .
 $$
-
 Equivalently, the curve $E\colon y^2=x^3-9x$ has $\#E(\mathbb F_p)=p+1+2\eta(6)\operatorname{Re}\mathcal J_\chi$ points including the point at infinity, and its Frobenius trace is $a_p=p+1-\#E(\mathbb F_p)=-2\eta(6)\operatorname{Re}\mathcal J_\chi$, with $a_p^2-4p=-4(\operatorname{Im}\mathcal J_\chi)^2$.
 
 *Proof.* Since $p\ge5$, substitute $x=3z$: $x^3-9x=27z(z^2-1)$ and $\eta(27)=\eta(3)$. Because $\eta(-1)=1$, the sum is $\eta(3)\sum_z\eta(z)\eta(1-z^2)$, and the term $z=0$ vanishes. For $z\ne0$ put $w=z^2$. Then $\eta(z)=\chi(z)^2=\chi(w)$, and each nonzero $w$ has $1+\eta(w)$ square roots $z$. So
-
 $$
 \sum_z\eta(z)\eta(1-z^2)=\sum_{w\ne0}(1+\eta(w))\chi(w)\eta(1-w)=\mathcal J(\chi,\eta)+\mathcal J(\bar\chi,\eta),
 $$
-
 using $\eta\chi=\chi^3=\bar\chi$. As $\eta$ is real, $\mathcal J(\bar\chi,\eta)=\overline{\mathcal J(\chi,\eta)}$, so the sum is $2\operatorname{Re}\mathcal J(\chi,\eta)=2\eta(2)\operatorname{Re}\mathcal J_\chi$ by Lemma 8.5(c). Multiplying by $\eta(3)$ gives the formula. The point count is $1+\sum_x(1+\eta(x^3-9x))$, and the last claim is $a_p^2-4p=4(\operatorname{Re}\mathcal J_\chi)^2-4\mathcal J_\chi\bar{\mathcal J}_\chi$. $\square$
 
 **Corollary 8.7 (Overlap of two character functions).** Let $u,v\in\mathbb C^{\mathbb F_p}$ be $u(a)=\chi(a)/\sqrt{p-1}$ and $v(a)=\overline{\chi(1-a)}/\sqrt{p-1}$. They are unit vectors, and $\langle v,u\rangle=\sum_a\overline{v(a)}u(a)=\mathcal J_\chi/(p-1)$, so $|\langle v,u\rangle|=\sqrt p/(p-1)$.
 
 *Proof.* $\sum_a|\chi(a)|^2=p-1$, and likewise for $v$, since $\chi$ vanishes only at 0 and $\chi(1-a)$ only at $a=1$. The inner product is $(p-1)^{-1}\sum_a\chi(1-a)\chi(a)=\mathcal J_\chi/(p-1)$, and $|\mathcal J_\chi|=\sqrt p$ by Lemma 8.5(a). $\square$
 
-**The numbers at 109.** Take $g=11$, a golden root, so $\chi(11)=i$. Direct summation gives $\mathcal J_\chi=3+10i$, with $3^2+10^2=109$. The prime $109\equiv5\pmod8$ has $\eta(2)=-1$, and $\eta(3)=\left(\tfrac{109}3\right)=1$, so $\eta(6)=-1$. Theorem 8.6 gives $a_{109}=-2(-1)(3)=6$, so $\#E(\mathbb F_{109})=104$ and $X^2-6X+109=(X-\mathcal J_\chi)(X-\bar{\mathcal J}_\chi)$. The element $g^{27}=11^{27}\equiv76\pmod{109}$ is the root in Lemma 8.5(b): $3+10\cdot76=763=7\cdot109$. Under the opposite root $i\mapsto33=-76$ the Jacobi sum goes to $3+330\equiv6$ and its conjugate to $3-330\equiv0$. The overlap in Corollary 8.7 has modulus $\sqrt{109}/108\approx0.0967$. The value $a_{109}=6$ equals the base-6 radix of T4. We have no explanation for this and nothing relies on it. The script [gaussian_shell_check.py](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/gaussian_shell_check.py) checks every statement of this section, by brute-force enumeration of shells, by incidence and Fourier sampling matrices for the ranks, and by point counts, at $p=5,13,29$ and $109$.
+**The numbers at 109.** Take $g=11$, a golden root, so $\chi(11)=i$. Direct summation gives $\mathcal J_\chi=3+10i$, with $3^2+10^2=109$. The prime $109\equiv5\pmod8$ has $\eta(2)=-1$, and $\eta(3)=\left(\tfrac{109}3\right)=1$, so $\eta(6)=-1$. Theorem 8.6 gives $a_{109}=-2(-1)(3)=6$, so $\#E(\mathbb F_{109})=104$ and $X^2-6X+109=(X-\mathcal J_\chi)(X-\bar{\mathcal J}_\chi)$. The element $g^{27}=11^{27}\equiv76\pmod{109}$ is the root in Lemma 8.5(b): $3+10\cdot76=763=7\cdot109$. Under the opposite root $i\mapsto33=-76$ the Jacobi sum goes to $3+330\equiv6$ and its conjugate to $3-330\equiv0$. The overlap in Corollary 8.7 has modulus $\sqrt{109}/108\approx0.0967$. The value $a_{109}=6$ equals the base-6 radix of T4. We have no explanation for this and nothing relies on it. The script [gaussian_shell_check.py](verification/gaussian_shell_check.py) checks every statement of this section, by brute-force enumeration of shells, by incidence and Fourier sampling matrices for the ranks, and by point counts, at $p=5,13,29$ and $109$.
 
 ## 9. Alignment With the Cyclotomic Companion's Census
 
-The cyclotomic material in this repository ([EXTENSION_SUMMARY §3](cyclotomic/EXTENSION_SUMMARY.md#3-confluence-prime-enumeration), [exp12 script](cyclotomic/exp12_confluence_prime_search.py)) runs a census of the same three traits with $b\ge0$, finds seven members below $10^7$ and fourteen Pierpont members below $10^{15}$, and reports 109 as the least. By Lemma 3.2 the choice $b\ge0$ adds nothing, and [confluence_clock_data.py](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/confluence_clock_data.py) confirms that our family has the same fourteen members below $10^{15}$.
+The cyclotomic material in this repository ([EXTENSION_SUMMARY §3](cyclotomic/EXTENSION_SUMMARY.md#3-confluence-prime-enumeration), [exp12 script](cyclotomic/exp12_confluence_prime_search.py)) runs a census of the same three traits with $b\ge0$, finds seven members below $10^7$ and fourteen Pierpont members below $10^{15}$, and reports 109 as the least. By Lemma 3.2 the choice $b\ge0$ adds nothing, and [confluence_clock_data.py](verification/confluence_clock_data.py) confirms that our family has the same fourteen members below $10^{15}$.
 
 Its fourth trait is different from T4: $(p-1)\mid B^3$ and $B^3\equiv-2\pmod p$ for an integer $1\le B\le20$, with the only hit $(109,6)$. The bound $B\le20$ caps $p$ at 8001 and is what makes the hit unique. Without it the condition is weak. By the Chinese remainder theorem a suitable $B$ exists if and only if $-2$ is a cube modulo $p$, which holds at 103 of the 148 family members below $10^{150}$. The exact relation $B^3=2(p-1)$, the natural unbounded analogue of $6^3=2\cdot108$, holds at 22 of them, among them $5038849=216^3/2+1$ and $57395629=486^3/2+1$. T4 replaces the size bound by a structural condition, that 6 itself is primitive, and Theorem 6.1 then proves uniqueness for every prime. We recommend that the companion's census cite Theorem 6.1 instead of the bounded search, or state that the bound on $B$ is what makes 109 unique.
 
@@ -243,14 +233,12 @@ References: D. Shanks, "Fibonacci primitive roots", *Fibonacci Quart.* 10 (1972)
 
 ## 11. Verification
 
-The verification scripts and their saved results are on the `tower-paper` branch. [Verification directory](https://github.com/JHollenb/linearization-boundary/tree/tower-paper/verification)
-
 | Script | What it checks | Runtime |
 |---|---|---|
-| [confluence_prime_search.py](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/confluence_prime_search.py) | Section 5 counts below $10^6$ and the Pierpont list below $10^{60}$; the tame kernel by Birch–Tate and the bound of Theorem 6.2; the case analysis of Theorem 6.1; the orbit facts of Section 7 | 58.6 s |
-| [confluence_family_growth.py](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/confluence_family_growth.py) | the growth table below $10^{150}$ and Lucas certificates for all 148 members | 19.9 s |
-| [confluence_clock_data.py](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/confluence_clock_data.py) | the golden-matrix table of Section 5, the alignment of Section 9, and the golden trace data quoted in the main paper | 0.4 s (55 checks) |
-| [gaussian_shell_check.py](https://github.com/JHollenb/linearization-boundary/blob/tower-paper/verification/gaussian_shell_check.py) | Section 8 at $p=5,13,29,109$: shells by brute force for $\ell\le4$, the rank formulas of Theorem 8.4 on incidence and Fourier sampling matrices, the Jacobi-sum identities and the point counts of Theorem 8.6, and the numbers at 109 | under 1 s |
+| [confluence_prime_search.py](verification/confluence_prime_search.py) | Section 5 counts below $10^6$ and the Pierpont list below $10^{60}$; the tame kernel by Birch–Tate and the bound of Theorem 6.2; the case analysis of Theorem 6.1; the orbit facts of Section 7 | 58.6 s |
+| [confluence_family_growth.py](verification/confluence_family_growth.py) | the growth table below $10^{150}$ and Lucas certificates for all 148 members | 19.9 s |
+| [confluence_clock_data.py](verification/confluence_clock_data.py) | the golden-matrix table of Section 5, the alignment of Section 9, and the golden trace data quoted in the main paper | 0.4 s (55 checks) |
+| [gaussian_shell_check.py](verification/gaussian_shell_check.py) | Section 8 at $p=5,13,29,109$: shells by brute force for $\ell\le4$, the rank formulas of Theorem 8.4 on incidence and Fourier sampling matrices, the Jacobi-sum identities and the point counts of Theorem 8.6, and the numbers at 109 | under 1 s |
 
 Each script uses exact integer arithmetic with `sympy`, writes a JSON file to `verification/results/`, and is run from `verification/`. The runtimes are from one sequential run on 2026-11-30 on an Apple M3 Pro laptop with Python 3.10.14 and sympy 1.14.0, and every check passed. `confluence_clock_data.py` reads the JSON file written by `confluence_family_growth.py`, so it runs last. `gaussian_shell_check.py` is independent of the other three, uses `numpy` and `sympy`, and writes no file.
 
