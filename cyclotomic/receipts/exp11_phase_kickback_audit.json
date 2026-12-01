@@ -1,0 +1,464 @@
+{
+  "inputs": {
+    "cases": {
+      "3/1": {
+        "Q": [
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 3,
+        "r": 1
+      },
+      "3/2": {
+        "Q": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 3,
+        "r": 2
+      },
+      "5/1": {
+        "Q": [
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 5,
+        "r": 1
+      },
+      "5/2": {
+        "Q": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 5,
+        "r": 2
+      }
+    },
+    "copy_counts": [
+      2,
+      4
+    ],
+    "oracle_extension": "translation z -> z+u^T Q u on full additive register",
+    "tagged_gaussian_width": 1.0
+  },
+  "measured": {
+    "3/1": {
+      "coherent_oracle": {
+        "ancilla_dimension": 9,
+        "one_query_fidelity": 1.0,
+        "one_query_joint_residual": 5.302161163553133e-16,
+        "recovery": {
+          "attempts": 1,
+          "exact_kernel_residual": 0,
+          "exact_matrix_residual": 0,
+          "input_indices": [
+            7
+          ],
+          "kernel_labels": [
+            0
+          ],
+          "kernel_size": 1,
+          "output_indices": [
+            3
+          ],
+          "reconstructed_ring_matrix": [
+            [
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        "two_query_graph": {
+          "conditional_entropy_bits": 4.025440609735474e-30,
+          "exact_trace_phase_mismatches": 0,
+          "graph_probability": 0.9999999999999987,
+          "max_entry_residual": 2.2396923975781862e-16,
+          "vector_residual": 6.325974607329876e-16,
+          "weighted_max_conditional_probability": 0.9999999999999987
+        }
+      },
+      "tag_only_conversion": {
+        "fixed_envelope_any_phase_fidelity_ceiling": 0.884611310583974,
+        "tag_count": 3,
+        "tag_fourier_zero_fidelity": 0.15006634329955118,
+        "tag_fourier_zero_postselection_probability": 0.33333333333333337,
+        "tag_fourier_zero_trace_distance": 0.9219184653213368,
+        "tag_fourier_zero_two_copy_conditional_entropy_bits": 3.0817587488645666,
+        "tag_phase_alpha": 1,
+        "tag_unitary_invariance_residual": 5.551115123125783e-17,
+        "unread_tag_fidelity": 0.11111111111111113,
+        "unread_tag_trace_distance": 0.9134094725616133
+      },
+      "tagged_readout": {
+        "four_copies_independent_pairs": {
+          "both_equal_tag_filters_success_probability": 0.14515733288045699,
+          "direct_joint_entropy_bits": 6.201982014099011,
+          "direct_success_probability": 1.0,
+          "equal_tag_joint_entropy_bits": 6.043611531464038
+        },
+        "two_copies": {
+          "direct": {
+            "conditional_entropy_bits": 3.1009910070495055,
+            "max_spectrum_normalization_error": 4.440892098500626e-16,
+            "success_probability": 1.0000000000000002
+          },
+          "equal_tags": {
+            "conditional_entropy_bits": 3.021805765732019,
+            "max_spectrum_normalization_error": 3.3306690738754696e-16,
+            "success_probability": 0.3809951874767672
+          }
+        }
+      }
+    },
+    "3/2": {
+      "coherent_oracle": {
+        "ancilla_dimension": 9,
+        "one_query_fidelity": 1.0,
+        "one_query_joint_residual": 4.1842476540945764e-16,
+        "recovery": {
+          "attempts": 1,
+          "exact_kernel_residual": 0,
+          "exact_matrix_residual": 0,
+          "input_indices": [
+            68,
+            51
+          ],
+          "kernel_labels": [
+            0
+          ],
+          "kernel_size": 1,
+          "output_indices": [
+            26,
+            40
+          ],
+          "reconstructed_ring_matrix": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "two_query_graph": {
+          "conditional_entropy_bits": 2.740728290429527e-30,
+          "exact_trace_phase_mismatches": 0,
+          "graph_probability": 0.9999999999999988,
+          "max_entry_residual": 8.332312788200039e-17,
+          "vector_residual": 6.033072531636528e-16,
+          "weighted_max_conditional_probability": 0.9999999999999988
+        }
+      },
+      "tag_only_conversion": {
+        "fixed_envelope_any_phase_fidelity_ceiling": 0.7825371708130978,
+        "tag_count": 5,
+        "tag_fourier_zero_fidelity": 0.004982299650586277,
+        "tag_fourier_zero_postselection_probability": 0.19999999999999976,
+        "tag_fourier_zero_trace_distance": 0.9975057395070034,
+        "tag_fourier_zero_two_copy_conditional_entropy_bits": 6.163517497729151,
+        "tag_phase_alpha": 1,
+        "tag_unitary_invariance_residual": 1.3877787807814457e-17,
+        "unread_tag_fidelity": 0.011469682777765628,
+        "unread_tag_trace_distance": 0.9910123730030964
+      },
+      "tagged_readout": {
+        "four_copies_independent_pairs": {
+          "both_equal_tag_filters_success_probability": 0.07680445343336838,
+          "direct_joint_entropy_bits": 12.04821132545764,
+          "direct_success_probability": 1.0,
+          "equal_tag_joint_entropy_bits": 11.240611578187053
+        },
+        "two_copies": {
+          "direct": {
+            "conditional_entropy_bits": 6.02410566272882,
+            "max_spectrum_normalization_error": 2.220446049250313e-16,
+            "success_probability": 1.0000000000000002
+          },
+          "equal_tags": {
+            "conditional_entropy_bits": 5.620305789093527,
+            "max_spectrum_normalization_error": 4.440892098500626e-16,
+            "success_probability": 0.27713616406627334
+          }
+        }
+      }
+    },
+    "5/1": {
+      "coherent_oracle": {
+        "ancilla_dimension": 25,
+        "one_query_fidelity": 1.0,
+        "one_query_joint_residual": 1.741925926833369e-16,
+        "recovery": {
+          "attempts": 1,
+          "exact_kernel_residual": 0,
+          "exact_matrix_residual": 0,
+          "input_indices": [
+            21
+          ],
+          "kernel_labels": [
+            0
+          ],
+          "kernel_size": 1,
+          "output_indices": [
+            15
+          ],
+          "reconstructed_ring_matrix": [
+            [
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        "two_query_graph": {
+          "conditional_entropy_bits": 9.29872727044833e-30,
+          "exact_trace_phase_mismatches": 0,
+          "graph_probability": 1.0000000000000007,
+          "max_entry_residual": 5.960834054353828e-17,
+          "vector_residual": 4.123811902415874e-16,
+          "weighted_max_conditional_probability": 1.0000000000000007
+        }
+      },
+      "tag_only_conversion": {
+        "fixed_envelope_any_phase_fidelity_ceiling": 0.48457408223818654,
+        "tag_count": 6,
+        "tag_fourier_zero_fidelity": 0.13074261306739263,
+        "tag_fourier_zero_postselection_probability": 0.16666666666666677,
+        "tag_fourier_zero_trace_distance": 0.932339737934948,
+        "tag_fourier_zero_two_copy_conditional_entropy_bits": 4.345630376355418,
+        "tag_phase_alpha": 1,
+        "tag_unitary_invariance_residual": 1.1102230246251565e-16,
+        "unread_tag_fidelity": 0.06721310599189491,
+        "unread_tag_trace_distance": 0.9501660372501679
+      },
+      "tagged_readout": {
+        "four_copies_independent_pairs": {
+          "both_equal_tag_filters_success_probability": 0.1234113948821991,
+          "direct_joint_entropy_bits": 9.195391733765453,
+          "direct_success_probability": 1.0,
+          "equal_tag_joint_entropy_bits": 8.922739737583349
+        },
+        "two_copies": {
+          "direct": {
+            "conditional_entropy_bits": 4.597695866882726,
+            "max_spectrum_normalization_error": 4.440892098500626e-16,
+            "success_probability": 1.0
+          },
+          "equal_tags": {
+            "conditional_entropy_bits": 4.4613698687916745,
+            "max_spectrum_normalization_error": 6.661338147750939e-16,
+            "success_probability": 0.35129957996302685
+          }
+        }
+      }
+    },
+    "5/2": {
+      "coherent_oracle": {
+        "ancilla_dimension": 25,
+        "one_query_fidelity": 1.0,
+        "one_query_joint_residual": 1.4973053534940202e-16,
+        "recovery": {
+          "attempts": 1,
+          "exact_kernel_residual": 0,
+          "exact_matrix_residual": 0,
+          "input_indices": [
+            530,
+            398
+          ],
+          "kernel_labels": [
+            0
+          ],
+          "kernel_size": 1,
+          "output_indices": [
+            574,
+            103
+          ],
+          "reconstructed_ring_matrix": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "two_query_graph": {
+          "conditional_entropy_bits": 6.1753946683115856e-30,
+          "exact_trace_phase_mismatches": 0,
+          "graph_probability": 1.0000000000000004,
+          "max_entry_residual": 2.081831784154637e-17,
+          "vector_residual": 3.6689037330353797e-16,
+          "weighted_max_conditional_probability": 1.0000000000000004
+        }
+      },
+      "tag_only_conversion": {
+        "fixed_envelope_any_phase_fidelity_ceiling": 0.23481204117698043,
+        "tag_count": 14,
+        "tag_fourier_zero_fidelity": 0.00027497894399708395,
+        "tag_fourier_zero_postselection_probability": 0.07142857142857156,
+        "tag_fourier_zero_trace_distance": 0.9998625010750243,
+        "tag_fourier_zero_two_copy_conditional_entropy_bits": 8.691260752710809,
+        "tag_phase_alpha": 1,
+        "tag_unitary_invariance_residual": 6.938893903907228e-18,
+        "unread_tag_fidelity": 0.00031772434363245276,
+        "unread_tag_trace_distance": 0.9997103297074004
+      },
+      "tagged_readout": {
+        "four_copies_independent_pairs": {
+          "both_equal_tag_filters_success_probability": 0.056306700463850834,
+          "direct_joint_entropy_bits": 18.161641430833754,
+          "direct_success_probability": 1.0,
+          "equal_tag_joint_entropy_bits": 17.630003801775675
+        },
+        "two_copies": {
+          "direct": {
+            "conditional_entropy_bits": 9.080820715416877,
+            "max_spectrum_normalization_error": 4.440892098500626e-16,
+            "success_probability": 1.0000000000000002
+          },
+          "equal_tags": {
+            "conditional_entropy_bits": 8.815001900887838,
+            "max_spectrum_normalization_error": 1.3322676295501878e-15,
+            "success_probability": 0.2372903294781539
+          }
+        }
+      }
+    }
+  },
+  "mechanics_checks": {
+    "kickback factorization, graph and unread tag mechanics/3/1": true,
+    "kickback factorization, graph and unread tag mechanics/3/2": true,
+    "kickback factorization, graph and unread tag mechanics/5/1": true,
+    "kickback factorization, graph and unread tag mechanics/5/2": true
+  },
+  "mechanics_pass": true,
+  "notes": [
+    "Phase kickback uses a query to a supplied additive oracle. No inverse query is needed because the Fourier eigenstate separates.",
+    "A local unitary on unread tags cannot change the reduced state. Fourier-zero postselection erases tags probabilistically and preserves the nonuniform magnitude envelope.",
+    "The toy squared-norm function is computable from its explicit labels. Erasing a known toy tag and preparing an unknown Gram-phase oracle are different operations.",
+    "Four copies are tested under the specified independent pairing. This places no bound on arbitrary joint operations or the actual Paper 1 state."
+  ],
+  "predictions": {
+    "four_copy_protocol": "independent two-copy pairs, filter both for equal-tag success",
+    "phase_kickback": "one query on a Fourier eigenstate",
+    "unread_tag": "invariant under tag-only phase and Fourier transform"
+  },
+  "residuals": {
+    "3/1": {
+      "exact_Q_residual": 0,
+      "graph_vector_residual": 6.325974607329876e-16,
+      "joint_oracle_residual": 5.302161163553133e-16,
+      "oracle_fidelity_gap": 0.0,
+      "tag_invariance_residual": 5.551115123125783e-17
+    },
+    "3/2": {
+      "exact_Q_residual": 0,
+      "graph_vector_residual": 6.033072531636528e-16,
+      "joint_oracle_residual": 4.1842476540945764e-16,
+      "oracle_fidelity_gap": 0.0,
+      "tag_invariance_residual": 1.3877787807814457e-17
+    },
+    "5/1": {
+      "exact_Q_residual": 0,
+      "graph_vector_residual": 4.123811902415874e-16,
+      "joint_oracle_residual": 1.741925926833369e-16,
+      "oracle_fidelity_gap": 0.0,
+      "tag_invariance_residual": 1.1102230246251565e-16
+    },
+    "5/2": {
+      "exact_Q_residual": 0,
+      "graph_vector_residual": 3.6689037330353797e-16,
+      "joint_oracle_residual": 1.4973053534940202e-16,
+      "oracle_fidelity_gap": 0.0,
+      "tag_invariance_residual": 6.938893903907228e-18
+    }
+  },
+  "specification_assertions": {
+    "tag controls and envelope limit/3/1": true,
+    "tag controls and envelope limit/3/2": true,
+    "tag controls and envelope limit/5/1": true,
+    "tag controls and envelope limit/5/2": true,
+    "two-query graph/3/1": true,
+    "two-query graph/3/2": true,
+    "two-query graph/5/1": true,
+    "two-query graph/5/2": true
+  }
+}
