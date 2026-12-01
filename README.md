@@ -1,0 +1,27 @@
+# The Linearization Boundary
+
+This branch (`tower-paper`) carries the proofs paper with the congruence-tower results integrated, a companion note on the prime 109, and the scripts that check both.
+
+| File | Contents |
+|---|---|
+| [linearization-boundary-paper.md](linearization-boundary-paper.md) | The main paper: precision-filtered symmetries (Section 2), the fidelity law, clock types and sign level (Section 3), the tower theorem with the trace coordinate, hidden qubits and two phenomena outside the clock picture (Section 4), the quadratic linearization trichotomy and entropy characterization (Section 5), the golden map at the real and finite places (Section 6), literature (Section 7), and a concordance with the proof note (Appendix A) |
+| [109-and-the-confluence-primes.md](109-and-the-confluence-primes.md) | Why 109 is the running example: the traits T1–T5, the structural family, the search results, and two uniqueness theorems proved for every prime |
+| [verification/](verification/) | Exact-arithmetic and dense-operator checks for Sections 2–4 and 6.1 of the paper and for the confluence note; the three confluence scripts write JSON receipts to `verification/results/`, and the other three print their checks |
+| [cyclotomic/](cyclotomic/) | The cyclotomic companion material, carried over unchanged from `master`: the ML-KEM, ML-DSA and Falcon evaluations of Theorem 5.2, Gram and entropy replays, the comparison with Anthropic's first lattice paper, and the Lean formalization |
+| [linearization-boundary-outline.md](linearization-boundary-outline.md) | The original outline of the paper, kept as a record |
+
+The paper is a rewrite of the draft at commit `c2b9822`. The general results of Sections 2–4 are proved in full in the long-form proof note in the research repository (`research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md`), and Appendix A of the paper maps each result to it.
+
+To rerun the checks:
+
+```bash
+cd verification
+python3 symmetry_survival_check.py
+python3 golden_clock_fidelity_check.py
+python3 tower_extensions_check.py
+python3 confluence_prime_search.py
+python3 confluence_family_growth.py
+python3 confluence_clock_data.py   # reads the receipt written by confluence_family_growth.py
+```
+
+Each script needs only `numpy` and `sympy` and finishes in about a minute on a laptop.

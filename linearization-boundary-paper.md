@@ -6,27 +6,39 @@ November 30, 2026
 
 ## Abstract
 
-Reading an integral lattice or dynamical state modulo $p^m$ induces a congruence filtration of hidden symmetries whose structure splits by signature. Positive-definite lattice isometries can hide exclusively at $(p,m)=(2,1)$ as elementary abelian $2$-groups of commuting involutions, whereas infinite-order units of indefinite forms survive at every precision of every prime as a graded abelian tower. Quantizing an infinite-order $\gamma\in\mathrm{SL}_2(\mathbb Z)$ with upper-right entry nonzero modulo an odd prime $p$ via the finite Weil representation on $\mathbb C^{p^e}$ makes the negative log-fidelity between principal return states an exact $p$-adic ultrametric distance $d_F(j,j')=\max(0,e-k-v_p(j'-j))\ln p$. At $e=k+1$, the nontrivial return states exhibit single-stratum quadratic-phase delocalization. Refocusing isolates the same top-digit clock at higher precision, and $e=k+2$ is the first depth at which pairs of distinct return classes with identical position distributions can have different fidelities.
+Reading an integral lattice or dynamical state modulo $p^m$ induces a congruence filtration of hidden symmetries whose structure splits by the order of the symmetry. A nontrivial symmetry of finite order can be hidden only at $(p,m)=(2,1)$, where the hidden part of a finite group is an elementary abelian $2$-group of commuting involutions; this covers the isometry groups of positive-definite lattices. A symmetry of infinite order is hidden at every precision of every prime, with one cyclic layer of order $p$ per digit past a threshold $k$. For $\mathrm{SL}_2(\mathbb Z)$ at an odd prime we assemble the whole tower into one theorem. Every infinite-order element is a clock of split, null or non-split type. Quantizing it in the finite Weil representation on $\mathbb C^{p^e}$ makes the negative log-fidelity between principal return states the exact $p$-adic ultrametric $d_F(j,j')=\max(0,e-k-v_p(j'-j))\ln p$, from the position state when the upper-right entry is a unit modulo $p$ and from an adapted stabilizer state otherwise. When the first-digit period is even, the half-period is the sign at every depth and its Weil lift is spatial parity. The trace reads the layer at level $m$ through the quadratic form $\det$ at valuation $2m$, so for split and non-split clocks the return test by trace detects only level $\lceil e/2\rceil$, and for every clock it loses the sign, which a polarization of traces recovers. A reversor pairs eigenvectors into hidden qubits that the first-digit clock preserves, the hidden clock erases and no coarse Weyl operator sees. Digit entanglement is not a clock invariant, and the condition-number ladder of cyclic Weyl tomography is the same for every clock because it comes from the full group.
 
-In the odd-modulus cyclotomic rings $R_q=\mathbb Z_q[X]/(X^{2^k}+1)$ used in ML-KEM, ML-DSA, and Falcon, the unit $-2\zeta_4$ makes the two-copy change of variables invertible, and $\zeta_4^2=-1$ makes it polarize an ordinary pair of quadratic phases. This lifts optimal clock recovery from a single-copy probability of order $2^{-m}$ to above $0.992$ on Falcon-512 and above $0.99999$ on ML-KEM and ML-DSA. It also sends rank-$r$ modular Gram phase states to exact graph states, with a maximum reported residual of $4.30\times10^{-16}$ on a $43{,}046{,}721$-coordinate state. Over $\mathbb R$ and the maximal real cyclotomic towers $\mathcal O_N$, conjugate pairs or displaced reads supply the required polarization. In dyadic cyclotomic quotients, the same change of variables has a $2^n$-element kernel. Even when the map is invertible, a nonuniform real-amplitude slice or a sparse norm-tagged slice forces positive conditional Fourier entropy. The golden matrix at $p=109$ connects these precision phenomena to the real Mellin and theta transforms of $\mathbb Z[\varphi]$.
+For quadratic-phase reads, the ideal $(2\iota)$ controls the invertibility of the two-copy change of variables $T_\iota(u,v)=(u+\iota v,u-\iota v)$, and the involution decides whether ordinary or conjugate copies polarize. In odd-characteristic rings containing $\zeta_4$, two ordinary copies of a Gram phase state become an exact graph state $|a\rangle|Sa\rangle$, and the optimal read of a quadratic clock rises from order $2^{-m}$ in the number $m$ of field factors to a closed form that tends to one. In dyadic quotients the change of variables has a $2^n$-element kernel. For the invertible read we characterize zero conditional Fourier entropy by flat amplitudes and a compatible quadratic phase, and bound the entropy of nonuniform and tagged slices. The golden matrix links these finite phenomena to the real Mellin and theta transforms of $\mathbb Z[\varphi]$; at $p=109$ it is a split clock of period $54$ with $k=1$.
 
 ## 1. Introduction
 
 ### 1.1 Precision-Filtered Observability and the Two Regimes
 
-An observation is a map $q\colon X\to Y$ from a structured state space to a record. Its blind spot is the kernel $K=\ker q$ for a homomorphism, or the fibers $\mathcal F_q(x)=\{x':q(x')=q(x)\}$ for a general map. For homomorphisms with abelian domain, a companion readout $c\colon X\to Z$ recovers $K/(K\cap\ker c)\cong\operatorname{im}(c|_K)$. An ordered family of refinements produces a filtration whose successive quotients record what each new read resolves. Section 2 applies this construction to reductions of integral lattice symmetries.
+An observation is a map $q\colon X\to Y$ from a structured state space to a record. Its blind spot is the kernel $K=\ker q$ for a homomorphism, or the fibers $\mathcal F_q(x)=\{x':q(x')=q(x)\}$ for a general map. For homomorphisms with abelian domain, a companion readout $c\colon X\to Z$ recovers $K/(K\cap\ker c)\cong\operatorname{im}(c|_K)$. An ordered family of refinements produces a filtration whose successive quotients record what each new read resolves. Section 2 applies this construction to reductions of integral lattice symmetries, Sections 3 and 4 to the quantum lift of a reduction, and Section 5 to quadratic reads that one copy cannot resolve.
 
-### 1.2 Governing Principles
+### 1.2 Main Results
 
-The polarization Jacobian ideal $(2\iota)\subseteq R$ controls the invertibility of the two-copy change of variables, while the choice $-\iota\sigma(\iota)=\pm1$ determines whether ordinary copies or Wigner and Hermitian conjugate pairs polarize, and the offset pairing governs shearing, $p$-adic displacement, and maximal-real quadrature. In the invertible two-copy QFT circuit, conditional entropy vanishes exactly for flat amplitudes with a compatible quadratic phase, and sparse tagged slices force a quantitative entropy gap. The same hyperbolic matrix $C\in\mathrm{SL}_2(\mathbb Z)$ gives real hyperbolic dynamics and Hecke theta unfolding at the Archimedean place and an exact ultrametric tree of quantum fidelities at every odd prime.
+- **Finite against infinite order (Theorems 2.2 and 2.3, Corollary 2.4).** A finite-order integral symmetry is visible by the second binary digit and at the first digit of every odd prime. An infinite-order symmetry is hidden at every level, and past a threshold $k$ each digit reveals exactly one base-$p$ digit of its return time. Definite lattices fall in the first case and units of indefinite forms in the second.
+- **One fidelity law for every clock (Theorem 3.3, Corollary 3.4).** For every infinite-order $\gamma\in\mathrm{SL}_2(\mathbb Z)$ and odd $p$, the return states $U_\gamma^{hj}|\psi_0\rangle$ on $\mathbb C^{p^e}$ have fidelity $p^{-(e-s)}$ with $s=\min(e,k+v_p(j'-j))$, where $|\psi_0\rangle$ is the position state $|x\rangle$ when $\gamma_{12}\not\equiv0\pmod p$ (more generally, when the layer matrix has a unit upper-right entry) and an adapted stabilizer state $U_g|x\rangle$ otherwise. The law depends on $\gamma$ only through the first-digit period $h$ and the threshold $k$.
+- **The tower theorem (Theorem 4.1).** At an odd prime the reading of $\mathbb Z^2$ and its quantum lift at precision $p^e$ has the following structure. Finite-order symmetries are never hidden, and only $\pm I$ and reversors normalize a clock. Every infinite-order symmetry is a clock of one of three types, all obeying the law above. An even period puts the sign at every depth. The trace reads split and non-split clocks at doubled depth, and every clock without the sign. The hidden layers carry qubits.
+- **The linearization trichotomy (Lemma 5.1, Theorems 5.2 and 5.3).** The ideal $(2\iota)$ and the sign $-\iota\sigma(\iota)$ decide which two-copy or displaced read linearizes a quadratic phase, and an exact entropy criterion decides when the invertible read is deterministic.
+- **Two places of one unit (Section 6).** The golden matrix $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ gives hyperbolic dynamics, Mellin diagonalization and Hecke theta unfolding over $\mathbb R$, and the ultrametric clock of Corollary 3.4 at every odd prime.
 
-- Sections 2 and 3 establish the precision–symmetry dichotomy and the metaplectic return law.
-- Section 4 derives the linearization trichotomy and characterizes its conditional-entropy boundary.
-- Section 5 compares the real and finite-place readings of the golden map.
+### 1.3 What Is New
+
+The group-theoretic half of Sections 2–4 is classical, and Section 7 gives sources result by result. The finite-order case is Minkowski's lemma, the infinite-order order law is the lifting-the-exponent computation behind uniform pro-$p$ groups, the three clock types are the conjugacy classes of $\mathrm{SL}_2(\mathbb F_p)$, the position law is the stabilizer-overlap formula, and the optimal read of a cyclic family is the square-root measurement for geometrically uniform states. We did not find stated the fidelity law for every infinite-order element of $\mathrm{SL}_2(\mathbb Z)$, its ultrametric form, the criterion and adapted start state that make it hold, the half-period identity $U_\gamma^{N_e/2}=c\,\Pi$ for every clock with even period, the hidden qubits, the frame ladder, or the assembled tower theorem. Each is a short consequence of known facts, so the contribution is the assembly with complete proofs and the computations that check them.
+
+The two-copy read of Section 5 is an instance of a known technique. Cancelling a quadratic phase by combining copies with coefficients whose squares sum to zero goes back to Decker, Høyer, Ivanyos and Santha, and Allcock, Doriguello, Ivanyos and Santha use a square root of $-1$ in exactly this way to turn a qudit stabilizer state into its conjugate before Bell sampling. What Section 5 adds is the ring form, with the non-scalar $\zeta_4=X^{n/2}$ and the invertibility criterion $(2\iota)=R$, the exact coherent graph-state identity, the closed forms for the quadratic clock, the dyadic kernel, and the conditional-entropy characterization, whose zero-entropy class is the full-support stabilizer states of Gross subject to a compatibility condition with $\zeta_4$.
+
+### 1.4 Layout and Companion Documents
+
+Section 2 proves the congruence dichotomy, Section 3 the fidelity law, the clock types and the sign level, and Section 4 the tower theorem with the trace coordinate, the hidden qubits, and two phenomena that are not statements about clocks. Section 5 proves the two-copy and displaced-read identities and the entropy characterization, and Section 6 compares the golden map at the real and finite places. Section 7 places each result in the literature. Appendix A maps every result to the long-form [proof note](../research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md), whose numbering this paper does not follow, and Appendix B lists the verification scripts in [verification/](verification/).
+
+Two companion documents carry material that is not part of the proofs. [109 and the confluence primes](109-and-the-confluence-primes.md) explains why the prime 109 serves as the running example and defines the family of primes it belongs to. The cyclotomic companion evaluates Theorem 5.2 at the ML-KEM, ML-DSA and Falcon parameters, replays the Gram and entropy controls, and compares the reads of Section 5 with the class state of Anthropic's first lattice paper.
 
 ## 2. Precision-Filtered Symmetries
 
-For $\Gamma\le\mathrm{GL}_n(\mathbb Z)$, let
+For $\Gamma\le\mathrm{GL}_n(\mathbb Z)$ and a prime $p$, let
 $$
 \Gamma=K_0(\Gamma)\supseteq K_1(\Gamma)\supseteq K_2(\Gamma)\supseteq\cdots,
 \qquad
@@ -34,30 +46,61 @@ K_m(\Gamma)=\Gamma\cap\ker\!\left(
 \mathrm{GL}_n(\mathbb Z)\longrightarrow\mathrm{GL}_n(\mathbb Z/p^m\mathbb Z)
 \right).
 $$
-The $m$th digit exposes the layer $K_{m-1}(\Gamma)/K_m(\Gamma)$.
+An element of $K_m(\Gamma)$ acts trivially on $\mathbb Z^n/p^m\mathbb Z^n$, so it is hidden from a reading at precision $p^m$. The $m$th digit exposes the layer $K_{m-1}(\Gamma)/K_m(\Gamma)$. For a matrix $M\ne I$ write $v_p(M-I)$ for the largest $k$ with $M\equiv I\pmod{p^k}$.
 
-If $M=I+p^kD$ with $D\not\equiv0\pmod p$, then $M^u\equiv I+up^kD\pmod{p^{k+1}}$ for $p\nmid u$. Also $M^p\equiv I+p^{k+1}D\pmod{p^{k+2}}$ for odd $p$ and $k\ge1$, or for $p=2$ and $k\ge2$. These binomial identities apply to negative powers by inversion. They rule out prime-order torsion in $K_1$ at odd $p$ and in $K_2$ at $p=2$. At the first dyadic digit $(I+2D)^2\equiv I\pmod 4$, so a finite-order element of $K_1$ squares to $I$. Its group of hidden symmetries is therefore abelian of exponent two. Simultaneous diagonalization over $\mathbb Q$ embeds it in $\{\pm1\}^n$. For a positive-definite form, the integral isometry group is finite by discreteness and compactness, so these conclusions apply to every element.
+**Lemma 2.1 (Lifting at every prime).** Let $k\ge1$ and $M=I+p^kX$ with $X$ an integer matrix, $X\not\equiv0\pmod p$.
 
-For $\gamma$ of infinite order, set $m_0=1$ at odd $p$ and $m_0=2$ at $p=2$, let $h=\operatorname{ord}_{p^{m_0}}(\gamma)$, and put $k=v_p(\gamma^h-I)$. Iterating the power congruence gives $\operatorname{ord}_{p^m}(\gamma)=h\,p^{\max(0,m-k)}$ for $m\ge m_0$. Thus $K_m(\langle\gamma\rangle)$ is infinite cyclic at every finite precision, and $K_m/K_{m+1}\cong\mathbb Z/p\mathbb Z$ for $m\ge k$.
+1. For every integer $u$, $M^u\equiv I+up^kX\pmod{p^{k+1}}$, where for $u<0$ the power is taken in $\mathrm{GL}_n(\mathbb Z_p)$. In particular $M^\ell\not\equiv I\pmod{p^{k+1}}$ for every prime $\ell\ne p$.
+2. If $p$ is odd, or $p=2$ and $k\ge2$, then $M^p\equiv I+p^{k+1}X\pmod{p^{k+2}}$, so $M^p\ne I$.
 
-For $2\times2$ determinant-one matrices the dyadic squaring identities take the form
+*Proof.* For $u\ge0$, in $M^u=\sum_i\binom ui p^{ik}X^i$ every term with $i\ge2$ is divisible by $p^{2k}$ and $2k\ge k+1$. For $u<0$, $\det M\equiv1\pmod p$ makes $M$ invertible over $\mathbb Z_p$, and $(I+p^kX)(I-p^kX)=I-p^{2k}X^2$ gives $M^{-1}\equiv I-p^kX\pmod{p^{2k}}$, so the case $u\ge0$ applied to $M^{-1}$ gives the first part. For the second, the terms with $2\le i\le p-1$ carry $\binom pi p^{ik}$, divisible by $p^{2k+1}$, and the last term carries $p^{pk}$ with $pk\ge k+2$ for odd $p$. For $p=2$, $M^2=I+2^{k+1}X+2^{2k}X^2$ and $2k\ge k+2$ when $k\ge2$. $\square$
+
+The exception $p=2$, $k=1$ is real: $-I=I+2(-I)$ squares to $I$.
+
+**Theorem 2.2 (Finite-order symmetries are visible by the second binary digit).** Let $\gamma\in\mathrm{GL}_n(\mathbb Z)$ have finite order and $\gamma\equiv I\pmod{p^m}$ with $m\ge1$.
+
+1. If $p$ is odd, or $p=2$ and $m\ge2$, then $\gamma=I$.
+2. If $p=2$ and $m=1$, then $\gamma^2=I$.
+
+Consequently, for every finite $\Gamma$, $K_m(\Gamma)=1$ for every odd $p$ and $m\ge1$, while at $p=2$, $K_2(\Gamma)=1$ and $K_1(\Gamma)$ is an elementary abelian $2$-group with at most $2^n$ elements.
+
+*Proof.* Suppose $\gamma\ne I$ in the first case. A power of $\gamma$ has prime order $\ell$ and is still $\equiv I\pmod{p^m}$, so assume $\gamma$ has prime order $\ell$. Write $\gamma=I+p^kX$ with $k=v_p(\gamma-I)\ge m$. If $\ell\ne p$, Lemma 2.1(1) gives $\gamma^\ell\ne I$. If $\ell=p$, Lemma 2.1(2) applies because $k\ge2$ when $p=2$, and gives $\gamma^p\ne I$. For the second case, $\gamma=I+2X$ gives $\gamma^2=I+4(X+X^2)\equiv I\pmod 4$, so $\gamma^2=I$ by the first. A group of exponent two is abelian, and its commuting involutions are simultaneously diagonalizable over $\mathbb Q$ with eigenvalues $\pm1$, so it embeds in $\{\pm1\}^n$. $\square$
+
+**Theorem 2.3 (Infinite-order symmetries are hidden at every level).** Let $\gamma\in\mathrm{GL}_n(\mathbb Z)$ have infinite order and let $N_m$ be its order modulo $p^m$. Set $m_0=1$ for odd $p$ and $m_0=2$ for $p=2$, let $h=N_{m_0}$, and put $k=v_p(\gamma^h-I)$, which is finite and at least $m_0$.
+
+1. $N_m=h\,p^{\max(0,m-k)}$ for every $m\ge m_0$.
+2. $K_m(\langle\gamma\rangle)=\langle\gamma^{N_m}\rangle$ is infinite cyclic, so it is nontrivial at every level.
+3. For $m\ge\max(k,m_0)$ the layer $K_m/K_{m+1}$ is cyclic of order $p$, and for $m_0\le m<k$ it is trivial. Each digit of precision beyond the $k$th reveals exactly one base-$p$ digit of the return time.
+
+*Proof.* If $\gamma^n\equiv I\pmod{p^m}$ with $m\ge m_0$ then $h\mid n$. Write $n=ht$ and $M=\gamma^h=I+p^kX$. Iterating Lemma 2.1(2) gives $M^{p^r}=I+p^{k+r}X_r$ with $X_r\equiv X\pmod p$. For $t=p^ru$ with $p\nmid u$, Lemma 2.1(1) gives $M^t\equiv I+up^{k+r}X_r\not\equiv I\pmod{p^{k+r+1}}$. So $M^t\equiv I\pmod{p^m}$ exactly when $k+r\ge m$, and the least such $t$ is $p^{\max(0,m-k)}$. The second and third parts follow because $K_m(\langle\gamma\rangle)=\{\gamma^n:N_m\mid n\}$ and $K_m/K_{m+1}\cong\mathbb Z/(N_{m+1}/N_m)$. $\square$
+
+**Corollary 2.4 (Definite against indefinite).** If $\Gamma$ preserves a positive-definite form, then $\Gamma$ is finite, because the integral isometry group is a discrete subgroup of a compact group. By Theorem 2.2 a reading at precision $p^m$ hides nothing for odd $p$, at most an elementary abelian $2$-group at precision $2$, and nothing at precision $4$. If $\Gamma$ contains an element of infinite order, which a definite form forbids, then by Theorem 2.3 a reading at any precision of any prime hides a nontrivial cyclic group at every level. The condition separating the two cases is the order of the symmetry.
+
+**Proposition 2.5 (Dyadic squaring and the ramified tower).** For $2\times2$ integer matrices of determinant one,
 $$
-(I+2D)^2\equiv I+4\bigl(D+\det(D)I\bigr)\pmod 8,
+(I+2X)^2\equiv I+4\bigl(X+\det(X)I\bigr)\pmod 8,
 \qquad
-(I+4D)^2\equiv I+8D\pmod{16}.
+(I+4X)^2\equiv I+8X\pmod{16}.
 $$
-The first uses $\operatorname{tr}(D)\equiv0\pmod 2$. In the ramified tower $\mathbb Z[\zeta_{2^k}]$, set $\varpi_k=1-\zeta_{2^k}$ and $d_k=v_{\varpi_k}(2)=2^{k-1}$. For $m>d_k$, the square term in $(I+\varpi_k^mD)^2$ has higher valuation than $2\varpi_k^mD$. On the determinant-one congruence layers, the power map is multiplication by the residue of the unit $2/\varpi_k^{d_k}$ on the traceless leading coefficient and induces
+In the ramified tower $\mathbb Z[\zeta_{2^\ell}]$, put $\varpi=1-\zeta_{2^\ell}$ and $d=v_\varpi(2)=2^{\ell-1}$, and let $\Gamma_r(\varpi^m)$ be the principal congruence subgroup of level $\varpi^m$ in $\mathrm{SL}_r$ over the completion $\mathcal O$ at $\varpi$. For $m\ge1$ the map $I+\varpi^mX\mapsto X\bmod\varpi$ identifies $\Gamma_r(\varpi^m)/\Gamma_r(\varpi^{m+1})$ with the traceless matrices over the residue field $\mathbb F_2$. For $m>d$ squaring induces an isomorphism
 $$
-\Gamma_r(\varpi_k^m)/\Gamma_r(\varpi_k^{m+1})
+\Gamma_r(\varpi^m)/\Gamma_r(\varpi^{m+1})
 \xrightarrow{\ \sim\ }
-\Gamma_r(\varpi_k^{m+d_k})/\Gamma_r(\varpi_k^{m+d_k+1}).
+\Gamma_r(\varpi^{m+d})/\Gamma_r(\varpi^{m+d+1}),
 $$
+while at $m=d$ the two terms of the square have equal valuation and their residues can cancel.
+
+*Proof.* Determinant one gives $1+2\operatorname{tr}X+4\det X=1$, so $\operatorname{tr}X$ is even and Cayley–Hamilton gives $X^2\equiv\det(X)I\pmod2$. The second identity is the binomial expansion. In the tower, $\det(I+\varpi^mX)=1+\varpi^m\operatorname{tr}X+O(\varpi^{2m})$, so the layer consists of traceless residues. Every traceless residue lifts: a lift $I+\varpi^mX$ has determinant $\equiv1\pmod{\varpi^{m+1}}$, and multiplying one row by the inverse determinant changes the matrix only modulo $\varpi^{m+1}$. The map is a homomorphism because $(I+\varpi^mX)(I+\varpi^mY)=I+\varpi^m(X+Y)+\varpi^{2m}XY$. Now $(I+\varpi^mX)^2=I+2\varpi^mX+\varpi^{2m}X^2$ and $2\varpi^m=\varpi^{m+d}\cdot(2/\varpi^d)$ with $2/\varpi^d$ a unit. For $m>d$ the square term has valuation $2m>m+d$, so squaring sends the residue $X$ to the residue of $(2/\varpi^d)X$ at level $m+d$. Squaring is a homomorphism on these quotients because commutators of $\Gamma_r(\varpi^m)$ lie in $\Gamma_r(\varpi^{2m})\subseteq\Gamma_r(\varpi^{m+d+1})$. The induced map is injective and linear between spaces of the same finite dimension. $\square$
 
 ## 3. Metaplectic Return Clocks and Ultrametric Fidelity
 
-### 3.1 The Position Law
+### 3.1 The Weil Representation and the Position Law
 
-Let $N=p^e$ for odd $p$, $\omega=e^{2\pi i/N}$, and $D(q,m)|z\rangle=\omega^{m(z+q/2)}|z+q\rangle$. Write $X=D(1,0)$ and $Z=D(0,1)$. A Weil operator $U_G$ implements $U_GD(v)U_G^\dagger=D(Gv)$ for $G\in\mathrm{SL}_2(\mathbb Z/N\mathbb Z)$ and is unique up to phase.
+Let $N=p^e$ for odd $p$, $\omega=e^{2\pi i/N}$, and $D(q,m)|z\rangle=\omega^{m(z+q/2)}|z+q\rangle$ on $\mathbb C^N$, with $1/2$ the inverse of $2$ modulo $N$. Write $X=D(1,0)$ and $Z=D(0,1)$. Distinct labels give distinct operators even up to phase, and an operator commuting with $X$ and $Z$ is a scalar.
+
+**Lemma 3.1 (Weil operators).** For every $G\in\mathrm{SL}_2(\mathbb Z/N\mathbb Z)$ there is a unitary $U_G$ with $U_GD(v)U_G^\dagger=D(Gv)$ for all $v$, unique up to a phase.
+
+*Proof.* The chirp $\widehat L|z\rangle=\omega^{z^2/2}|z\rangle$ realizes $\Lambda=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$, since $\widehat LD(q,m)\widehat L^\dagger=D(q,m+q)$. The negative-sign Fourier transform $\mathcal F|z\rangle=N^{-1/2}\sum_y\omega^{-zy}|y\rangle$ realizes $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. These two matrices generate $\mathrm{SL}_2(\mathbb Z)$, which maps onto $\mathrm{SL}_2(\mathbb Z/N\mathbb Z)$, and products of realizing unitaries realize products. Two realizations differ by an operator commuting with $X$ and $Z$, hence by a scalar. $\square$
 
 For $G=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ and $g=\gcd(b,N)$, the position law is
 $$
@@ -66,73 +109,222 @@ $$
 g/N,&z\equiv ax\pmod g,\\
 0,&\text{otherwise}.
 \end{cases}
+\tag{Lemma 3.2}
 $$
-Indeed $|x\rangle\langle x|=N^{-1}\sum_m\omega^{-mx}D(0,m)$. After covariance, its $z$ diagonal entry receives contributions only from $m$ with $bm=0$ modulo $N$. Summing over these $g$ values gives $g/N$ when $dz\equiv x\pmod g$ and zero otherwise. Since $ad\equiv1\pmod g$, the condition is $z\equiv ax\pmod g$.
+Indeed $|x\rangle\langle x|=N^{-1}\sum_m\omega^{-mx}D(0,m)$. After covariance, $U_GD(0,m)U_G^\dagger=D(bm,dm)$, whose $z$ diagonal entry vanishes unless $bm\equiv0\pmod N$. Summing over these $g$ values of $m$ gives $g/N$ when $dz\equiv x\pmod g$ and zero otherwise. Since $ad\equiv1\pmod g$, the condition is $z\equiv ax\pmod g$.
 
-### 3.2 Principal Returns
+### 3.2 The Fidelity Law
 
-For an infinite-order $\gamma\in\mathrm{SL}_2(\mathbb Z)$ let $h=\operatorname{ord}_p(\gamma)$ and write $\gamma^h=I+p^kD$ with $k=v_p(\gamma^h-I)$. With $m=p^vu$ and $p\nmid u$, Section 2 gives
-$$
-\gamma^{hm}\equiv I+p^{k+v}uD\pmod{p^{k+v+1}}. \tag{3.1}
-$$
-Assume $D_{12}\not\equiv0\pmod p$. This holds whenever $\gamma_{12}\not\equiv0\pmod p$. Indeed $D\bmod p$ is nonzero and traceless and commutes with $\gamma\bmod p$. If $D_{12}\equiv0$, the second coordinate line is its eigenspace for the second diagonal entry, so $\gamma$ must preserve that line. More generally, because $D\bmod p$ is nonscalar, a basis change can make $D_{12}$ nonzero modulo $p$. The corresponding Weil change of basis then supplies a stabilizer start state with the same fidelity law.
+**Theorem 3.3 (Return-time fidelity for every infinite-order element).** Let $p$ be odd, $e\ge1$, $N=p^e$, and $\gamma=\left(\begin{smallmatrix}\gamma_{11}&\gamma_{12}\\\gamma_{21}&\gamma_{22}\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb Z)$ of infinite order. Let $h$ be the order of $\gamma$ modulo $p$, $k=v_p(\gamma^h-I)$, and $A$ the integer matrix with $\gamma^h=I+p^kA$. Write $U_\gamma$ for the Weil operator of Lemma 3.1.
 
-For $|\psi_j\rangle=U_\gamma^{hj}|x\rangle$, the position law and (3.1) give a uniform distribution on the $p^{e-s_j}$ sites $z\equiv x\pmod{p^{s_j}}$, where $s_j=\min(e,k+v_p(j))$ and $v_p(0)=+\infty$. Hence $H_{\mathrm{pos}}(\psi_j)=(e-s_j)\ln p$. By unitarity the overlap for $j,j'$ is the position probability at $x$ for the return $j'-j$. Thus
+1. $A\not\equiv0\pmod p$, and if $\gamma_{12}\not\equiv0\pmod p$ then $A_{12}\not\equiv0\pmod p$.
+2. If $A_{12}\not\equiv0\pmod p$, then for $x\in\mathbb Z/N\mathbb Z$ and $|\psi_j\rangle=U_\gamma^{hj}|x\rangle$,
 $$
-F(j,j')=|\langle\psi_j|\psi_{j'}\rangle|^2=p^{-(e-s(j,j'))},
-\qquad s(j,j')=\min(e,k+v_p(j'-j)).
+F(j,j')=|\langle\psi_j|\psi_{j'}\rangle|^2=p^{-(e-s)},\qquad s=\min\{e,\;k+v_p(j'-j)\}. \tag{3.1}
 $$
+The state $|\psi_j\rangle$ is uniform on the $p^{e-s_j}$ sites $z\equiv x\pmod{p^{s_j}}$, $s_j=\min(e,k+v_p(j))$, so its position entropy is $(e-s_j)\ln p$.
+3. Without a condition on $A_{12}$ there is $g\in\mathrm{SL}_2(\mathbb Z)$ such that the states $U_\gamma^{hj}U_g|x\rangle$ satisfy (3.1). If $\gamma_{12}\not\equiv0\pmod p$, $g=I$ works.
 
-**Corollary 3.7 (Ultrametric fidelity and refocusing).** The distance
+*Proof.* (1) $A\not\equiv0$ by the choice of $k$. Since $\gamma^h$ commutes with $\gamma$, so do $A$ and $A\bmod p$. From $\det(I+p^kA)=1$ we get $\operatorname{tr}A=-p^k\det A\equiv0\pmod p$. If $A_{12}\equiv0$, then $A\bmod p$ is lower triangular with diagonal $(a_0,-a_0)$. Either $a_0\not\equiv0$ and $\mathbb F_pe_2$ is the $(-a_0)$-eigenspace, or $a_0\equiv0$ and $\mathbb F_pe_2$ is the kernel. In both cases $\gamma\bmod p$ preserves $\mathbb F_pe_2$, so $\gamma_{12}\equiv0$.
+
+(2) Iterating Lemma 2.1(2) gives $\gamma^{hp^r}=I+p^{k+r}A_r$ with $A_r\equiv A\pmod p$. For $n=p^vu\ne0$ with $p\nmid u$, Lemma 2.1(1) then gives
+$$
+\gamma^{hn}\equiv I+p^{k+v}uA\pmod{p^{k+v+1}}.
+$$
+If $k+v<e$, the upper-right entry of $\gamma^{hn}\bmod p^e$ has valuation exactly $k+v$ and the upper-left entry is $\equiv1\pmod{p^{k+v}}$, so the position law gives the uniform distribution on $z\equiv x\pmod{p^{k+v}}$ and $|\langle x|U_\gamma^{hn}|x\rangle|^2=p^{k+v-e}$. If $k+v\ge e$, then $\gamma^{hn}\equiv I\pmod{p^e}$, $U_\gamma^{hn}$ is a scalar, and the fidelity is one. Since $\langle\psi_j|\psi_{j'}\rangle=\langle x|U_\gamma^{h(j'-j)}|x\rangle$, take $n=j'-j$.
+
+(3) $A\bmod p$ is nonzero and traceless, hence not scalar for odd $p$, so some $v\in\mathbb F_p^2$ is not an eigenvector. Choose $g\in\mathrm{SL}_2(\mathbb Z)$ whose second column reduces to $v$. Then $\gamma'=g^{-1}\gamma g$ has the same $h$ and $k$, its layer matrix $A'=g^{-1}Ag$ has $A'e_2\notin\mathbb F_pe_2$, so $A'_{12}\not\equiv0$. The unitary $U_g^\dagger U_\gamma U_g$ realizes $\gamma'$, so $|\langle x|U_g^\dagger U_\gamma^{hn}U_g|x\rangle|=|\langle x|U_{\gamma'}^{hn}|x\rangle|$, and (2) for $\gamma'$ gives (3.1). $\square$
+
+The hypothesis of part 2 is needed for the position state. At $p=3$, $e=3$, the position state gives $F=1$ for every pair under $\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ and $F=1/3$ where (3.1) predicts $1/9$ under $\left(\begin{smallmatrix}1&3\\1&4\end{smallmatrix}\right)$. Both have $A_{12}\equiv0$, and both obey (3.1) from $U_g|1\rangle$ with $g=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$.
+
+**Corollary 3.4 (Ultrametric fidelity and refocusing).** Under the hypotheses of Theorem 3.3(2), the distance
 $$
 d_F(j,j')=-\ln F(j,j')=\max(0,e-k-v_p(j'-j))\ln p
 $$
-descends to a strict ultrametric on $\mathbb Z/p^{\max(0,e-k)}\mathbb Z$. The valuation inequality for $(j_1-j_2)+(j_2-j_3)$ gives
+descends to an ultrametric on $\mathbb Z/p^{\max(0,e-k)}\mathbb Z$. The valuation inequality for $(j_1-j_2)+(j_2-j_3)$ gives
 $$
 d_F(j_1,j_3)\le\max\bigl(d_F(j_1,j_2),d_F(j_2,j_3)\bigr),
 $$
 with equality when the two distances on the right differ. Equivalently, $F(j_1,j_3)\ge\min(F(j_1,j_2),F(j_2,j_3))$. Returns refocus to $|x\rangle$ up to phase exactly when $j\equiv0\pmod{p^{\max(0,e-k)}}$.
 
-At $e\le k$, all returns refocus. At $e=k+1$, each nonzero tick modulo $p$ has position entropy $\ln p$ and each distinct pair of ticks modulo $p$ has fidelity $1/p$. At $e\ge k+2$, ticks $1$, $1+p$, and $2$ share the same position distribution and have fidelities $F(1,1+p)=p^{-(e-k-1)}$ and $F(1,2)=p^{-(e-k)}$. This gives the sharp depth for decoupling position distributions from fidelities between distinct return classes.
+At $e\le k$, all returns refocus. At $e=k+1$, each nonzero tick modulo $p$ has position entropy $\ln p$ and each distinct pair of ticks modulo $p$ has fidelity $1/p$. At $e\ge k+2$, ticks $1$, $1+p$ and $2$ share the same position distribution and have fidelities $F(1,1+p)=p^{-(e-k-1)}$ and $F(1,2)=p^{-(e-k)}$. So $e=k+2$ is the first depth at which position distributions and fidelities between distinct return classes decouple.
 
-### 3.3 Top-Digit Clock and Copy Recovery
+### 3.3 Clock Types and the Sign Level
 
-At depth $e\ge k+1$ the time $t_e=hp^{e-k-1}$ isolates the top-digit fiber because $\gamma^{t_e}\equiv I+p^{e-1}D\pmod{p^e}$. On the fiber spanned by $|x+p^{e-1}a\rangle$ for $a\in\mathbb F_p$, the Weyl shift by $p^{e-1}$ commutes with $U_\gamma^{t_e}$. In its Fourier eigenbasis with shift eigenvalue $\zeta^m$, $\zeta=e^{2\pi i/p}$, covariance of $Z$ gives the eigenvalue ratios $u_{m-1}/u_m=\zeta^{D_{12}(m-1/2)+D_{22}x}$. Thus, with a common phase $c$,
+**Theorem 3.5 (Three clock types).** Let $p$ be odd, $\gamma\in\mathrm{SL}_2(\mathbb Z)$, $t=\operatorname{tr}\gamma$ and $\Delta=t^2-4$.
+
+1. If $|t|\le1$, then $\gamma$ has order $4$, $6$ or $3$ (for $t=0,1,-1$), the same order modulo $p$, and it is never hidden. If $|t|\ge2$ and $\gamma\ne\pm I$, then $\gamma$ has infinite order.
+2. For $\gamma$ of infinite order, the reduction modulo $p$ has exactly one of three types. It is *split* when $\left(\frac\Delta p\right)=1$: $\gamma$ is conjugate over $\mathbb F_p$ to $\mathrm{diag}(\lambda,\lambda^{-1})$ and $h=\operatorname{ord}\lambda$ divides $p-1$. It is *non-split* when $\left(\frac\Delta p\right)=-1$: the eigenvalues are $\lambda$ and $\lambda^{-1}=\lambda^p$ in $\mathbb F_{p^2}\setminus\mathbb F_p$ and $h$ divides $p+1$. It is *null* when $p\mid\Delta$: $\gamma\equiv\varepsilon(I+M)$ with $\varepsilon=\pm1$ and $M^2\equiv0$, and $h\in\{1,2\}$ if $M\equiv0$, otherwise $h=p$ for $\varepsilon=1$ and $h=2p$ for $\varepsilon=-1$.
+3. For $p\ge5$ the maximal values $p-1$, $p$ (and $2p$), and $p+1$ are each attained by an infinite-order element of $\mathrm{SL}_2(\mathbb Z)$. At $p=3$ the split type is empty, while the null and non-split maxima are attained.
+4. In every type, Theorems 2.3, 3.3 and 3.6 apply unchanged. The type constrains $h$, and $h$ decides whether there is a sign bit. It changes neither the layer structure nor the fidelity law.
+
+*Proof.* (1) For $t=0,1,-1$ the characteristic polynomial is $\Phi_4$, $\Phi_6$ or $\Phi_3$, and Theorem 2.2 makes reduction injective on $\langle\gamma\rangle$. For $|t|=2$, $\gamma=\pm(I+M)$ with $M^2=0$ and $\gamma^n=(\pm1)^n(I+nM)$. For $|t|\ge3$ there is a real eigenvalue of absolute value greater than one. (2) If $p\nmid\Delta$ the characteristic polynomial has two distinct roots with product one, in $\mathbb F_p$ when $\Delta$ is a square and otherwise in $\mathbb F_{p^2}$, where Frobenius swaps them, so $\lambda^{p+1}=1$. If $p\mid\Delta$ then $t\equiv2\varepsilon$, Cayley–Hamilton gives $(\gamma-\varepsilon I)^2\equiv0$, and $\gamma^n\equiv\varepsilon^n(I+nM)$ with $M=\varepsilon\gamma-I$. (3) For a primitive root $g$ modulo $p\ge5$ and an integer $t\ge3$ with $t\equiv g+g^{-1}$, the companion matrix $\left(\begin{smallmatrix}t&-1\\1&0\end{smallmatrix}\right)$ has $h=p-1$. A generator $\lambda$ of the norm-one subgroup of $\mathbb F_{p^2}^\times$, of order $p+1$, and $t\equiv\lambda+\lambda^p$ give $h=p+1$. The matrices $\pm\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ give $h=p$ and $2p$. At $p=3$, $\mathbb F_3^\times=\{\pm1\}$ forces $\lambda=\lambda^{-1}$. (4) Those theorems assume only infinite order, and for the position start $A_{12}\not\equiv0$. $\square$
+
+**Theorem 3.6 (The sign level).** Let $p$ be odd, $\gamma\in\mathrm{SL}_2(\mathbb Z)$ of infinite order, and $h$, $k$, $N_m=hp^{\max(0,m-k)}$ as above.
+
+1. In any $G\le\mathrm{GL}_2(\mathbb Z)$ containing $\gamma$, every element of finite order other than $I$, in particular $-I$ and every reversor of finite order, acts nontrivially on $\mathbb Z^2/p\mathbb Z^2$, so every $K_m(G)$ is torsion-free.
+2. $-I\in\langle\gamma\bmod p\rangle$ if and only if $h$ is even. In that case $\gamma^{N_m/2}\equiv-I\pmod{p^m}$ for every $m\ge1$. If $h$ is odd, no power of $\gamma$ is $\equiv-I$ modulo any $p^m$.
+3. If $h$ is even, $K_m(\langle\gamma,-I\rangle)=\langle-\gamma^{N_m/2}\rangle$, which contains $K_m(\langle\gamma\rangle)$ with index two. Neither $-I$ nor $\gamma^{N_m/2}$ is hidden at level $m$, but their product is. The extra $\mathbb Z/2$ does not accumulate: for $m\ge k$ each further digit still reveals a layer $\mathbb Z/p$.
+4. If $\rho\in\mathrm{GL}_2(\mathbb Z)$ satisfies $\rho\gamma\rho^{-1}=\gamma^{-1}$, conjugation by $\rho$ preserves each $K_m(\langle\gamma\rangle)$ and acts on each layer $K_m/K_{m+1}\cong\mathbb Z/p$, $m\ge k$, as $-1$.
+5. Let $\Pi|z\rangle=|-z\rangle$ on $\mathbb C^{p^e}$. Then $\Pi D(v)\Pi^{-1}=D(-v)$ and $\Pi$ commutes with every $U_\gamma$. If $h$ is even, $U_\gamma^{N_e/2}=c\,\Pi$ for a phase $c$. On the parity states $(|x\rangle\pm|-x\rangle)/\sqrt2$, $x\not\equiv0$, the origin value of the finite Wigner function, $W(0,0)=\operatorname{tr}(\rho\Pi)/p^e$, stays $\pm p^{-e}$ at all times.
+
+*Proof.* (1) is Theorem 2.2 with $m=1$. (2) An involution of $\mathrm{SL}_2(\mathbb F_p)$ is $\pm I$, since eigenvalues $1,-1$ would give determinant $-1$. So $\gamma^{h/2}\equiv-I\pmod p$ when $h$ is even, and $\gamma^n\equiv-I$ forces $h\mid2n$, $h\nmid n$. For the lift write $\gamma^{h/2}=-(I+p^{k'}Y)$ with $Y\not\equiv0$. Then $\gamma^h=I+2p^{k'}Y+p^{2k'}Y^2$, so $k'=k$ for odd $p$. Iterating Lemma 2.1(2) for $I+p^kY$ gives $\gamma^{(h/2)p^r}=(-1)^{p^r}(I+p^kY)^{p^r}\equiv-I\pmod{p^{k+r}}$, and $r=\max(0,m-k)$ gives the claim. (3) The elements of $\langle\gamma,-I\rangle$ are $\pm\gamma^n$, and $-\gamma^n\in K_m$ exactly when $n\equiv N_m/2\pmod{N_m}$. Then $(-\gamma^{N_m/2})^2=\gamma^{N_m}$, and $K_{m+1}=\langle(-\gamma^{N_m/2})^p\rangle$ for $m\ge k$. (4) $\rho\gamma^n\rho^{-1}=\gamma^{-n}$. (5) $\Pi D(q,m)\Pi^{-1}|z\rangle=\omega^{-m(z-q/2)}|z-q\rangle=D(-q,-m)|z\rangle$, so $\Pi$ realizes $-I$. Each $U_\gamma$ is a phase times a word in $\widehat L^{\pm1}$ and $\mathcal F^{\pm1}$, and $\Pi$ commutes with both. If $h$ is even, $U_\gamma^{N_e/2}$ and $\Pi$ realize the same element and differ by a scalar. For odd $N$ the phase-point operator at the origin is $N^{-1}\sum_vD(v)=\Pi$, which gives $W(0,0)=\operatorname{tr}(\rho\Pi)/N$, and it is conserved because $\Pi$ commutes with $U_\gamma$. $\square$
+
+The sign is therefore not attached to a particular depth. It is present at every depth, carried by the half-period $N_e/2$, and only the length of the half-period changes with depth.
+
+### 3.4 Top-Digit Clock and Copy Recovery
+
+**Proposition 3.7 (The top-digit clock).** Under the hypotheses of Theorem 3.3(2), let $e\ge k+1$ and $t_e=hp^{e-k-1}$, so that $\gamma^{t_e}\equiv I+p^{e-1}A\pmod{p^e}$. The operator $U_\gamma^{t_e}$ preserves the fiber spanned by $|x+p^{e-1}a\rangle$, $a\in\mathbb F_p$, and commutes there with the Weyl shift by $p^{e-1}$. In its Fourier eigenbasis, with shift eigenvalue $\zeta^m$ and $\zeta=e^{2\pi i/p}$, covariance of $Z$ gives the eigenvalue ratios $u_{m-1}/u_m=\zeta^{A_{12}(m-1/2)+A_{22}x}$. Thus, with a common phase $c$,
 $$
 u_m=c\,\zeta^{f(m)},\qquad
-f(m)=-\tfrac{D_{12}}2m^2-D_{22}xm=\alpha(m-m_0)^2+f_0.
+f(m)=-\tfrac{A_{12}}2m^2-A_{22}xm=\alpha(m-m_0)^2+f_0 ,
 $$
+with $\alpha=-A_{12}/2\ne0$ and $m_0=-A_{22}x/A_{12}$ in $\mathbb F_p$.
 
-For $p$ equally likely ticks, let $w_\ell$ denote the probability weight in the $\ell$th Fourier character of the clock. Averaging a POVM over the clock makes it covariant without changing its success probability. In the normalized character components of the starting state, covariance fixes each diagonal element of the measurement seed at $1/p$, and positivity bounds each off-diagonal element by $1/p$ in modulus. The aligned rank-one seed attains these bounds, giving
-$$
-P_{\mathrm{opt}}=\frac1p\left(\sum_\ell\sqrt{w_\ell}\right)^2.
-$$
+*Proof.* Put $\delta=p^{e-1}$ and $V=U_\gamma^{t_e}$. By the proof of Theorem 3.3, $\gamma^{t_e}\equiv I+\delta A\pmod{p^e}$. Since $(I+\delta A)(0,p)^{\mathsf T}\equiv(0,p)^{\mathsf T}$, $V$ commutes with $D(0,p)$, whose eigenspace containing $|x\rangle$ is the fiber $\mathcal H_x=\mathrm{span}\{|x+\delta a\rangle\}$, so $V$ preserves $\mathcal H_x$. Since $e\ge2$, $\delta^2\equiv0\pmod{p^e}$, so $(I+\delta A)(\delta,0)^{\mathsf T}\equiv(\delta,0)^{\mathsf T}$ and $V$ commutes with the restriction $X_\delta$ of $D(\delta,0)$. Let $Z_x$ be the restriction of $\omega^{-x}D(0,1)$, so $Z_x|x+\delta a\rangle=\zeta^a|x+\delta a\rangle$. Covariance gives $VD(0,1)V^\dagger=D(\delta A_{12},1+\delta A_{22})$, which multiplies $|x+\delta a\rangle$ by $\omega^x\zeta^{a+A_{12}/2+A_{22}x}$ and moves it to $|x+\delta(a+A_{12})\rangle$, so $VZ_xV^\dagger=\zeta^{A_{12}/2+A_{22}x}X_\delta^{A_{12}}Z_x$ on $\mathcal H_x$. In the basis $|m\rangle=p^{-1/2}\sum_a\zeta^{-ma}|x+\delta a\rangle$ one has $X_\delta|m\rangle=\zeta^m|m\rangle$, with distinct eigenvalues, and $Z_x|m\rangle=|m-1\rangle$. So $V|m\rangle=u_m|m\rangle$, and applying the relation to $|m\rangle$ gives $u_{m-1}/u_m=\zeta^{A_{12}(m-1/2)+A_{22}x}$. Since $f(m-1)-f(m)=A_{12}(m-1/2)+A_{22}x$, the ratio $u_m/\zeta^{f(m)}$ is constant. $\square$
 
-**Corollary 3.11 (Quadratic clock).** Up to an affine relabeling, the weights for one copy are the square-value distribution, and multiple copies convolve it. Let $\varepsilon=\left(\frac{-1}{p}\right)$. The sum of two squares has $p+\varepsilon(p-1)$ representations at zero and $p-\varepsilon$ at every other value. Its weight is $\mu+(\varepsilon/p)(\delta_0-\mu)$ with $\mu$ uniform. Convolving gives
+For equally likely ticks of a covariant family, the optimal read has a closed form.
+
+**Theorem 3.8 (Optimal read of a covariant family).** Let $T$ be a finite abelian group with a unitary representation $j\mapsto V_j$, let $|\psi_j\rangle=V_j|\psi_0\rangle$ for $j\in T$ with equal priors, and let $w_\chi$ be the weight of $|\psi_0\rangle$ in the $\chi$-isotypic subspace, for $\chi$ in the character group of $T$. The optimal success probability is
+$$
+P_{\mathrm{opt}}=\frac1{|T|}\left(\sum_\chi\sqrt{w_\chi}\right)^2 .
+$$
+A cyclic family $V^j|\psi_0\rangle$ whose generator has $V^n$ scalar is the case $T=\mathbb Z/n$ after rephasing $V$ so that $V^n=I$, which changes no state up to phase.
+
+*Proof.* The family lies in the span of the normalized isotypic components of $|\psi_0\rangle$, on which $V_j$ acts by $\chi(j)$. Averaging a POVM over $T$ makes it covariant without changing its success probability. In the normalized components, covariance fixes each diagonal element of the measurement seed at $1/|T|$, and positivity bounds each off-diagonal element by $1/|T|$ in modulus. The aligned rank-one seed attains these bounds. $\square$
+
+**Corollary 3.9 (Quadratic clock).** Rephase $V=U_\gamma^{t_e}$ on the fiber of Proposition 3.7 so that $V^p=I$. Since $|\langle m|x\rangle|^2=1/p$ for every $m$, up to an affine relabeling the weights of the top-digit clock for one copy are the square-value distribution on $\mathbb F_p$, and multiple copies convolve it. Let $\epsilon_p=\left(\frac{-1}{p}\right)$. The sum of two squares has $p+\epsilon_p(p-1)$ representations at zero and $p-\epsilon_p$ at every other value, so its weight is $\mu+(\epsilon_p/p)(\delta_0-\mu)$ with $\mu$ uniform. Since $(\delta_0-\mu)^{*2}=\delta_0-\mu$ and $\mu*(\delta_0-\mu)=0$, convolving gives
 $$
 P_1=\frac{(1+(p-1)/\sqrt2)^2}{p^2},\qquad
-P_{2r}=\frac{\bigl(\sqrt{1+(p-1)(\varepsilon/p)^r}+(p-1)\sqrt{1-(\varepsilon/p)^r}\bigr)^2}{p^2}.
+P_{2r}=\frac{\bigl(\sqrt{1+(p-1)(\epsilon_p/p)^r}+(p-1)\sqrt{1-(\epsilon_p/p)^r}\bigr)^2}{p^2}.
 $$
-In particular,
+In particular
 $$
-P_2=\frac{\bigl(\sqrt{p+\varepsilon(p-1)}+(p-1)\sqrt{p-\varepsilon}\bigr)^2}{p^3},
+P_2=\frac{\bigl(\sqrt{p+\epsilon_p(p-1)}+(p-1)\sqrt{p-\epsilon_p}\bigr)^2}{p^3},
 \qquad
 1-P_{2r}=\frac{p-1}{4}p^{-2r}+O(p^{-3r})
 $$
-as $r\to\infty$ for fixed $p$.
+as $r\to\infty$ for fixed $p$. At $p=109$, $P_1=0.5038073449$ and $P_2=0.9984301922$.
 
-For the real golden sampling kernel $K_{ij}=\rho^{|t_i-t_j|}$ with $\rho=\varphi^{-1}$ and gaps $t_i-t_{i-1}\ge g>0$, the adjacent-difference inverse and geometric row-sum bounds give
+## 4. The Tower Theorem
+
+Throughout this section $p$ is odd, $N=p^e$, $U_G$ realizes $G$ as in Lemma 3.1, and for a clock $\gamma$ of infinite order $h$, $k$, $A$ and $N_m=hp^{\max(0,m-k)}$ are as in Theorems 2.3 and 3.3. Write $\Gamma(p^m)$ for the principal congruence subgroup of level $p^m$ in $\mathrm{SL}_2(\mathbb Z)$.
+
+**Theorem 4.1 (Precision readings of $\mathrm{SL}_2(\mathbb Z)$ at an odd prime).** Read $\mathbb Z^2$, and its quantum lift on $\mathbb C^{p^e}$, at precision $p^e$.
+
+1. The symmetries of finite order, namely $-I$ and the elliptic elements of order $3$, $4$ and $6$ (among them the quarter-turn $J$, realized by the Fourier transform), are visible at the first digit and never hidden. The only ones that normalize a given clock $\langle\gamma\rangle$ are $\pm I$, which fix its layers, and reversors of $\gamma$, which act on them as $-1$. Elements of order $3$ and $6$ normalize no clock. For the whole group the layer at each level $m\ge1$ is $\Gamma(p^m)/\Gamma(p^{m+1})\cong\mathfrak{sl}_2(\mathbb F_p)$, on which finite-order elements act by conjugation.
+2. Every symmetry of infinite order is a clock of one of three types, split, null or non-split, and its first-digit period $h$ divides $p-1$, equals $p$ or $2p$, or divides $p+1$.
+3. For each clock, past the threshold $k$ each further digit hides exactly one more base-$p$ digit of its return time. A quantum reading from a suitable start state distinguishes two returns with fidelity $p^{-(e-s)}$, $s=\min(e,k+v_p(j'-j))$, for all three types.
+4. When $h$ is even, the half-period is the sign: $\gamma^{N_e/2}\equiv-I\pmod{p^e}$, its quantum lift is the parity $\Pi$, and together with $-I$ it gives the hidden group one extra $\mathbb Z/2$ at every level without changing the per-digit layers.
+5. The trace reads the layer at level $m$ through the quadratic form $\det$ on $\mathfrak{sl}_2(\mathbb F_p)$, at valuation $2m$. For a clock it reads the return $\gamma^n$ at valuation $2s_n+\eta$, with $\eta=0$ for split and non-split clocks and $\eta\ge1$ for null clocks with $\gamma\bmod p\ne\pm I$. So for split and non-split clocks at precision $p^e$ the return test $\operatorname{tr}\gamma^n\equiv2$ detects only returns to level $\lceil e/2\rceil$, although the trace values carry more; for null clocks the excess $\eta$ lowers the threshold for returns to $\lceil(e-\eta)/2\rceil$. The trace gives each return the same value as its reverse, and the Chebyshev maps $D_n=\operatorname{tr}\circ(\gamma\mapsto\gamma^n)$ move the valuation by $2v_p(n)$. For split and non-split clocks the sign is recovered at valuation $s_n+k$ by the polarization $\operatorname{tr}((\gamma^n-I)(\gamma^h-I))$. For every clock the quantum trace $|\operatorname{tr}U_G|^2=\#\mathrm{Fix}(G)$ separates all $e+1$ depths.
+6. For a split or non-split clock with $e>k$, a reversor $\rho$ exists modulo $p^e$. If $a$ is an eigenvector of $U_\gamma$ and $U_\rho a$ has the same first-level eigenvalue and a different hidden charge, then $a$ and $U_\rho a$ span a qubit whose $X$ coordinate survives the first-level clock, is erased by the hidden clock $U_\gamma^h$, and is invisible to every Weyl operator $D(p^{e-k}w)$. A split clock with $h$ even has $p^{e-k}-1$ such eigenvalue pairs, and at $e=k+1$ each eigenvalue in a pair has multiplicity $(p-1)p^{k-1}/h$.
+
+*Proof.* Part 1 is Theorem 2.2 and Theorem 3.6(1),(4), plus two facts proved here. For the layer, $I+p^mX\mapsto X\bmod p$ is a homomorphism with kernel $\Gamma(p^{m+1})$, since $(I+p^mX)(I+p^mY)=I+p^m(X+Y)+p^{2m}XY$; its image is traceless because $\det(I+p^mX)=1$, and every traceless residue occurs because $I+p^mX$ with $\operatorname{tr}X\equiv0\pmod p$ has determinant $\equiv1\pmod{p^{m+1}}$ and $\mathrm{SL}_2(\mathbb Z)\to\mathrm{SL}_2(\mathbb Z/p^{m+1})$ is onto. For the normalizers, let $\vartheta$ have finite order with $\vartheta\gamma\vartheta^{-1}=\gamma^{\pm1}$. If the sign is $+$ and $\gamma$ is hyperbolic, $\vartheta$ is diagonal in the eigenbasis of $\gamma$ with eigenvalues $\pm1$; the eigenlines of $\gamma$ are irrational and those of a rational involution with eigenvalues $1,-1$ are rational, so $\vartheta=\pm I$. If $\gamma=\pm(I+M)$ with $M\ne0$, then $\vartheta$ preserves $\ker M$ and has the form $\pm(I+cM)$, of finite order only for $c=0$. If the sign is $-$ and $\vartheta$ has order $3$ or $6$, then $\vartheta^3=\pm I$ is central while an odd power of a reversor still reverses, so $\gamma=\gamma^{-1}$, which is impossible. Part 2 is Theorem 3.5, part 3 is Theorems 2.3 and 3.3, part 4 is Theorem 3.6, part 5 is Theorem 4.3 and Proposition 4.4, and part 6 is Theorem 4.6. $\square$
+
+What the theorem says about depth is the following. The first digit carries the clock periods. For each clock, every deeper digit carries one hidden $\mathbb Z/p$ layer of its return time, of the same form at every depth and read with the same fidelity law. For the full group the layer at every depth is the same $\mathfrak{sl}_2(\mathbb F_p)$. The sign rides along at every depth as the half-period. What changes from depth to depth is the integer $e-s$ in the fidelity, not the kind of structure. The theorem does not cover the entanglement between digits or the condition-number ladder of Section 4.3, and neither is a statement about clocks.
+
+### 4.1 The Trace Coordinate and the Chebyshev Fold
+
+For a clock $\gamma$ put $t=\operatorname{tr}\gamma$, $\Delta=t^2-4$, $s_n=v_p(\gamma^n-I)$ without truncation at $e$, $Y=2\gamma-tI$, the scalar depth $\sigma=v_p(Y)$, and the nilpotency excess $\eta=v_p(\Delta)-2\sigma$, with $\eta=\infty$ when $\Delta=0$. Write $\mathcal U_n(t)$ for the Lucas polynomials and $D_n(x)$ for the Dickson polynomials; Weyl operators always carry an argument, $D(v)$.
+
+**Lemma 4.2 (Lucas and Dickson).** Let $\gamma\in\mathrm{SL}_2(\mathbb Z)$ and define $\mathcal U_0=0$, $\mathcal U_1=1$, $\mathcal U_{n+1}=t\,\mathcal U_n-\mathcal U_{n-1}$, and $D_0=2$, $D_1=x$, $D_{n+1}=xD_n-D_{n-1}$. For every integer $n$:
+
+1. $\gamma^n=\mathcal U_n(t)\,\gamma-\mathcal U_{n-1}(t)\,I$;
+2. $\operatorname{tr}\gamma^n=D_n(t)$, and $D_m\circ D_n=D_{mn}$;
+3. $2\gamma^n-D_n(t)I=\mathcal U_n(t)\,Y$, where $Y$ is traceless with $Y^2=\Delta I$;
+4. $D_n(t)^2-4=\Delta\,\mathcal U_n(t)^2$.
+
+*Proof.* (1) is Cayley–Hamilton, $\gamma^2=t\gamma-I$, and induction in both directions. Taking the trace gives (2), and composition follows from $\operatorname{tr}((\gamma^n)^m)=D_m(\operatorname{tr}\gamma^n)$ for any $\gamma$ of trace $x$. (3) follows by substitution, and $Y^2=4\gamma^2-4t\gamma+t^2I=\Delta I$. Squaring (3) and applying Cayley–Hamilton to $\gamma^n$ gives (4). $\square$
+
+$D_n(x)=2T_n(x/2)$ is the normalized Chebyshev polynomial, and $D_2(x)=x^2-2$ is the angle-doubling map.
+
+**Theorem 4.3 (The trace coordinate).**
+
+1. *Fold at the centre.* For $\varepsilon=\pm1$, $m\ge1$ and $M=\varepsilon(I+p^mX)\in\mathrm{SL}_2(\mathbb Z_p)$, $\operatorname{tr}M-2\varepsilon=-\varepsilon p^{2m}\det X$. So $v_p(\operatorname{tr}M-2\varepsilon)\ge2m$, with equality exactly when $X\bmod p$ is not nilpotent. The trace sees a layer element $X\bmod p\in\mathfrak{sl}_2(\mathbb F_p)$ only through $\det$, and $X$ and $-X$ give the same reading.
+2. *The angle-doubling fold read as a clock.* For $x\in\mathbb Z$ put $g_x=\left(\begin{smallmatrix}x&-1\\1&0\end{smallmatrix}\right)$, so $D_2(x)=\operatorname{tr}g_x^2$. If $x=p^eu$ with $e\ge1$ and $u$ a unit, then $g_x\equiv J^{-1}\pmod{p^e}$ and $g_x$ is a clock of infinite order with $h=4$ and $k=e$. The fold $D_2(x)-D_2(0)=p^{2e}u^2$ is part 1 with $\varepsilon=-1$, $m=e$ and $X=-ug_x$. An output read to $K$ digits fixes the input to only $\lceil K/2\rceil$ digits.
+3. *Depth law.* $\eta\ge0$, and $\eta=0$ exactly when $Y/p^\sigma\bmod p$ is not nilpotent. For every $n$ with $s_n\ge1$, $v_p(\operatorname{tr}\gamma^n-2)=2s_n+\eta$. If $p\nmid\Delta$ then $\sigma=\eta=0$, and with $\gamma^n=I+p^{s_n}X_n$ the leading digit $(\operatorname{tr}\gamma^n-2)/p^{2s_n}\equiv-\det X_n$ has Legendre symbol $\left(\frac\Delta p\right)$. Null clocks with $\gamma\bmod p\ne\pm I$ have $\sigma=0$ and $\eta\ge1$, and unipotent clocks have $\eta=\infty$.
+4. *The trace observer.* If $p\nmid\Delta$, then $\{n\ge1:\operatorname{tr}\gamma^n\equiv2\pmod{p^e}\}=\{n\ge1:N_{\lceil e/2\rceil}\mid n\}$. The layers $K_m$ with $\max(k,\lceil e/2\rceil)\le m<e$ all pass this test. For $s\ge k$, the $p-1$ returns $\gamma^{N_su}$, $1\le u\le p-1$, are distinct modulo $p^{s+1}$, but they have exactly $(p-1)/2$ distinct traces modulo $p^{2s+1}$, because $u$ and $-u$ give the same trace.
+5. *Chebyshev maps move depth by layers.* If $s_n\ge1$ and $m\ge1$, then $v_p(D_m(\operatorname{tr}\gamma^n)-2)=2(s_n+v_p(m))+\eta$. So $D_m$ with $p\nmid m$, and every iterate $D_2^{\,r}=D_{2^r}$, leaves the depth unchanged, while $D_p$ moves it by one layer.
+6. *The signed read is a polarization.* Let $n=hp^vu$ with $p\nmid u$, so $s_n=k+v$. Then
 $$
-\frac{1-r_*}{1+r_*}\le\lambda_{\min}(K)\le\lambda_{\max}(K)\le
-\frac{1+r_*}{1-r_*},\qquad r_*=\rho^g .
+B(n):=\operatorname{tr}\gamma^{n+h}-\operatorname{tr}\gamma^n-\operatorname{tr}\gamma^h+2=\operatorname{tr}\bigl((\gamma^n-I)(\gamma^h-I)\bigr)\equiv p^{s_n+k}\,u\,\operatorname{tr}(A^2)\pmod{p^{s_n+k+1}},
 $$
-Here the row sums of both $K$ and the absolute tridiagonal inverse are bounded by $(1+r_*)/(1-r_*)$. For positive integer gaps this gives $\kappa_2(K)\le\varphi^6$. [Golden-transform conditioning](../research/papers/mathematics-of-hidden-information/quantum-information-and-geometry.md#sharp-real-bounds-and-the-best-place-to-repair-a-gap)
+and $B(-n)\equiv-B(n)\pmod{p^{s_n+k+1}}$. If $p\nmid\Delta$, then $\operatorname{tr}(A^2)\equiv-2\det A$ is a unit, so the unsigned trace defect sits at valuation $2s_n$ while $B$ sits at valuation $s_n+k$ and carries $u$ with its sign.
 
-## 4. The Quadratic Linearization Trichotomy
+*Proof.* (1) $1=\det(I+p^mX)=1+p^m\operatorname{tr}X+p^{2m}\det X$ gives $\operatorname{tr}M-2\varepsilon=\varepsilon p^m\operatorname{tr}X=-\varepsilon p^{2m}\det X$. A traceless $2\times2$ matrix modulo $p$ is nilpotent exactly when its determinant vanishes. (2) $g_x-J^{-1}=\mathrm{diag}(x,0)$, and $g_x^4-I=x(x^2g_x-2g_x-xI)$ with the bracket $\equiv-2J^{-1}$ modulo $p$, so $h=4$ and $k=e$. The fold is part 1 with $M=g_x^2=-(I-p^eug_x)$, and $D_2(x)\equiv D_2(0)\pmod{p^K}$ exactly when $v_p(x)\ge\lceil K/2\rceil$. (3) $Y^2=\Delta I$ gives $v_p(\Delta)\ge2\sigma$, with equality exactly when $(Y/p^\sigma)^2\not\equiv0$. By Lemma 4.2(3), $2(\gamma^n-I)=(D_n-2)I+\mathcal U_nY$. The residue $\bar Y=Y/p^\sigma\bmod p$ is traceless and nonzero, hence not scalar, so $v_p(aI+bY)=\min(v_p(a),v_p(b)+\sigma)$ and $s_n=\min(v_p(D_n-2),\tau)$ with $\tau=v_p(\mathcal U_n)+\sigma$. If $s_n\ge1$ then $D_n+2$ is a unit, and Lemma 4.2(4) gives $v_p(D_n-2)=2\tau+\eta\ge\tau$, so $s_n=\tau$ and $v_p(D_n-2)=2s_n+\eta$. If $p\nmid\Delta$, then $X_n\equiv\beta\bar Y$ with $\beta\in\mathbb F_p^\times$ because $X_n$ commutes with the regular semisimple $\gamma$, and $-\det X_n\equiv\beta^2\Delta$. For a null clock with $\gamma\bmod p\ne\pm I$, $\gamma\equiv\varepsilon(I+M)$ with $M\not\equiv0$ gives $t\equiv2\varepsilon$ and $Y\equiv2\varepsilon M\not\equiv0\pmod p$, so $\sigma=0$, and $p\mid\Delta$ gives $\eta=v_p(\Delta)\ge1$; a unipotent clock has $\Delta=0$. (4) If $p\nmid\Delta$ and $\operatorname{tr}\gamma^n\equiv2\pmod p$, then the semisimple $\gamma^n\bmod p$ is $I$, so $s_n\ge1$, and by part 3 the congruence modulo $p^e$ holds exactly when $s_n\ge\lceil e/2\rceil$. For the returns, Lemma 2.1 gives $\gamma^{N_su}\equiv I+p^suX\pmod{p^{s+1}}$ with a fixed $X\not\equiv0$, and the leading trace digit is $-u^2\det X$. (5) $D_m(\operatorname{tr}\gamma^n)=\operatorname{tr}\gamma^{nm}$ and $s_{nm}=s_n+v_p(m)$ by Lemma 2.1. (6) $\operatorname{tr}((P-I)(Q-I))=\operatorname{tr}PQ-\operatorname{tr}P-\operatorname{tr}Q+2$, $\gamma^{\pm n}-I\equiv\pm p^{s_n}uA\pmod{p^{s_n+1}}$ by the proof of Theorem 3.3, and $\gamma^h-I=p^kA$. Since $\operatorname{tr}A\equiv0$, $\operatorname{tr}(A^2)\equiv-2\det A$, which is a unit when $A$ is not nilpotent modulo $p$, as part 3 shows for $p\nmid\Delta$. $\square$
 
-### 4.1 The Polarization Map
+The trace map $\mathrm{SL}_2\to\mathbb A^1$ is the quotient by conjugation. On the layer $\Gamma(p^m)/\Gamma(p^{m+1})\cong\mathfrak{sl}_2(\mathbb F_p)$ of Theorem 4.1(1) it restricts to the quadratic form $\det$, shifted to valuation $2m$, and it loses three things. Depth is doubled, so for split and non-split clocks the return test by trace detects only level $\lceil e/2\rceil$. The sign is lost, because a reversor conjugates $\gamma^n$ to $\gamma^{-n}$ and the trace is a class function. Nilpotent layers are read late or never. The trace values carry more than the return test: for $C$ at $109^2$, $\operatorname{tr}C=3$ but $\operatorname{tr}C^{55}\equiv7088$, so $n\mapsto\operatorname{tr}C^n\bmod109^2$ is not periodic with period $N_1=54$, and the polarization of part 6, built from traces, separates deeper levels. Near $\pm2$ the $p$-adic dynamics of $D_2$ never creates or destroys a hidden digit, since $D_2(\pm2+y)-2=\pm4y+y^2$ has the valuation of $y$.
 
-**Lemma 4.1 (Universal Polarization Jacobian).** Let $R$ be a commutative ring with involution $\sigma$, let $r\ge1$, and let $B$ on $R^r$ be Hermitian, with the convention that it is $\sigma$-linear in its first argument and linear in its second. This includes symmetric bilinear forms when $\sigma=\mathrm{id}$. Write $Q(u)=B(u,u)$ and define
+**Proposition 4.4 (The quantum trace is not folded in depth).** For $G\in\mathrm{SL}_2(\mathbb Z/p^e)$, $|\operatorname{tr}U_G|^2=\#\{w\in(\mathbb Z/p^e)^2:Gw=w\}$. If $G=I+p^sX$ with $s<e$ and $X\not\equiv0\pmod p$, then
+$$
+|\operatorname{tr}U_G|^2=p^{\min(e+s,\;2s+v_p(\det X))}=p^{\min(e+s,\;v_p(\operatorname{tr}G-2))},
+$$
+and $|\operatorname{tr}U_G|^2=p^{2e}$ if $s\ge e$. In the second form $G$ is lifted to $\mathrm{SL}_2(\mathbb Z_p)$, and the value does not depend on the lift. For $G=\gamma^n$ with $\gamma$ a clock and $s=\min(e,s_n)$, the value is strictly increasing in $s$. For a split or non-split clock it is $p^{2s}$ for $0\le s\le e$, so the quantum trace on $\mathbb C^{p^e}$ separates all $e+1$ depths, whereas the classical trace modulo $p^e$ equals $2$ for every $s\ge\lceil e/2\rceil$. For a null clock with excess $\eta$ it is $p^{\min(e+s,2s+\eta)}$ for $1\le s<e$ and at most $p^{\min(e,\eta)}$ at $s=0$.
+
+*Proof.* $\mathrm{Ad}_{U_G}$ permutes the Hilbert–Schmidt orthogonal basis $\{D(w)\}$ by $D(w)\mapsto D(Gw)$, so its trace is the number of fixed labels. As a superoperator $\mathrm{Ad}_U=U\otimes\bar U$, whose trace is $|\operatorname{tr}U|^2$. Next, $Gw=w$ exactly when $Xw\equiv0\pmod{p^{e-s}}$. $X$ is primitive with Smith form $\mathrm{diag}(1,p^{v_p(\det X)})$, so the solutions number $p^{2s}p^{\min(v_p(\det X),e-s)}$. The second form is Theorem 4.3(1), and both forms equal $p^{2s+\min(e-s,v_p(\det X))}$ with $\det X$ determined modulo $p^{e-s}$. For a clock, $1\le s<e$ gives $v_p(\operatorname{tr}\gamma^n-2)=2s+\eta$ by Theorem 4.3(3), which is $2s$ when $p\nmid\Delta$. At $s=0$ the matrix $G-I$ is nonzero modulo $p$ with $\det(G-I)=2-\operatorname{tr}G$, so the same count gives $p^{\min(e,v_p(\operatorname{tr}G-2))}$. For split and non-split clocks $G-I$ is then invertible modulo $p$, giving $1$. For a null clock either $\operatorname{tr}G\equiv-2$, giving $1$, or $G\equiv I+nM$ with $p\nmid n$, and Lemma 4.2(4) with $\mathcal U_n(t)\equiv\pm n$ a unit gives valuation $\eta$. $\square$
+
+### 4.2 Hidden Qubits
+
+**Lemma 4.5 (Hidden layers commute with coarse Weyl operators).** Let $1\le m\le e$ and $G\in\mathrm{SL}_2(\mathbb Z)$. Then $U_G$ commutes with every $D(p^{e-m}w)$, $w\in(\mathbb Z/p^e)^2$, if and only if $G\equiv I\pmod{p^m}$.
+
+*Proof.* $U_GD(p^{e-m}w)U_G^\dagger=D(p^{e-m}Gw)$, which equals $D(p^{e-m}w)$ exactly when $p^{e-m}(G-I)w\equiv0\pmod{p^e}$. $\square$
+
+Let $\gamma$ be a clock with $p\nmid\Delta$, so $\gcd(h,p)=1$, and let $e>k$. Rephase $U=U_\gamma$ so that $U^{N_e}=I$, and put $U_{\mathrm{vis}}=U^{p^{e-k}}$, of order $h$, and $U_{\mathrm{hid}}=U^h$, of order $p^{e-k}$, which realizes $\gamma^h\in K_k$. An eigenvalue $\mu$ of $U$ is determined by its *first-level value* $\mu^{p^{e-k}}$ and its *hidden charge* $\mu^h$. For a unitary $V$ of finite order $|V|$ write $P_V(+X)=|V|^{-1}\sum_t|\langle+|V^t|+\rangle|^2$, the probability of finding $|+\rangle$ again after $V$ acts for a uniformly random time.
+
+**Theorem 4.6 (Hidden qubits).** With $\gamma$, $e>k$ and $U$ as above:
+
+1. *Reversors exist modulo $p^e$.* There is $\rho\in\mathrm{SL}_2(\mathbb Z)$ with $\rho\gamma\rho^{-1}\equiv\gamma^{-1}$ and $\rho^2\equiv-I\pmod{p^e}$. For a null clock with $\gamma\bmod p\ne\pm I$ such a $\rho$ exists if and only if $p\equiv1\pmod4$.
+2. $U_\rho UU_\rho^{-1}=c\,U^{-1}$ with $c^{N_e}=1$, so $U_\rho$ maps the eigenspace $E_\mu$ onto $E_{c/\mu}$ and inverts the hidden charge up to the fixed phase $c^h$.
+3. Let $a\in E_\mu$ be a unit vector and $b=U_\rho a$. Suppose $\mu$ and $c/\mu$ have the same first-level value and different hidden charges, and put $|\pm\rangle=(a\pm b)/\sqrt2$. Then $P_{U_{\mathrm{vis}}}(+X)=1$; $P_{U_{\mathrm{hid}}}(+X)=P_U(+X)=\tfrac12$; $\langle+|Z|+\rangle=\langle-|Z|-\rangle$ for every $Z$ in the span of the $D(p^{e-k}w)$; and if $h$ is even, $U_\rho b\in\mathbb Ca$, so $U_\rho$ acts on $\mathrm{span}\{a,b\}$ as a bit flip up to phases.
+4. *Count for split clocks.* If $\gamma$ is split, every $N_e$th root of unity is an eigenvalue of $U$, and the unordered pairs $\{\mu,c/\mu\}$ satisfying part 3 number $p^{e-k}-1$ if $h$ is even and $(p^{e-k}-1)/2$ if $h$ is odd. At $e=k+1$ each eigenvalue in such a pair has multiplicity $(p-1)p^{k-1}/h$, so each pair carries that many orthogonal qubit planes.
+
+*Proof.* (1) Since $\gamma\bmod p$ is not scalar, $\gamma$ is conjugate over $\mathrm{GL}_2(\mathbb Z_p)$ to its companion matrix $\gamma_t=\left(\begin{smallmatrix}t&-1\\1&0\end{smallmatrix}\right)$. With $S=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, which reverses $\gamma_t$, every reversor is $S$ times an element $bI+a\gamma_t$ of the centralizer, namely $\rho_0=\left(\begin{smallmatrix}a&b\\ta+b&-a\end{smallmatrix}\right)$, which is traceless with $\det\rho_0=-(a^2+tab+b^2)$, so $\rho_0^2=-\det(\rho_0)I$. The binary form $a^2+tab+b^2$ has discriminant $\Delta$. When $p\nmid\Delta$ it is nondegenerate modulo $p$ and represents $-1$, and Hensel's lemma lifts the solution because the gradient $(2a+tb,ta+2b)$ vanishes modulo $p$ only at $0$. When $p\mid\Delta$ the form is $(a+tb/2)^2$ modulo $p$, which represents $-1$ exactly when $p\equiv1\pmod4$, and a solution lifts because $t^2\equiv4$ makes the gradient $(2a+tb)(1,t/2)$, which vanishes modulo $p$ only where the form does. Conjugating back preserves trace and determinant, and $\mathrm{SL}_2(\mathbb Z)\to\mathrm{SL}_2(\mathbb Z/p^e)$ is onto. (2) $U_\rho UU_\rho^{-1}$ realizes $\gamma^{-1}$, so it is $cU^{-1}$, and raising to the power $N_e$ gives $c^{N_e}=1$. (3) $U_{\mathrm{vis}}$ has the same eigenvalue on $a$ and $b$. If $U_{\mathrm{hid}}$ has eigenvalues $\theta_a\ne\theta_b$, then $|\langle+|U_{\mathrm{hid}}^t|+\rangle|^2=\tfrac12+\tfrac12\mathrm{Re}(\theta_a/\theta_b)^t$, which averages to $\tfrac12$ over a period, and the same holds for $U$. By Lemma 4.5 with $m=k$, $D(p^{e-k}w)$ commutes with $U_{\mathrm{hid}}$, so $\langle a|D(p^{e-k}w)|b\rangle=(\theta_b/\theta_a)\langle a|D(p^{e-k}w)|b\rangle=0$, and the cross terms vanish. If $h$ is even, $U_\rho^2$ is a phase times $\Pi$, which is a phase times $U^{N_e/2}$ by Theorem 3.6(5), so $U_\rho^2$ is scalar on $E_\mu$. (4) A split $\gamma$ is conjugate in $\mathrm{SL}_2(\mathbb Z/p^e)$ to $\mathrm{diag}(\lambda,\lambda^{-1})$ by some $g$, with $\lambda$ of order $N_e$. The dilation $P_\lambda|x\rangle=|\lambda x\rangle$ realizes this matrix exactly, $\mathcal F$ realizes $J$, and $\mathcal FP_a\mathcal F^{-1}=P_{a^{-1}}$. So $U'=U_gP_\lambda U_g^{-1}$ realizes $\gamma$ with $U'^{N_e}=I$, and $U_g\mathcal FU_g^{-1}$ reverses it with $c=1$. Other reversors differ by elements of the centralizer, whose realizations commute with $U'$, and rephasing $U$ by $\xi$ multiplies $c$ by $\xi^2$ without changing the pairs. On a character $|\chi\rangle$, $P_\lambda$ has eigenvalue $\chi(\lambda)^{-1}$, and restriction of characters to $\langle\lambda\rangle$ is onto, so every $N_e$th root of unity occurs. With $c=1$ the first-level value $\nu$ is fixed by inversion exactly when $\nu^2=1$, which gives $\nu=\pm1$ for even $h$ and $\nu=1$ for odd $h$. The hidden charge is fixed only at $1$ because $p^{e-k}$ is odd, so each fixed first-level value carries $p^{e-k}-1$ nontrivial charges in $(p^{e-k}-1)/2$ inverse pairs. For the multiplicity at $e=k+1$, $P_\lambda$ permutes the position basis by $x\mapsto\lambda x$, and an orbit of length $L$ carries every $L$th root of unity once. Rephasing changes neither the eigenspaces nor the pairs, so count for $U'$. There an eigenvalue in a pair has nontrivial charge, hence order divisible by $p$, so it comes only from orbits of units, which have length $N_e$; orbits of non-units have length dividing $h$. There are $\varphi(p^e)/N_e=(p-1)p^{k-1}/h$ orbits of units. $\square$
+
+The qubits are hidden at precision $p^k$ in the sense of part 3. At $e=k+1$ they are qubits of digit $k+1$. For the diagonal torus generated by a primitive root modulo $p^2$ ($h=p-1$, $k=1$) the pairs are the $p-1$ planes $\{\chi,\bar\chi\}$ of characters with $r\bmod(p-1)\in\{0,\tfrac{p-1}2\}$ and nonzero charge, each of multiplicity one, which is $108$ qubits at $p=109$. For the golden matrix at $109^2$, $h=54$, so there are $108$ pairs of multiplicity two, that is $216$ qubit planes. For non-split clocks parts 1–3 hold on every plane, but some eigenvalues can be absent, so the split count is only an upper bound.
+
+### 4.3 Two Phenomena Outside the Clock Picture
+
+Two phenomena of the $p^e$ tower lie outside Theorem 4.1: the entanglement between base-$p$ digits of clock eigenvectors, and the condition-number ladder of cyclic Weyl tomography. The first depends on how a clock sits relative to the digit factorization, and the second is a property of the full group.
+
+**Proposition 4.7 (The entanglement tent of a character).** Let $\chi$ be a Dirichlet character modulo $p^e$ of conductor $p^f$, and $|\chi\rangle=\varphi(p^e)^{-1/2}\sum_x\chi(x)|x\rangle$. Write $x=x_0+p^my$ with $x_0\in\mathbb Z/p^m$ the low digits. Across the cut $\mathbb C^{p^e}=\mathbb C^{p^m}\otimes\mathbb C^{p^{e-m}}$ the Schmidt spectrum of $|\chi\rangle$ is flat, and its entropy is $S_m=\log_2\varphi(p^{\min(m,f-m)})$ for $1\le m<f$ and $S_m=0$ for $m\ge f$.
+
+*Proof.* Rows are indexed by units $x_0$ modulo $p^m$, and $\psi(x_0,y)=\chi(x_0)\chi(1+p^mx_0^{-1}y)$. If $m\ge f$ the second factor is $1$. If $m<f\le2m$, then $t\mapsto\chi(1+p^mt)$ is a primitive additive character of $\mathbb Z/p^{f-m}$, so row $x_0$ is a multiple of the additive character of frequency $x_0^{-1}\bmod p^{f-m}$; rows in different classes are orthogonal and rows in the same class proportional, giving $\varphi(p^{f-m})$ equal classes. If $2m<f$, two distinct rows with $d=x_0'-x_0$, $j=v_p(d)<m$, have inner product $\sum_{x\equiv x_0}\bar\chi(1+d/x)$, a sum of $\bar\chi$ over a coset of $1+p^{m+j}\mathbb Z_p$ when $1+d/x_0$ is a unit and zero otherwise. It vanishes because $m+j<f$. So the $\varphi(p^m)$ rows are orthogonal and of equal norm. $\square$
+
+For the diagonal torus, the conductor is a layer quantity: $p^f$ is the least level at which the hidden part $\{P_a:a\equiv1\pmod{p^f}\}$ acts trivially on $|\chi\rangle$. So for that representative, digit entanglement is a function of the layer depth of the eigenvector. At $e=2$ the charged characters have $S_1=\log_2(p-1)$ and the uncharged ones $S_1=0$. The next proposition shows that this link holds for the diagonal representative only.
+
+**Proposition 4.8 (Digit entanglement is not a clock invariant).** At $N=p^2$ with the cut between the two base-$p$ digits:
+
+1. The chirp $\widehat L$ realizes $\Lambda=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$, so $\widehat LP_a\widehat L^{-1}$ realizes the conjugate clock $\Lambda\,\mathrm{diag}(a,a^{-1})\Lambda^{-1}$. Write $\chi(1+py)=\zeta^{j'y}$ with $j'$ a unit multiple of the charge. The eigenvector $\widehat L|\chi\rangle$ has Schmidt rank $p-1$ if $j'=0$, $(p-1)/2$ if $j'$ is a non-square and $(p+1)/2$ if $j'$ is a nonzero square, with Schmidt weights the fiber sizes of $x_0\mapsto x_0+j'x_0^{-1}$ on $\mathbb F_p^\times$.
+2. The hidden clock $P_{1+p}$ has a product eigenbasis $|x_0\rangle\otimes|f_\kappa\rangle$, with $f_\kappa$ a Fourier mode of the high digit.
+3. For $k=1$ the states $U_\gamma^{\pm h}|x\rangle$ of Theorem 3.3, whose mutual fidelity is $p^{-1}$, are product states.
+4. Conjugate clocks can have one-dimensional eigenspaces whose eigenvectors carry different digit entanglement.
+
+Consequently digit entanglement is not determined by any conjugation-invariant datum of the clock, including $h$, $k$, $N_m$, $\Delta$, the type, the fidelity law, the sign level, the trace data and the qubit structure of Theorem 4.6.
+
+*Proof.* (1) $\psi(x_0+py)$ is a phase in $x_0$ times $\zeta^{y(x_0+j'x_0^{-1})}$, since $(x_0+py)^2/2\equiv x_0^2/2+px_0y\pmod{p^2}$. Rows with equal frequency are proportional and rows with distinct frequencies orthogonal. For $j'\ne0$ the fiber of $s$ has $1+\left(\frac{s^2-4j'}p\right)$ elements, and counting the $s$ with nonempty fiber gives the ranks. (2) $(1+p)(x_0+py)=x_0+p(y+x_0)$ shifts the high digit by an amount set by the low digit. (3) By the position law, $U_\gamma^{\pm h}|x\rangle$ is supported on $x+p\mathbb Z$, which fixes the low digit, and the fidelity is (3.1) with $v_p(2)=0$. (4) is the computed example below. Each listed datum is invariant under $\gamma\mapsto g\gamma g^{-1}$, and the qubit structure is carried along by $U_g$. $\square$
+
+For the clock $\left(\begin{smallmatrix}4&-1\\1&0\end{smallmatrix}\right)$ at $109^2$, which generates a conjugate of the diagonal torus, the eigenvectors $U_g|\chi\rangle$ with nonzero charge, whose eigenspaces are one-dimensional, have digit entropy $5.312$ or $5.333$ bits and Schmidt rank $54$, while for the diagonal torus they have $\log_2108=6.755$ bits and rank $108$ (Appendix B).
+
+For primitive $u\in(\mathbb Z/p^e)^2$, the line $\ell_u=\{tu\}$ carries the cyclic group $\{D(tu)\}$ of order $p^e$, and $D(u)$ has an orthonormal eigenbasis $\mathcal B_\ell$. The lines are the $p^e+p^{e-1}$ points of $\mathbb P^1(\mathbb Z/p^e)$. For weights $w_\ell>0$ the frame operator on operators is $\mathfrak F=\sum_\ell w_\ell\sum_{b\in\mathcal B_\ell}|P_b\rangle\!\rangle\langle\!\langle P_b|$ with $P_b=|b\rangle\langle b|$, and $\kappa$ is the ratio of the largest to the smallest singular value of the measurement map on traceless operators.
+
+**Theorem 4.9 (The frame ladder of the cyclic Weyl family).**
+
+1. $\mathfrak F$ is diagonal in the Weyl basis, with eigenvalue $\sum_{\ell\ni w}w_\ell$ on $D(w)$.
+2. A label $w\ne0$ of valuation $v$ lies on exactly $p^v$ primitive lines. They form one orbit of the hidden part $\langle\nu^{p^{e-v}}\rangle$ of a transvection $\nu$ ($h=p$, $k=1$), and they are the fiber of reduction to $\mathbb P^1(\mathbb Z/p^{e-v})$, filtered by the layers $\Gamma(p^j)/\Gamma(p^{j+1})\cong\mathfrak{sl}_2(\mathbb F_p)$, each acting transitively on a fiber of size $p$.
+3. With uniform weights the spectrum of $\mathfrak F$ on traceless operators is $p^v$ with multiplicity $p^{2(e-v)}-p^{2(e-v-1)}$ for $0\le v\le e-1$, so $\kappa=p^{(e-1)/2}$.
+4. For any positive weights $\kappa\ge p^{(e-1)/2}$, with equality only for uniform weights.
+5. With uniform weights $\mathrm{Ad}_{U_G}$ commutes with $\mathfrak F$ for every $G\in\mathrm{SL}_2(\mathbb Z/p^e)$, so $\kappa$ and the whole spectrum are the same for every clock.
+6. What the clock changes is the number of $\langle\gamma\rangle$-orbits on lines. For split $\gamma$ with $p\nmid\Delta$ it is $2+\sum_{m=1}^{e}c_m+\sum_{m=1}^{e-1}c_m$ with $c_m=\gcd(2,h)(p-1)p^{\min(m,k)-1}/h$, and for non-split $\gamma$ it is $\gcd(2,h)(p+1)p^{\min(e,k)-1}/h$. The ladder has $e-1$ rungs, while the hidden return time has $\max(0,e-k)$ digits; for $e\ge2$ these coincide exactly when $k=1$.
+
+*Proof.* (1) $\sum_b|P_b\rangle\!\rangle\langle\!\langle P_b|$ is the orthogonal projection onto the operators diagonal in $\mathcal B_\ell$, which is $\mathrm{span}\{D(tu)\}$, and the $D(w)$ are orthogonal. (2) Write $w=p^vu_0$. A primitive line contains $w$ exactly when it reduces to $\ell_{u_0}$ modulo $p^{e-v}$, and that fiber has $p^v$ points. With $y$ such that $\det(u_0,y)$ is a unit and $\phi$ with $\phi(u_0)=1$, $\phi(y)=0$, the transvection $\nu=I+y\phi$ gives $\nu^{np^{e-v}}u_0=u_0+np^{e-v}y$, which are $p^v$ distinct lines through $w$. For the layers, $I+p^jX$ sends $u$ to $u+p^jXu$, and $Xu$ covers $\mathbb F_p^2/\mathbb F_pu$ as $X$ ranges over $\mathfrak{sl}_2(\mathbb F_p)$, so each layer acts transitively on the $p$ lifts of a line from $\mathbb Z/p^j$ to $\mathbb Z/p^{j+1}$. (3) Count labels of each valuation. (4) A label of valuation $0$ lies on one line, so $\lambda_{\min}\le\min_\ell w_\ell$. Over each point of $\mathbb P^1(\mathbb F_p)$ lie $p^{e-1}$ lines, all through the labels of valuation $e-1$ above it, whose eigenvalue is at least $p^{e-1}\min_\ell w_\ell$, with equality only if every weight in the fiber is minimal. (5) $U_G$ maps $\mathcal B_\ell$ to $\mathcal B_{G\ell}$, and $\mathrm{SL}_2(\mathbb Z/p^e)$ is transitive on primitive vectors and preserves valuation. (6) A split $\gamma$ acts in the chart $(1,y)$ by $y\mapsto\lambda^{-2}y$, and a slope of valuation $j$ is a unit modulo $p^{e-j}$, on which $\lambda^2$ has order $N_m/\gcd(2,h)$ with $m=e-j$; the chart $(x,1)$ with $p\mid x$ contributes $m=1,\dots,e-1$, and the two eigenlines are fixed. For non-split $\gamma$, if $\gamma^n=aI+bY$ fixes a line modulo $p^e$ with $b\not\equiv0\pmod{p^e}$, then $Y$ would have an eigenline modulo $p$, which a non-square $\Delta$ forbids; so $\gamma^n\equiv\pm I$, and $\langle\gamma\rangle/(\langle\gamma\rangle\cap\{\pm I\})$ acts freely. $\square$
+
+So the condition-number ladder does not extend Theorem 4.1 for any clock. It comes from the full-group layers acting on directions, one factor $p$ per layer, and it depends on the measurement family: the finite-field mutually unbiased bases on the same space, whose phase space $\mathbb F_{p^e}^2$ has no congruence filtration, form a tight frame with $\kappa=1$. For $C$ at 109 the numbers agree with the return-time tower ($\kappa^2=109^{e-1}=N_e/N_1$) only because $k=1$.
+
+## 5. The Quadratic Linearization Trichotomy
+
+### 5.1 The Polarization Map
+
+**Lemma 5.1 (Universal Polarization Jacobian).** Let $R$ be a commutative ring with involution $\sigma$, let $r\ge1$, and let $B$ on $R^r$ be Hermitian, with the convention that it is $\sigma$-linear in its first argument and linear in its second. This includes symmetric bilinear forms when $\sigma=\mathrm{id}$. Write $Q(u)=B(u,u)$ and define
 $$
 T_\iota(u,v)=(a,b)=(u+\iota v,u-\iota v),\qquad \epsilon=-\iota\sigma(\iota).
 $$
@@ -143,18 +335,19 @@ $$
    $$
    holds over $R$. The last two terms cancel for symmetric $B$ and trivial $\sigma$. For Hermitian $B$, their sum has the form $\sigma(z)-z$ and vanishes after an additive trace $\tau$ with $\tau\circ\sigma=\tau$, in particular in a phase read through that trace.
 2. The scalar block $\left(\begin{smallmatrix}1&\iota\\1&-\iota\end{smallmatrix}\right)$ has determinant $-2\iota$. On $R^r\times R^r$ the determinant is $(-2\iota)^r$, and the map is invertible exactly when $(2\iota)=R$.
-3. This map polarizes an ordinary pair of quadratic phases or reads when one can choose $\iota$ with $(2\iota)=R$ and $\iota\sigma(\iota)=-1$. For a conjugate pair one can take $\iota=1$ and $\epsilon=-1$, with invertibility controlled by $(2)$, because conjugation reverses the phase on the second copy. A displaced read instead gives
+3. This map polarizes an ordinary pair of quadratic phases or reads when one can choose $\iota$ with $(2\iota)=R$ and $\iota\sigma(\iota)=-1$. For a conjugate pair one can take $\iota=1$ and $\epsilon=-1$, with invertibility controlled by $(2)$, because conjugation reverses the phase on the second copy. A displaced read with offset $\delta$ instead gives
    $$
-   B_h(x)=Q(x+h)-Q(x)-Q(h)=B(x,h)+\sigma(B(x,h)).
+   B_\delta(x)=Q(x+\delta)-Q(x)-Q(\delta)=B(x,\delta)+\sigma(B(x,\delta)).
    $$
-   For a scalar square and trivial $\sigma$, this is multiplication by $2h$ and its image ideal is $(2h)$. For a general form, the recovery condition depends on the pairing with the chosen offsets.
+   For a scalar square and trivial $\sigma$, this is multiplication by $2\delta$ and its image ideal is $(2\delta)$. For a general form, the recovery condition depends on the pairing with the chosen offsets.
 
-*Proof.* Expanding $B(u+\iota v,u-\iota v)$ gives the first identity. For the second, subtracting and adding the output coordinates yields $a-b=2\iota v$ and $a+b=2u$. A bijection forces multiplication by $2\iota$ to be surjective on each coordinate, hence $2\iota$ is a unit. Conversely a unit $2\iota$ gives the inverse $u=(a+b)/2$ and $v=(a-b)/(2\iota)$. Substituting $\epsilon=\pm1$ and expanding $Q(x+h)$ proves the remaining identities.
+*Proof.* Expanding $B(u+\iota v,u-\iota v)$ gives the first identity. For the second, subtracting and adding the output coordinates yields $a-b=2\iota v$ and $a+b=2u$. A bijection forces multiplication by $2\iota$ to be surjective on each coordinate, hence $2\iota$ is a unit. Conversely a unit $2\iota$ gives the inverse $u=(a+b)/2$ and $v=(a-b)/(2\iota)$. Substituting $\epsilon=\pm1$ and expanding $Q(x+\delta)$ proves the remaining identities. $\square$
 
-**Theorem 4.2 (Quadratic Linearization Trichotomy).** The polarization of quadratic phase or norm reads has the following regimes.
+**Theorem 5.2 (Quadratic Linearization Trichotomy).** The polarization of quadratic phase or norm reads has the following regimes.
 
-- **I. Odd-modulus cyclotomic rings.** Let $R_q=\mathbb Z_q[X]/(X^n+1)$ with $q$ odd and $n=2^k\ge2$, and put $\zeta_4=X^{n/2}$. The same assertions apply over an odd finite field with a square root $\zeta_4$ of $-1$. The map $T_{\zeta_4}$ polarizes ordinary copies. When $R_q\cong\prod_{s=1}^m\mathbb F_Q$, a scalar quadratic clock with unit coefficient has
+- **I. Odd characteristic with $\zeta_4$.** Let $R_q=\mathbb Z_q[X]/(X^n+1)$ with $q$ odd and $n=2^\ell\ge2$, and put $\zeta_4=X^{n/2}$; the same assertions apply over an odd finite field containing a square root $\zeta_4$ of $-1$. The map $T_{\zeta_4}$ polarizes ordinary copies. For $c\in R_q^\times$ the *scalar quadratic clock* is the family $|\psi_j\rangle=|R_q|^{-1/2}\sum_{y\in R_q}\chi(jcy^2)|y\rangle$, $j\in R_q$, with equal priors, the ring analogue of the top-digit clock of Proposition 3.7, and $P_r(R_q)$ is the optimal probability of identifying $j$ from $r$ copies. When $R_q\cong\prod_{s=1}^m\mathbb F_Q$,
   $$
+  P_1(R_q)=\left[\frac{(1+(Q-1)/\sqrt2)^2}{Q^2}\right]^m,\qquad
   P_{2r}(R_q)=
   \left[\frac{\bigl(\sqrt{1+(Q-1)Q^{-r}}+(Q-1)\sqrt{1-Q^{-r}}\bigr)^2}{Q^2}\right]^m.
   $$
@@ -164,118 +357,105 @@ $$
   =|R_q|^{-r/2}\sum_{a\in R_q^r}|a\rangle|Sa\rangle .
   $$
   Measurements determine $S$, including its kernel, once the sampled inputs span $R_q^r$.
-- **II. Formally real rings and Hermitian forms.** With trivial involution, $\iota^2=-1$ has no solution in $\mathbb R$ or $\mathcal O_N$. Conjugate pairs give the Wigner amplitude for continuous chirps and an exact graph state for finite Hermitian Gram phases when $2$ is a unit and the trace pairing is perfect. Displaced reads give shearing interferometry over $\mathbb R$, signed recovery over $\mathbb Z_p$ under the hypotheses in Section 4.3, and two-offset quadrature for a quadratic extension.
-- **III. Dyadic and real-amplitude boundaries.** Over $R_{2^e}=\mathbb Z_{2^e}[X]/(X^n+1)$ with $e\ge2$ and $n=2^k\ge2$, the kernel of $T_{\zeta_4}$ is
+- **II. Formally real rings and Hermitian forms.** With trivial involution, $\iota^2=-1$ has no solution in $\mathbb R$ or $\mathcal O_N=\mathbb Z[\zeta_{4N}+\zeta_{4N}^{-1}]$. Conjugate pairs give the Wigner amplitude for continuous chirps and an exact graph state for finite Hermitian Gram phases when $2$ is a unit and the trace pairing is perfect. Displaced reads give shearing interferometry over $\mathbb R$, signed recovery over $\mathbb Z_p$ under the hypotheses in Section 5.3, and two-offset quadrature for a quadratic extension.
+- **III. Dyadic and real-amplitude boundaries.** Over $R_{2^e}=\mathbb Z_{2^e}[X]/(X^n+1)$ with $e\ge2$ and $n=2^\ell\ge2$, the kernel of $T_{\zeta_4}$ is
   $$
   \ker T_{\zeta_4}=\{(-\zeta_4 v,v):v\in 2^{e-1}R_{2^e}\}
   $$
-  on one coordinate, with order $2^n$. Even when the circuit exists over an odd modulus, a nonuniform real-amplitude slice or a sparse tagged slice has positive conditional Fourier entropy, as quantified by Theorem 4.4.
+  on one coordinate, with order $2^n$. Even when the circuit exists over an odd modulus, a nonuniform real-amplitude slice or a sparse tagged slice has positive conditional Fourier entropy, as quantified by Theorem 5.3.
 
-*Proof of the regime split.* In Regime I, $(2\zeta_4)=R_q$ and $\zeta_4^2=-1$, so Lemma 4.1 gives the ordinary-copy transformation. In Regime II, formal reality obstructs the required square root for the symmetric ordinary-copy transformation. With $\iota=1$ the Jacobian is a unit whenever $2$ is a unit, and the sign is appropriate for a conjugate copy. Over the real subfield tower the displaced pairing supplies the two components directly, as shown in Section 4.3. In Regime III, $\zeta_4$ remains a unit but $(2\zeta_4)=(2)\subsetneq R_{2^e}$. The two output coordinates vanish exactly when $u=-\zeta_4 v$ and $2v=0$. Since $R_{2^e}$ is free of rank $n$ over $\mathbb Z_{2^e}$, there are $2^n$ such values of $v$. The entropy statement is Theorem 4.4.
+*Proof of the regime split.* In Regime I, $(2\zeta_4)=R_q$ and $\zeta_4^2=-1$, so Lemma 5.1 gives the ordinary-copy transformation. In Regime II, formal reality obstructs the required square root for the symmetric ordinary-copy transformation. With $\iota=1$ the Jacobian is a unit whenever $2$ is a unit, and the sign is appropriate for a conjugate copy. Over the real subfield tower the displaced pairing supplies the two components directly, as shown in Section 5.3. In Regime III, $\zeta_4$ remains a unit but $(2\zeta_4)=(2)\subsetneq R_{2^e}$. The two output coordinates vanish exactly when $u=-\zeta_4 v$ and $2v=0$. Since $R_{2^e}$ is free of rank $n$ over $\mathbb Z_{2^e}$, there are $2^n$ such values of $v$. The entropy statement is Theorem 5.3. $\square$
 
-### 4.2 Odd-Modulus Recovery and Parameter Benchmarks
+The failure in Regime III is the non-invertibility of $2$, not the absence of $\zeta_4$, which is a unit of $R_{2^e}$. This is the same prime that Theorem 2.2 singles out for finite-order symmetries.
 
-For the cyclotomic ring, use $\chi(z)=\exp(2\pi i\,\operatorname{Tr}_{R_q/\mathbb Z_q}(z)/q)$. The trace pairing is perfect because the cyclotomic polynomial $X^n+1$ is separable modulo each prime dividing the odd modulus $q$. For the field case use a nontrivial additive character. Over each field factor of size $Q$, $a b$ takes the value zero on $2Q-1$ pairs and any nonzero value on $Q-1$ pairs. Corollary 3.11 therefore gives the scalar-clock formula in Theorem 4.2. The tensor product across the $m$ CRT factors multiplies the optimal probabilities, by applying the same covariant measurement formula to their product character weights.
+### 5.2 Odd-Modulus Recovery
 
-For single-copy Gram phases with invertible $S$, completing the square shifts $u$ by $\tfrac12 S^{-1}y$ and leaves a Fourier modulus independent of $y$. Normalization then makes every probability $|R_q|^{-r}$. On two copies, Lemma 4.1 with $B(a,b)=a^{\mathsf T}Sb$ gives $u^{\mathsf T}Su+v^{\mathsf T}Sv=a^{\mathsf T}Sb$, so
+For the cyclotomic ring, use $\chi(z)=\exp(2\pi i\,\operatorname{Tr}_{R_q/\mathbb Z_q}(z)/q)$. The trace pairing is perfect because $X^n+1$ is separable modulo each prime dividing the odd modulus $q$. For the field case use a nontrivial additive character. With $G=R_q^r$ and $M=|G|$, the convention is $\mathcal F_G|y\rangle=M^{-1/2}\sum_{b\in G}\chi(y^{\mathsf T}b)|b\rangle$. Over each field factor of size $Q$, the product $ab$ takes the value zero on $2Q-1$ pairs and every nonzero value on $Q-1$ pairs. The weight of $|\psi_0\rangle$ on the character $j\mapsto\chi(jz)$ is the probability that $cy^2=z$ for uniform $y$. The counts in Corollary 3.9 hold over any odd finite field with $\epsilon$ the quadratic character of $-1$, which is $1$ here because $\zeta_4\in\mathbb F_Q$, so Corollary 3.9 with $p$ replaced by $Q$ gives each factor. Theorem 3.8 applied to the additive group of $R_q$, whose characters are products over the factors, multiplies the optimal probabilities across the $m$ factors. At large $Q$, $P_1(R_q)=2^{-m}(1+O(Q^{-1}))^m$, while $P_{2r}(R_q)\to1$.
+
+For single-copy Gram phases with invertible $S$, completing the square shifts $u$ by $\tfrac12 S^{-1}y$ and leaves a Fourier modulus independent of $y$, so every probability is $|R_q|^{-r}$. On two copies, Lemma 5.1 with $B(a,b)=a^{\mathsf T}Sb$ gives $u^{\mathsf T}Su+v^{\mathsf T}Sv=a^{\mathsf T}Sb$, so
 $$
 T_{\zeta_4}|\Psi_S\rangle^{\otimes2}
 =|R_q|^{-r}\sum_{a,b}\chi(a^{\mathsf T}Sb)|a\rangle|b\rangle .
 $$
-In the inverse Fourier transform of the second register, character orthogonality leaves just the term $y=Sa$, proving the graph formula.
+In the inverse Fourier transform of the second register, character orthogonality leaves just the term $y=Sa$, proving the graph formula. If the graph is prepared afresh for each shot over $R_q=\prod_{\ell=1}^s\mathbb F_{Q_\ell}$, then $t\ge r$ shots determine an arbitrary symmetric $S$ with probability $\prod_{\ell=1}^s\prod_{j=0}^{r-1}(1-Q_\ell^{\,j-t})$, the probability that $t$ uniform vectors span each factor; conversely, if the inputs miss a span in one factor, a symmetric update $ww^{\mathsf T}$ with $w$ orthogonal to that span leaves the record unchanged.
 
-The parameter benchmarks for Theorem 4.2, Regime I, are from exp1.
+At the specimen field $\mathbb F_{109}$ the scalar clock has $P_1=0.5038073449$, $P_2=0.9984301922$ and $P_4=1-1.9042\times10^{-7}$. Over $\mathbb F_7$, where $-1$ is a non-square, $u^2+v^2$ is still surjective and Corollary 3.9 gives $P_2=0.941519$ with $\epsilon_7=-1$. So the near-deterministic clock read and the existence of a linear factorization are separate properties. The evaluation of Theorem 5.2 at the ML-KEM, ML-DSA and Falcon-512 rings, where $P_2$ is $0.9999980183$, $0.9999947589$ and $0.9928773198$ against single-copy values of order $10^{-39}$, $10^{-78}$ and $10^{-155}$, and the full-state Gram replays, are in the cyclotomic companion.
 
-| Ring / parameter set | $(n,q)$ | CRT slots $m$ | $P_1(R_q)$ | $P_2(R_q)$ | $P_4(R_q)$ |
-|---|---|---|---|---|---|
-| $\mathbb F_{109}$ (specimen) | $(1,109)$ | 1 | 0.5038073449 | 0.9984301922 | $1-1.9042\times10^{-7}$ |
-| Small split ring | $(4,5)$ | 2 | 0.2669848846 | 0.9864852828 |  |
-| Fully split ring | $(4,17)$ | 4 | 0.0757738887 | 0.9609389242 | 0.9998132519 |
-| ML-KEM | $(256,3329)$ | 128 | $2.9388\times10^{-39}$ | 0.9999980183 | $1-2.35\times10^{-20}$ |
-| ML-DSA | $(256,8380417)$ | 256 | $8.6364\times10^{-78}$ | 0.9999947589 | $1-1.09\times10^{-19}$ |
-| Falcon-512 | $(512,12289)$ | 512 | $7.7203\times10^{-155}$ | 0.9928773198 | $1-6.90\times10^{-11}$ |
+### 5.3 Conjugate Pairs and Displaced Quadrature
 
-Over $\mathbb F_7$, where $-1$ is nonsquare, $u^2+v^2$ is still surjective and Corollary 3.11 gives $P_2=0.941519$ with $\varepsilon=-1$. The near-deterministic clock read and the existence of a linear factorization are separate properties.
+For a finite Hermitian matrix $S=S^\dagger$, take $\iota=1$ and use a $\sigma$-invariant additive character $\chi$ with a perfect pairing $(y,b)\mapsto\chi(y^\dagger b)$. Lemma 5.1 sends the difference of the two quadratic phases to $\chi(a^\dagger Sb)=\chi((Sa)^\dagger b)$. The inverse Fourier transform again gives the graph state, now from $|\Psi_S\rangle\otimes|\Psi_S^*\rangle$. The conjugate partner is an additional preparation resource, because complex conjugation is antiunitary.
 
-### 4.3 Conjugate Pairs and Displaced Quadrature
+For the real Gaussian chirp $\psi_{A,B}(x)=g_\sigma(x)e^{i(Ax^2/2-Bx)/\hbar}$, with $g_\sigma$ a normalized centered Gaussian amplitude of position variance $\sigma^2$, two ordinary copies under the orthogonal rotation $u=(x+y)/\sqrt2$, $v=(x-y)/\sqrt2$ have a separable phase in $u$ and $v$. The Fourier read of $v$ has mean zero and variance $\hbar^2/(4\sigma^2)+A^2\sigma^2$, a record that loses the sign of $A$ and all of $B$. A conjugate second copy replaces the phase by $(Au-\sqrt2B)v/\hbar$. The partial Fourier transform is then the Wigner amplitude $\sqrt{\pi\hbar}\,W_\psi(u/\sqrt2,p_v/\sqrt2)$, whose conditional momentum mean is $Au-\sqrt2B$. A displaced read $J_\delta(x)=\psi_{A,B}(x+\delta)\overline{\psi_{A,B}(x)}$ has spatial frequency peak at $A\delta/\hbar$ and phase $(A\delta^2/2-B\delta)/\hbar$ modulo $2\pi$.
 
-For a finite Hermitian matrix $S=S^\dagger$, take $\iota=1$ and use a $\sigma$-invariant additive character $\chi$ with a perfect pairing $(y,b)\mapsto\chi(y^\dagger b)$. Lemma 4.1 sends the difference of the two quadratic phases to $\chi(a^\dagger Sb)=\chi((Sa)^\dagger b)$. The inverse Fourier transform again gives the graph state, now from $|\Psi_S\rangle\otimes|\Psi_S^*\rangle$.
-
-For the real Gaussian chirp $\psi_{A,B}(x)=g_\sigma(x)e^{i(Ax^2/2-Bx)/\hbar}$, two ordinary copies under the orthogonal rotation $u=(x+y)/\sqrt2$, $v=(x-y)/\sqrt2$ have a separable phase in $u$ and $v$. The Fourier read of $v$ has mean zero and variance $\hbar^2/(4\sigma^2)+A^2\sigma^2$. A conjugate second copy replaces the phase by $(Au-\sqrt2B)v/\hbar$. The partial Fourier transform is then the Wigner amplitude $\sqrt{\pi\hbar}\,W_\psi(u/\sqrt2,p_v/\sqrt2)$, whose conditional momentum mean is $Au-\sqrt2B$. A displaced read $J_h(x)=\psi_{A,B}(x+h)\overline{\psi_{A,B}(x)}$ has spatial frequency peak at $Ah/\hbar$ and phase $(Ah^2/2-Bh)/\hbar$ modulo $2\pi$.
-
-For an even series $F(R)=C_0+C_2R^2+C_4R^4+\cdots$ with integral coefficients, $C_2$ a unit and $p$ odd, set $R=p^e u$ and $h=p^s b$ with $e,s\ge1$ and $b$ a unit. Its displaced read $B_h(R)=F(R+h)-F(R)-F(h)+F(0)$ satisfies
+For an even series $F(R)=C_0+C_2R^2+C_4R^4+\cdots$ with integral coefficients, $C_2$ a unit and $p$ odd, set $R=p^e u$ and $\delta=p^s b$ with $e,s\ge1$ and $b$ a unit. Its displaced read $B_\delta(R)=F(R+\delta)-F(R)-F(\delta)+F(0)$ satisfies
 $$
-p^{-e-s} B_h(p^e u)=2C_2bu+p^{2\min(e,s)}E(u).
+p^{-e-s} B_\delta(p^e u)=2C_2bu+p^{2\min(e,s)}E(u).
 $$
-Each mixed monomial beyond the quadratic term has at least two additional factors of $R$ or $h$, so $E$ is a convergent integral power series on $\mathbb Z_p$. The difference quotient of $E$ is integral. The normalized read therefore preserves every $p$-adic distance because $2C_2b$ is a unit. It is bijective on each finite quotient and hence on $\mathbb Z_p$.
+Each mixed monomial beyond the quadratic term has at least two additional factors of $R$ or $\delta$, so $E$ is a convergent integral power series on $\mathbb Z_p$ whose difference quotient is integral. The normalized read therefore preserves every $p$-adic distance because $2C_2b$ is a unit, and it is bijective on each finite quotient and hence on $\mathbb Z_p$.
 
-For the maximal real quadratic subfield step, let $E_N$ and $E_{N/2}$ be the fraction fields of $\mathcal O_N$ and $\mathcal O_{N/2}$, and let $\tau$ be the relative involution. For nonzero $h$ and $\tau(\theta_1)=-\theta_1$, $\theta_1^2=2+\theta_2$, the displaced norm read is $\operatorname{Tr}_{E_N/E_{N/2}}(x\tau(h))$. Its integral kernel is $\mathcal O_N\cap h E_{N/2}\theta_1$. Writing $x\tau(h)=a+\theta_1 b$ over $E_{N/2}$, the offsets $h,\theta_1 h$ give $2a$ and $-2(2+\theta_2)b$ and so determine $x$. In the relative cyclotomic field step $K_k/K_{k-1}$ the same calculation uses the trace-zero element $X$ in place of $\theta_1$. The reported maximal-real checks used $N=2,4,8$, with zero residual across 68 cases.
+Theorem 4.3(6) is the analogue inside the group. There $F(R)=\operatorname{tr}\gamma^{hR}$ is even in $R$, the trace is the quadratic form $-\det$ on the layer, read at valuation $2s_n$, and the displaced read is its polarization against the first-return layer $A$, read at valuation $s_n+k$. The unsigned read loses the sign of the return and the displaced read restores it, as here.
 
-### 4.4 The Conditional Entropy Boundary
+For the maximal real quadratic subfield step, let $E_N$ and $E_{N/2}$ be the fraction fields of $\mathcal O_N$ and $\mathcal O_{N/2}$, and let $\tau$ be the relative involution. For nonzero $\delta$ and $\tau(\theta_1)=-\theta_1$, $\theta_1^2=2+\theta_2$, the displaced norm read is $\operatorname{Tr}_{E_N/E_{N/2}}(x\tau(\delta))$. Its integral kernel is $\mathcal O_N\cap \delta E_{N/2}\theta_1$. Writing $x\tau(\delta)=a+\theta_1 b$ over $E_{N/2}$, the offsets $\delta,\theta_1 \delta$ give $2a$ and $-2(2+\theta_2)b$ and so determine $x$. In the relative cyclotomic field step $K_\ell/K_{\ell-1}$ the same calculation uses the trace-zero element $X$ in place of $\theta_1$.
 
-**Theorem 4.4 (Sharp Entropy Characterization of the Linearization Boundary).** Let $R_q$ be a finite commutative ring of odd characteristic $q$ with $\zeta_4^2=-1$. Set $G=(R_q^r,+)$, $M=|G|$, and $J u=\zeta_4 u$. The Fourier transform uses the additive characters of $G$, indexed by $y\in G$ when the Fourier pairing is perfect. For a normalized pure state $|\Psi\rangle=\sum_{u\in G}\Psi(u)|u\rangle$, let $(A,Y)$ be the measurement outcomes after $(I\otimes\mathcal F^\dagger)T_{\zeta_4}$ acts on two ordinary copies. For $\Pr(A=a)>0$ put
+### 5.4 The Conditional Entropy Boundary
+
+**Theorem 5.3 (Sharp Entropy Characterization of the Linearization Boundary).** Let $R_q$ be a finite commutative ring of odd characteristic $q$ with $\zeta_4^2=-1$. Set $G=(R_q^r,+)$, $M=|G|$, and $J u=\zeta_4 u$. The Fourier transform uses the additive characters of $G$, indexed by $y\in G$ when the Fourier pairing is perfect. For a normalized pure state $|\Psi\rangle=\sum_{u\in G}\Psi(u)|u\rangle$, let $(\mathsf A,\mathsf Y)$ be the measurement outcomes after $(I\otimes\mathcal F^\dagger)T_{\zeta_4}$ acts on two ordinary copies. For $\Pr(\mathsf A=a)>0$ put
 $$
 c_a(b)=
 \frac{\Psi\!\left(\tfrac{a+b}{2}\right)\Psi\!\left(\tfrac{a-b}{2\zeta_4}\right)}
-     {\sqrt{\Pr(A=a)}}.
+     {\sqrt{\Pr(\mathsf A=a)}}.
 $$
 
-1. **Zero-entropy criterion.** The conditional Shannon entropy $H_1(Y\mid A)$ is zero exactly when every active slice is a Fourier character up to a constant phase and normalization:
+1. **Zero-entropy criterion.** The conditional Shannon entropy $H_1(\mathsf Y\mid\mathsf A)$ is zero exactly when every active slice is a Fourier character up to a constant phase and normalization:
    $$
    c_a(b)=M^{-1/2}e^{i\phi_a}\chi_{y_a}(b).
    $$
    This holds exactly when $|\Psi(u)|=M^{-1/2}$ for all $u$, and up to a constant phase the phase function is
    $$
    f(u)=\lambda(u)\,\beta(u,u/2),\qquad
-   \beta(Jh,Jk)=\beta(h,k)^{-1}\quad(h,k\in G),
+   \beta(Jg,Jg')=\beta(g,g')^{-1}\quad(g,g'\in G),
    $$
-   where $\lambda$ is an additive character and $\beta$ is a symmetric bicharacter, meaning it is an additive character in each argument. For cyclotomic $R_q$, the phases are quadratic polynomials modulo $q$ in $\mathbb Z_q$ coordinates, with polarization satisfying the displayed compatibility. In particular, the phases $\chi(u^{\mathsf T}Su)$ of Theorem 4.2 and their products with any additive character meet the criterion.
+   where $\lambda$ is an additive character and $\beta$ is a symmetric bicharacter, meaning it is an additive character in each argument. For cyclotomic $R_q$, the phases are quadratic polynomials modulo $q$ in $\mathbb Z_q$ coordinates, with polarization satisfying the displayed compatibility. In particular, the phases $\chi(u^{\mathsf T}Su)$ of Theorem 5.2 and their products with any additive character meet the criterion.
 2. **Quantitative amplitude and tag bounds.** With entropies in bits, every active slice satisfies
    $$
-   H_1(Y\mid A=a)\ge H_2(Y\mid A=a)\ge H_\infty(Y\mid A=a)
+   H_1(\mathsf Y\mid\mathsf A=a)\ge H_2(\mathsf Y\mid\mathsf A=a)\ge H_\infty(\mathsf Y\mid\mathsf A=a)
    \ge \log_2 M-2\log_2\|c_a\|_1.
    $$
    If each copy carries an orthogonal label, write $w_a(t_1,t_2)$ for the conditional probability of the two labels and $c_{a,t_1,t_2}$ for the normalized slice in that label pair. Tracing out the labels gives
    $$
-   H_1(Y\mid A=a)\ge
+   H_1(\mathsf Y\mid\mathsf A=a)\ge
    \sum_{t_1,t_2}w_a(t_1,t_2)\log_2
    \left(\frac{M}{|\operatorname{supp}(c_{a,t_1,t_2})|}\right),
    $$
    where the sum ranges over label pairs of positive weight. In particular, any positively weighted sparse slice forces positive entropy. The exact tagged zero-entropy condition is that all active slices for each $a$ Fourier-transform to the same point mass.
 
-*Proof.* The average $H_1(Y\mid A)$ vanishes exactly when each active conditional distribution is a point mass. Inverting the unitary Fourier transform gives the character criterion. A single active row of constant nonzero modulus already forces full support of $\Psi$, because $b\mapsto(a+b)/2$ runs over $G$. Write $\ell(u)=\ln|\Psi(u)|$. Holding $a=u+Jv$ fixed while $b$ changes by $2h$ takes $(u,v)$ to $(u+h,v+Jh)$. Constant row modulus gives
+*Proof.* The average $H_1(\mathsf Y\mid\mathsf A)$ vanishes exactly when each active conditional distribution is a point mass. Inverting the unitary Fourier transform gives the character criterion. A single active row of constant nonzero modulus already forces full support of $\Psi$, because $b\mapsto(a+b)/2$ runs over $G$. Write $\ell(u)=\ln|\Psi(u)|$. Holding $a=u+Jv$ fixed while $b$ changes by $2g$ takes $(u,v)$ to $(u+g,v+Jg)$. Constant row modulus gives
 $$
-\ell(u+h)-\ell(u)+\ell(v+Jh)-\ell(v)=0
-\qquad(u,v,h\in G).
+\ell(u+g)-\ell(u)+\ell(v+Jg)-\ell(v)=0
+\qquad(u,v,g\in G).
 $$
-For fixed $h$, the first difference is independent of $u$. Summing over $u$ makes it zero. Thus the modulus is constant, and normalization gives $M^{-1/2}$.
+For fixed $g$, the first difference is independent of $u$. Summing over $u$ makes it zero. Thus the modulus is constant, and normalization gives $M^{-1/2}$.
 
-For the phase, normalize $f(0)=1$ and write $\Delta_h f(u)=f(u+h)/f(u)$. The character criterion makes each second multiplicative difference in $b$ equal to $1$. In $(u,v)$ coordinates this says
+For the phase, normalize $f(0)=1$ and write $\partial_g f(u)=f(u+g)/f(u)$. The character criterion makes each second multiplicative difference in $b$ equal to $1$. In $(u,v)$ coordinates this says
 $$
-\Delta_h\Delta_k f(u)\,\Delta_{Jh}\Delta_{Jk}f(v)=1
-\qquad(u,v,h,k\in G).
+\partial_g\partial_{g'} f(u)\,\partial_{Jg}\partial_{Jg'}f(v)=1
+\qquad(u,v,g,g'\in G).
 $$
-Since $u$ and $v$ are independent, the first factor is independent of $u$ and defines $\beta(h,k)$, and the identity gives the compatibility condition. The difference operators commute, and the identity $\Delta_{h+h'} f(u)=\Delta_h f(u+h')\Delta_{h'} f(u)$ makes $\beta$ multiplicative in both arguments. The function $u\mapsto\beta(u,u/2)$ has second difference $\beta(h,k)$. Dividing $f$ by it gives a function with trivial second differences and value $1$ at zero, hence the character $\lambda$. Conversely, the compatibility makes every row's second differences trivial. Dividing a row by its value at zero then makes it an additive character. In coordinates for the cyclotomic ring, a bicharacter has the form $e^{2\pi i h^{\mathsf T}Bk/q}$ for a symmetric $\mathbb Z_q$-matrix $B$, so the phase in the theorem has an ordinary quadratic exponent. For $R_q$-bilinear Gram polarizations, compatibility follows from $J^2=-I$. A general quadratic exponent can fail this condition. For example, over $\mathbb F_5\times\mathbb F_5$ with $\zeta_4=(2,-2)$, the cross term $u_1u_2$ is preserved by $J$, so its polarization is preserved instead of inverted.
+Since $u$ and $v$ are independent, the first factor is independent of $u$ and defines $\beta(g,g')$, and the identity gives the compatibility condition. The difference operators commute, and the identity $\partial_{g+g''} f(u)=\partial_g f(u+g'')\partial_{g''} f(u)$ makes $\beta$ multiplicative in both arguments. The function $u\mapsto\beta(u,u/2)$ has second difference $\beta(g,g')$. Dividing $f$ by it gives a function with trivial second differences and value $1$ at zero, hence the character $\lambda$. Conversely, the compatibility makes every row's second differences trivial, and dividing a row by its value at zero makes it an additive character. In coordinates for the cyclotomic ring, a bicharacter has the form $e^{2\pi i g^{\mathsf T}Bg'/q}$ for a symmetric $\mathbb Z_q$-matrix $B$, so the phase has an ordinary quadratic exponent. For $R_q$-bilinear Gram polarizations, compatibility follows from $J^2=-I$. A general quadratic exponent can fail this condition: over $\mathbb F_5\times\mathbb F_5$ with $\zeta_4=(2,-2)$, the cross term $u_1u_2$ is preserved by $J$, so its polarization is preserved instead of inverted.
 
-For the quantitative bound, each Fourier probability is at most $M^{-1}\|c_a\|_1^2$ by the triangle inequality in the Fourier sum. This bounds the min-entropy, and Rényi monotonicity gives the other inequalities. By Cauchy–Schwarz a normalized slice $c$ has $\|c\|_1^2\le|\operatorname{supp}(c)|$, and $\|c\|_1^2<M$ whenever its modulus is nonuniform on $G$. Tracing out orthogonal labels mixes the normalized slice distributions with weights $w_a$. Shannon concavity gives the lower bound, and a mixture is a point mass precisely when each positive-weight component is that same point mass.
+For the quantitative bound, each Fourier probability is at most $M^{-1}\|c_a\|_1^2$ by the triangle inequality in the Fourier sum. This bounds the min-entropy, and Rényi monotonicity gives the other inequalities. By Cauchy–Schwarz a normalized slice $c$ has $\|c\|_1^2\le|\operatorname{supp}(c)|$, and $\|c\|_1^2<M$ whenever its modulus is nonuniform on $G$. Tracing out orthogonal labels mixes the normalized slice distributions with weights $w_a$. Shannon concavity gives the lower bound, and a mixture is a point mass precisely when each positive-weight component is that same point mass. $\square$
 
-For nonnegative untagged amplitudes, the only zero-entropy input is the uniform state. For a norm-tagged model, the lower bound applies whenever an active tag restricts the row support. Anthropic's Paper 1, Definition 3.4, supplies a related class state with real, Gram-dependent weights and orthogonal Gram and auxiliary labels on classes of dual-lattice bases modulo $2^\kappa L$, where $L$ is the underlying lattice. Its native dyadic modulus falls under Theorem 4.2, Regime III. The odd-modulus entropy theorem applies to the squared-norm-tagged model and, in any encoding that supplies this circuit, to the corresponding label-conditioned slices. The scope of the barrier is the specified two-copy Fourier read. [Anthropic, *Galactic quasi-polynomial quantum algorithms for integral and module lattices*, Definition 3.4](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
+For nonnegative untagged amplitudes, the only zero-entropy input is the uniform state. For a norm-tagged model, the lower bound applies whenever an active tag restricts the row support. The theorem concerns the specified invertible two-copy Fourier read at an odd modulus. A real-amplitude state given at dyadic precision falls under Regime III instead, and applying this read to it requires an explicit conversion to the odd-modulus phase model, which this paper does not supply. The comparison with the class state of Anthropic's first lattice paper, where this question arises, is in the cyclotomic companion.
 
-| Existing numerical control | Reported result |
-|---|---|
-| exp6, rank-$r$ Gram graph collapse | All seven fixtures recovered the tested invertible Gram matrices or singular kernels, with maximum full-state residual $4.30\times10^{-16}$ on a $43{,}046{,}721$-coordinate state. |
-| Regev Gaussian | $2.958$ bits of conditional entropy. |
-| Odd-modulus squared-norm-tagged Gaussian model | $4.383$ bits of conditional entropy, compared with $1.82\times10^{-30}$ bits for the phase control. |
+## 6. The Golden Map at Real and Finite Places
 
-The exp6 fixtures used $\mathbb Z_3[X]/(X^2+1)$, $\mathbb Z_5[i]$, and $\mathbb Z_3[X]/(X^4+1)$.
+### 6.1 The Golden Return Clock
 
-## 5. The Golden Map at Real and Finite Places
+Let $\varphi=(1+\sqrt5)/2$ and $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$. In the basis $(\varphi,1)$, $C$ is multiplication by $\varphi^2$ on $\mathbb Z[\varphi]$. It has trace $3$ and $\Delta=5$, so by Theorem 3.5 it is split at $p$ when $p\equiv\pm1\pmod5$, non-split when $p\equiv\pm2\pmod5$, and null at $p=5$. For each odd $p$ put $h_p=\operatorname{ord}_p(C)$ and $k_p=v_p(C^{h_p}-I)$. The upper-right entry of $C$ is $1$, so Theorem 3.3 applies at every odd prime from the position state. Since $C^n=\left(\begin{smallmatrix}F_{2n+1}&F_{2n}\\F_{2n}&F_{2n-1}\end{smallmatrix}\right)$ in Fibonacci numbers, $p^{k_p}A_{12}=F_{2h_p}$, and $A_{12}$ is a unit by Theorem 3.3(1), so $k_p=v_p(F_{2h_p})$. At primes that are not Wall–Sun–Sun primes $k_p=1$ (Wall 1960; Sun and Sun 1992), and at a Wall–Sun–Sun prime, if one exists, the law shifts by $k_p-1$ digits instead of failing. If $p\ne5$ and a root of $X^2-X-1$ is a primitive root modulo $p$, then $h_p=(p-1)/2$, which is even exactly when $p\equiv1\pmod4$.
 
-### 5.1 The Golden Return Clock
+At $p=109$, $h_{109}=54$ and $k_{109}=1$, giving period $54\cdot109^{e-1}$ at precision $109^e$. The half-period satisfies $C^{27\cdot109^{e-1}}\equiv-I\pmod{109^e}$, whose Weil lift is spatial parity up to phase (Theorem 3.6). At $109^2$ the golden clock has $108$ hidden eigenvalue pairs of multiplicity two, so $216$ hidden qubit planes (Theorem 4.6). The leading trace digit of $C^{54}$ is $82=-\det A$, with Legendre symbol $\left(\frac5{109}\right)=1$ (Theorem 4.3(3)). Beyond the tower, the two golden reductions of the binary icosahedral group generate $\mathrm{SL}_2(\mathbb Z/109^e\mathbb Z)$ at every $e\ge1$ ([proof note, Theorem 5.9](../research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md#5-the-two-golden-branches-generate-mathrmsl_2mathbb-z109e)). Why 109 is the running example, and which other primes have the same data shape, is the subject of [109 and the confluence primes](109-and-the-confluence-primes.md).
 
-Let $\varphi=(1+\sqrt5)/2$ and $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$. In the basis $(\varphi,1)$, $C$ is multiplication by $\varphi^2$ on $\mathbb Z[\varphi]$. For each odd $p$ put $h_p=\operatorname{ord}_p(C)$ and $k_p=v_p(C^{h_p}-I)$. The upper-right entry of $C$ is $1$, so Corollary 3.7 applies at every odd prime without changing the position start state. At $p=109$, $h_{109}=54$ and $k_{109}=1$, giving period $54\cdot109^{e-1}$ at precision $109^e$. The half-period satisfies $C^{27\cdot109^{e-1}}\equiv-I\pmod{109^e}$, whose Weil lift acts as spatial parity up to phase. The two golden reductions of the binary icosahedral group generate $\mathrm{SL}_2(\mathbb Z/109^e\mathbb Z)$ at every $e\ge1$. [Golden-clock proof note](../research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md)
-
-### 5.2 Real Metaplectic Flow and Mellin Diagonalization
+### 6.2 Real Metaplectic Flow and Mellin Diagonalization
 
 Set $s_0=2\ln\varphi$ and write
 $$
@@ -283,17 +463,25 @@ C^t=\cosh(s_0t)I+\frac{\sinh(s_0t)}{\sqrt5}(2C-3I)
 =\begin{pmatrix}a_t&b_t\\c_t&d_t\end{pmatrix},\qquad
 b_t=\frac{2}{\sqrt5}\sinh(s_0t).
 $$
-In canonical eigencoordinates the lift is the squeeze $S_t=e^{-is_0t\widehat D/\hbar}$ with $\widehat D=(\widehat X\widehat P+\widehat P\widehat X)/2$. In the Heisenberg convention $S_t^\dagger\widehat X S_t=e^{s_0t}\widehat X$ and $S_t^\dagger\widehat P S_t=e^{-s_0t}\widehat P$. On either half-axis the unitary Mellin transform along $s=1/2+i\omega$ diagonalizes $(S_t\psi)(x)=e^{-s_0t/2}\psi(e^{-s_0t}x)$ with multiplier $e^{i\omega s_0t}$. Log-stride sampling $x_j=x_0\varphi^{2gj}$ aliases Mellin frequencies separated by $\pi/(g\ln\varphi)$.
+In canonical eigencoordinates the lift is the squeeze $S_t=e^{-is_0t\widehat D/\hbar}$ with $\widehat D=(\widehat X\widehat P+\widehat P\widehat X)/2$. In the Heisenberg convention $S_t^\dagger\widehat X S_t=e^{s_0t}\widehat X$ and $S_t^\dagger\widehat P S_t=e^{-s_0t}\widehat P$. On either half-axis the Mellin transform $\mathcal Mf(s)=\int_0^\infty f(x)x^s\,dx/x$, restricted to $s=1/2+i\omega$, is unitary with spectral measure $d\omega/(2\pi)$ and diagonalizes $(S_t\psi)(x)=e^{-s_0t/2}\psi(e^{-s_0t}x)$ with multiplier $e^{i\omega s_0t}$. Log-stride sampling $x_j=x_0\varphi^{2gj}$ aliases Mellin frequencies separated by $\pi/(g\ln\varphi)$.
 
 Conjugating back to position coordinates gives the Fresnel branch of the linear canonical transform for $t\ne0$,
 $$
 (U(t)\psi)(x)=
 \frac{e^{-i\pi\operatorname{sgn}(b_t)/4}}{\sqrt{2\pi\hbar|b_t|}}
 \int_{\mathbb R}
-e^{i(d_t x^2-2xy+a_t y^2)/(2\hbar b_t)}\psi(y)\,dy .
+e^{i(d_t x^2-2xy+a_t y^2)/(2\hbar b_t)}\psi(y)\,dy ,
 $$
+and $U(0)=I$. The finite Weil operator $U_C$ and this kernel quantize the same canonical map in their respective models.
 
-### 5.3 Golden Theta Unfolding
+**Remark 6.1 (Golden sampling kernel).** For the real golden sampling kernel $K_{ij}=\rho^{|t_i-t_j|}$ with $\rho=\varphi^{-1}$ and gaps $t_i-t_{i-1}\ge g>0$, the adjacent-difference inverse and geometric row-sum bounds give
+$$
+\frac{1-r_*}{1+r_*}\le\lambda_{\min}(K)\le\lambda_{\max}(K)\le
+\frac{1+r_*}{1-r_*},\qquad r_*=\rho^g .
+$$
+Here the row sums of both $K$ and the absolute tridiagonal inverse are bounded by $(1+r_*)/(1-r_*)$. For positive integer gaps this gives $\kappa_2(K)\le\varphi^6$. [Golden-transform conditioning](../research/papers/mathematics-of-hidden-information/quantum-information-and-geometry.md#sharp-real-bounds-and-the-best-place-to-repair-a-gap)
+
+### 6.3 Golden Theta Unfolding
 
 Let $K=\mathbb Q(\sqrt5)$, with $\bar\alpha$ the other embedding of $\alpha\in K$, and define
 $$
@@ -307,11 +495,156 @@ $$
 \qquad(\operatorname{Re}s>1).
 $$
 
-**Remark 5.2 (Archimedean vs. $p$-Adic Complexity Duality).** The same matrix $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ has the following two place-by-place readings.
+**Remark 6.2 (Archimedean and $p$-adic readings).** The same matrix $C$ has the following two place-by-place readings.
 
 | Place | State space and transform | Dynamics of $C$ | Observable structure |
 |---|---|---|---|
 | **Archimedean** $(\mathbb R)$ | $L^2(\mathbb R_+)$ in Mellin coordinates and the theta series of $\mathcal O_K=\mathbb Z[\varphi]$ | Hyperbolic stretching with exponent $s_0=2\ln\varphi$, giving a chaotic automorphism on the torus | Continuous Fresnel chirp and a theta average unfolding to $\pi^{-s}\Gamma(s/2)^2\zeta_{\mathbb Q(\sqrt5)}(s)$ |
-| **Non-Archimedean** $(\mathbb Q_p,\ p\text{ odd})$ | Finite Weil representation on $\mathbb C^{p^e}$ | Graded congruence tower with exact refocusing after $h_p p^{\max(0,e-k_p)}$ steps | The ultrametric of Corollary 3.7, $d_F(j,j')=\max(0,e-k_p-v_p(j'-j))\ln p$ |
+| **Non-Archimedean** $(\mathbb Q_p,\ p\text{ odd})$ | Finite Weil representation on $\mathbb C^{p^e}$ | Graded congruence tower with exact refocusing after $h_p p^{\max(0,e-k_p)}$ steps | The ultrametric of Corollary 3.4, the sign level of Theorem 3.6 and the tower of Theorem 4.1 |
 
 At a finite place the logarithm of the state-space dimension is $\ln(p^e)=e\ln p=-\ln|p^e|_p$. Each additional resolved congruence digit contributes one $\ln p$ to the corresponding fidelity distance. Over $\mathbb R$, $s_0$ sets the logarithmic stretching per step and the period of the squared-embedding theta profile. These are place-specific readings of the same unit action.
+
+## 7. Literature
+
+A literature check on 2026-11-30 read the sources marked in the table and the references. "Known" means a source states the result or an equivalent one; "known in substance" means the same mathematics in a different setting; "partial" means the ingredients are known and the paper adds the stated part; "not found" means not found in what was read.
+
+| Result | Status | Source | What this paper adds |
+|---|---|---|---|
+| Theorem 2.2 | known | Minkowski 1887; Serre 2007, Lemma 1 | none |
+| Theorem 2.3 | known | uniform pro-$p$ congruence subgroups (Dixon, du Sautoy, Mann and Segal 1999, Theorems 4.5 and 5.2, Lemma 4.10); for split and non-split elements of $\mathrm{SL}_2(\mathbb Z)$, Chandra 2026, Lemma 4.3; for the golden matrix, Wall 1960 | one statement for every element, including the null type and $p=2$ |
+| Proposition 2.5 | known in substance | the $p$-th power map on unit filtrations at and above the critical level $e/(p-1)$ (Fesenko and Vostokov 2002, Ch. I, (5.7)) | the matrix form for determinant-one layers |
+| Lemma 3.1 | known | Weil 1964; Hannay and Berry 1980; Kurlberg and Rudnick 2000 | none |
+| Lemma 3.2 (position law) | known | the stabilizer-overlap formula (Gross 2006, Theorem 6 and Lemma 9; Kueng and Gross 2015, Lemma 2); the upper bound of Kim and Koirala 2023, Proposition 8 | none |
+| Theorem 3.3, Corollary 3.4 | **not found** | the refocusing statement is known in substance: the quantum period equals the classical one for odd $N$ (Hannay and Berry 1980, as used by Koirala 2026; Faure, Nonnenmacher and De Bièvre 2003, Lemma 4) | the fidelity law for every infinite-order element, the criterion and adapted start, the ultrametric, and the depth $e=k+2$ at which positions and fidelities decouple |
+| Theorem 3.5 | known | conjugacy classes of $\mathrm{SL}_2(\mathbb F_p)$ (Dornhoff 1971, Theorem 38.1) | none |
+| Theorem 3.6 | partial | parity realizes $-I$ (Mezzadri 2002) and commutes with the Weil representation over finite rings (Cliff, McNeilly and Szechtman 2000, §3); $W(0,0)$ conservation is Clifford covariance (Gross 2006); for Fibonacci numbers the half-period structure is Vinson 1963 | $U_\gamma^{N_e/2}=c\,\Pi$ for every clock with even $h$ at every depth |
+| Proposition 3.7 | partial | the explicit Weil formulas over $\mathbb Z/p^k$ (Kurlberg and Rudnick 2000, (4.6)–(4.8)) | the eigenvalue ratios for a general clock |
+| Theorem 3.8 | known | the square-root measurement for geometrically uniform states (Ban, Kurokawa, Momose and Hirota 1997; Eldar and Forney 2001) | none |
+| Corollary 3.9 | not found | the counts of $x^2+y^2$ are classical (Ireland and Rosen 1990) | the closed forms |
+| Lemma 4.2 | known | Lucas and Dickson identities (Lidl, Mullen and Turnwald 1993) | none |
+| Theorem 4.3 | not found | part 1 is the expansion of $\det(I+p^mX)$, and the trace is the conjugation quotient | the depth law, the trace observer, the depth shift of Chebyshev maps, and the signed polarization |
+| Proposition 4.4 | known over finite fields; partial over $\mathbb Z/p^e$ | the modulus of the Weil character (Howe 1973, as stated in Thomas 2008, Theorem 1A and Remark 1.2) | the ring $\mathbb Z/p^e$ and the depth formula |
+| Theorem 4.6 | partial for part 1; not found otherwise | reversing symmetry groups of cat maps (Baake 1999) | Hensel lifting of reversors modulo $p^e$, the null-type criterion, the hidden qubits and their count |
+| Propositions 4.7, 4.8 | not found | desymmetrization by Hecke operators (Kurlberg and Rudnick 2000) and parity sectors (Lakshminarayan and Balazs 1993) are related | the digit entanglement and its non-invariance |
+| Theorem 4.9 | part 2 known; the rest not found | a point of valuation $t$ lies on $p^t$ lines (Albouy 2009, (26)); the redundancy of line families over $\mathbb Z_d$ (Shalaby and Vourdas 2012); the finite-field mutually unbiased bases are a tight frame (Wootters and Fields 1989) | the frame spectrum, the optimal $\kappa=p^{(e-1)/2}$, and the orbit counts |
+| Lemma 5.1 | partial | combining copies to cancel a quadratic term (Decker, Høyer, Ivanyos and Santha 2014) | the Hermitian version and the invertibility criterion $(2\iota)=R$ |
+| Theorem 5.2, Regime I | known in substance | Allcock, Doriguello, Ivanyos and Santha 2024, Theorem 41, and 2025, Theorem 41 and Corollary 44 (a matrix $R$ with $R^{\mathsf T}R=-I$ conjugates stabilizer states; one copy suffices when $-1$ is a square); Bell sampling (Montanaro 2017; Gross, Nezami and Walter 2021); in characteristic two, Rötteler 2009 | the cyclotomic-ring form with $\zeta_4=X^{n/2}$, the coherent graph-state identity, and the closed forms |
+| Theorem 5.2, Regime II | known | the Wigner function (Wigner 1932); lateral shearing interferometry (Bates 1947) | the $p$-adic displaced read and the maximal real quadrature |
+| Theorem 5.2, Regime III | not found | consistent with the known even-dimension obstruction, which Gross, Nezami and Walter and Allcock et al. handle with phases modulo $2d$ | the explicit kernel |
+| Spanning probability in Section 5.2 | known | Salmond, Grant, Grivell and Chan 2016, Lemma 1 | none |
+| Theorem 5.3 | partial | the zero-entropy class consists of full-support stabilizer states (Gross 2006, Lemma 18), whose characteristic distribution is uniform on a Lagrangian (Allcock et al. 2024, Theorem 40) | the converse for this circuit, the compatibility condition with $\zeta_4$, and the entropy bounds |
+| Section 6.1 period law | known | Wall 1960; Chandra 2026, Remark 4.7 | none |
+| Section 6.2 | known | the linear canonical transform (Collins 1970; Moshinsky and Quesne 1971) and the Mellin transform | the golden parameters |
+| Remark 6.1 | known for uniform gaps; partial otherwise | Kac, Murdock and Szegő 1953, (1.11) | irregular gaps |
+| Section 6.3 | known | Hecke 1917, restated in Yamamoto 2008, (1.0.2) | none |
+
+The precision filtration of Section 2 therefore rests on Minkowski's theorem, the uniformity of congruence subgroups, and the behaviour of $p$-th powers on unit filtrations of local fields. The quantized cat map and its finite Weil representation go back to Hannay and Berry and were studied at prime powers by Kurlberg and Rudnick, Kelmer, and Olofsson, where the questions are equidistribution and sup norms of Hecke eigenfunctions rather than return-time fidelities. Section 5 is an instance of the copy-combining technique of Decker, Høyer, Ivanyos and Santha and of Allcock, Doriguello, Ivanyos and Santha. The NIST moduli 3329, 8380417 and 12289 are all $1$ modulo $4$, so a scalar square root of $-1$ already exists there and their Corollary 44 applies directly; the ring form with $\zeta_4=X^{n/2}$ matters when $q\equiv3\pmod4$ and $n\ge2$. Section 6 is classical analysis evaluated at the golden unit.
+
+The verdict "not found" for Theorem 3.3 is conditional. The check could not read Hannay and Berry 1980, Knabe 1990, Keating 1991, Percival and Vivaldi 1987, Cliff, McNeilly and Szechtman 2000, Keating and Mezzadri 2000, or Olofsson 2009, which treats Hecke eigenfunctions modulo prime powers and is the most likely place for prior statements about prime-power return structure. Theorem 3.3 follows in a few lines from Lemma 3.2 and Lemma 2.1, so it may be folklore.
+
+## Appendix A. Concordance with the Proof Note and the Earlier Draft
+
+The long-form [proof note](../research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md) states the golden case first and the general results in its §6, so its numbering differs. The earlier draft of this paper is commit `c2b9822`.
+
+| This paper | Proof note | Earlier draft | Verification |
+|---|---|---|---|
+| Lemma 2.1 | Lemma 6.1 | §2 | `symmetry_survival_check.py` |
+| Theorem 2.2 | Theorem 6.2 | §2 | `symmetry_survival_check.py` |
+| Theorem 2.3 | Theorem 6.3 (Corollary 2.4 for $C$) | §2 | `symmetry_survival_check.py` |
+| Corollary 2.4 | Corollary 6.6 | §2 | |
+| Proposition 2.5 | not in the note | §2 | cyclotomic companion |
+| Lemma 3.1 | Theorem 6.4(i), Lemma 1.3 | §3.1 | `symmetry_survival_check.py` |
+| Position law (Lemma 3.2) | Lemma 3.1 | §3.1 | `golden_clock_fidelity_check.py` |
+| Theorem 3.3 | Theorem 6.4, Corollary 6.5 (Theorem 3.2 for $C$) | §3.2 | `symmetry_survival_check.py` |
+| Corollary 3.4 | Corollary 3.3 (decoupling); the ultrametric is not in the note | Corollary 3.7 | `golden_clock_fidelity_check.py`, `symmetry_survival_check.py`; Lean `ultrametric_log_fidelity` in `cyclotomic/lean/` |
+| Theorem 3.5 | Theorem 6.8 | not present | `symmetry_survival_check.py` |
+| Theorem 3.6 | Theorem 6.7 | not present | `symmetry_survival_check.py` |
+| Proposition 3.7 | Lemma 4.1, Proposition 4.2, Theorem 4.3 (golden case) | §3.3 | `golden_clock_fidelity_check.py` |
+| Theorem 3.8 | Theorem 4.5 | §3.3 | `golden_clock_fidelity_check.py` |
+| Corollary 3.9 | Corollary 4.6 | Corollary 3.11 | `golden_clock_fidelity_check.py` |
+| Theorem 4.1 | Theorem 6.9 | not present | `symmetry_survival_check.py`, `tower_extensions_check.py` |
+| Lemma 4.2 | Lemma 6.10 | not present | `tower_extensions_check.py` |
+| Theorem 4.3 | Theorem 6.11 | not present | `tower_extensions_check.py` |
+| Proposition 4.4 | Proposition 6.12 | not present | `tower_extensions_check.py` |
+| Lemma 4.5 | Lemma 6.13 | not present | `tower_extensions_check.py` |
+| Theorem 4.6 | Theorem 6.14 | not present | `tower_extensions_check.py` |
+| Proposition 4.7 | Proposition 6.15 | not present | `tower_extensions_check.py` |
+| Proposition 4.8 | Proposition 6.16 | not present | `tower_extensions_check.py` |
+| Theorem 4.9 | Theorem 6.17 | not present | `tower_extensions_check.py` |
+| Lemma 5.1 | not in the note | Lemma 4.1 | cyclotomic companion |
+| Theorem 5.2 | not in the note | Theorem 4.2 | cyclotomic companion |
+| Theorem 5.3 | not in the note | Theorem 4.4 | cyclotomic companion |
+| §6.1 generation statement | Theorem 5.9 | §5.1 | `golden_clock_fidelity_check.py` |
+| Remark 6.1 | not in the note (quantum-information note, golden-transform conditioning) | §3.3 | |
+| §6.2 | not in the note | §5.2 | |
+| §6.3 | not in the note | §5.3 | |
+| Remark 6.2 | not in the note | Remark 5.2 | |
+
+## Appendix B. Verification
+
+The scripts in [verification/](verification/) check Sections 2–4 and 6.1 numerically and in exact arithmetic. They need only `numpy` and `sympy` and are run from `verification/`; `tower_extensions_check.py` imports `symmetry_survival_check.py`. The runtimes are from one sequential run on 2026-11-30 on an Apple M3 Pro laptop with Python 3.10.14, numpy 2.1.1 and sympy 1.14.0, and every script reported that all checks passed.
+
+| Script | What it checks | Runtime |
+|---|---|---|
+| [symmetry_survival_check.py](verification/symmetry_survival_check.py) | Theorem 2.2 on automorphism groups of definite lattices; Theorem 2.3 on integer matrices; Corollary 2.4 for the golden form; Lemma 3.1 covariance; Theorem 3.3 against dense covariant unitaries for split, null and non-split clocks, including the cases $A_{12}\equiv0$ and their adapted start; Theorems 3.5 and 3.6, with $U^{N_e/2}=c\,\Pi$ and the conserved $W(0,0)$; Theorem 4.1(1) | 59.3 s |
+| [golden_clock_fidelity_check.py](verification/golden_clock_fidelity_check.py) | the position law; Corollary 3.4 at $109$ and $109^2$; Proposition 3.7, Theorem 3.8 and Corollary 3.9 at 109; the generation statement of Section 6.1 and its analogues at 29, 41, 61, 89, 101 | 40.6 s |
+| [tower_extensions_check.py](verification/tower_extensions_check.py) | Lemma 4.2, Theorem 4.3 (including the polarization of part 6), Proposition 4.4, Lemma 4.5, Theorem 4.6 (qubit planes and the multiplicity $(p-1)p^{k-1}/h$ on dense operators), Propositions 4.7 and 4.8 (Schmidt spectra at $109^2$), and Theorem 4.9 (frame spectra and orbit counts) | 34.6 s |
+
+In addition, [confluence_clock_data.py](verification/confluence_clock_data.py), the script of the confluence note, checks the golden trace data quoted in Sections 4.1 and 6.1 ($\operatorname{tr}C^{55}\equiv7088\pmod{109^2}$ and the leading trace digit $82$ of $C^{54}$) and the clock data $h_p$, $k_p$ and the sign at the first confluence primes, in 0.4 s.
+
+Section 5 and Proposition 2.5 are checked by the experiments of the cyclotomic companion in [cyclotomic/](cyclotomic/) (`run_all.py`, receipts in `cyclotomic/receipts/`), and six of their algebraic components are formalized in [cyclotomic/lean/](cyclotomic/lean/). Those files are carried over unchanged from the `master` branch and were not re-run for this version. The numerical values quoted in Sections 3.4 and 5.2 ($P_1$, $P_2$, $P_4$ at 109 and $P_2$ at 7) are evaluations of the closed forms of Corollary 3.9.
+
+## References
+
+- O. Albouy, "The isotropic lines of $\mathbb Z_d^2$", *J. Phys. A* 42 (2009) 072001, arXiv:0809.3220.
+- J. Allcock, J. F. Doriguello, G. Ivanyos, M. Santha, "Beyond Bell sampling: stabilizer state learning and quantum pseudorandomness lower bounds on qudits", arXiv:2405.06357 (2024), Theorems 40–41.
+- J. Allcock, J. F. Doriguello, G. Ivanyos, M. Santha, "Reconquering Bell sampling on qudits: stabilizer learning and testing, quantum pseudorandomness bounds, and more", arXiv:2510.06848 (2025), Theorem 41 and Corollary 44.
+- Anthropic, formal-math repository, lattices paper 01, *Quasi-polynomial quantum algorithms*.
+- M. Baake, "Reversing symmetry groups of cat maps", arXiv:math/9911061 (1999).
+- M. Ban, K. Kurokawa, R. Momose, O. Hirota, "Optimum measurements for discrimination among symmetric quantum states and parameter estimation", *Int. J. Theor. Phys.* 36 (1997) 1269–1288.
+- W. J. Bates, "A wavefront shearing interferometer", *Proc. Phys. Soc.* 59 (1947) 940–950.
+- A. Chandra, "Arithmetic landscape functions for the discrete cat map", arXiv:2607.24857 (2026), Lemma 4.3 and Remark 4.7.
+- G. Cliff, D. McNeilly, F. Szechtman, "Weil representations of symplectic groups over rings", *J. London Math. Soc.* (2) 62 (2000) 423–436.
+- S. A. Collins, "Lens-system diffraction integral written in terms of matrix optics", *J. Opt. Soc. Am.* 60 (1970) 1168–1177.
+- T. Decker, P. Høyer, G. Ivanyos, M. Santha, "Polynomial time quantum algorithms for certain bivariate hidden polynomial problems", *Quantum Inf. Comput.* 14 (2014) 790–806, arXiv:1305.1543.
+- J. D. Dixon, M. P. F. du Sautoy, A. Mann, D. Segal, *Analytic Pro-$p$ Groups*, 2nd ed., Cambridge University Press, 1999.
+- L. Dornhoff, *Group Representation Theory, Part A*, Marcel Dekker, 1971, Theorem 38.1.
+- Y. C. Eldar, G. D. Forney, "On quantum detection and the square-root measurement", *IEEE Trans. Inf. Theory* 47 (2001) 858–872.
+- F. Faure, S. Nonnenmacher, S. De Bièvre, "Scarred eigenstates for quantum cat maps of minimal periods", *Comm. Math. Phys.* 239 (2003) 449–492.
+- I. B. Fesenko, S. V. Vostokov, *Local Fields and Their Extensions*, 2nd ed., American Mathematical Society, 2002, Ch. I, (5.7).
+- D. Gross, "Hudson's theorem for finite-dimensional quantum systems", *J. Math. Phys.* 47 (2006) 122107, arXiv:quant-ph/0602001.
+- D. Gross, S. Nezami, M. Walter, "Schur–Weyl duality for the Clifford group with applications: property testing, a robust Hudson theorem, and de Finetti representations", *Comm. Math. Phys.* 385 (2021) 1325–1393.
+- J. H. Hannay, M. V. Berry, "Quantization of linear maps on a torus — Fresnel diffraction by a periodic grating", *Physica D* 1 (1980) 267–290.
+- E. Hecke, "Über die Kroneckersche Grenzformel für reelle quadratische Körper und die Klassenzahl relativ-Abelscher Körper", 1917, in *Mathematische Werke*, 198–207.
+- R. Howe, "On the character of Weil's representation", *Trans. Amer. Math. Soc.* 177 (1973) 287–298.
+- K. Ireland, M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., Springer, 1990.
+- M. Kac, W. L. Murdock, G. Szegő, "On the eigen-values of certain Hermitian forms", *J. Rational Mech. Anal.* 2 (1953) 767–800.
+- J. P. Keating, "The cat maps: quantum mechanics and classical motion", *Nonlinearity* 4 (1991) 309–341.
+- J. P. Keating, F. Mezzadri, "Pseudo-symmetries of Anosov maps and spectral statistics", *Nonlinearity* 13 (2000) 747–775.
+- D. Kelmer, "On matrix elements for the quantized cat map modulo prime powers", *Ann. Henri Poincaré* 9 (2008) 1479–1501, arXiv:0802.3237.
+- E. Kim, R. Koirala, "Bounds on eigenfunctions of quantum cat maps", *Phys. Scr.* 98 (2023) 115123, Proposition 8.
+- S. Knabe, "On the quantisation of Arnold's cat", *J. Phys. A* 23 (1990) 2013–2025.
+- R. Koirala, "Equidistribution of eigenfunctions of quantum cat maps", arXiv:2605.06569 (2026).
+- R. Kueng, D. Gross, "Qubit stabilizer states are complex projective 3-designs", arXiv:1510.02767 (2015), Lemma 2.
+- P. Kurlberg, Z. Rudnick, "Hecke theory and equidistribution for the quantization of linear maps of the torus", *Duke Math. J.* 103 (2000) 47–77.
+- A. Lakshminarayan, N. L. Balazs, "On the quantum cat and sawtooth maps — return to generic behaviour", arXiv:chao-dyn/9307005 (1993).
+- R. Lidl, G. L. Mullen, G. Turnwald, *Dickson Polynomials*, Longman, 1993.
+- F. Mezzadri, "On the multiplicativity of quantum cat maps", arXiv:math-ph/0110028 (2002).
+- H. Minkowski, "Zur Theorie der positiven quadratischen Formen", *J. reine angew. Math.* 101 (1887) 196–202.
+- A. Montanaro, "Learning stabilizer states by Bell sampling", arXiv:1707.04012 (2017).
+- M. Moshinsky, C. Quesne, "Linear canonical transformations and their unitary representations", *J. Math. Phys.* 12 (1971) 1772–1780.
+- R. Olofsson, "Hecke eigenfunctions of quantized cat maps modulo prime powers", *Ann. Henri Poincaré* 10 (2009).
+- I. Percival, F. Vivaldi, "Arithmetical properties of strongly chaotic motions", *Physica D* 25 (1987) 105–130.
+- M. Rötteler, "Quantum algorithms to solve the hidden shift problem for quadratics and for functions of large Gowers norm", in *MFCS 2009*, LNCS 5734, 663–674.
+- D. Salmond, A. Grant, I. Grivell, T. Chan, "On the rank of random matrices over finite fields", arXiv:1404.3250, Lemma 1.
+- J.-P. Serre, *Abelian $\ell$-adic Representations and Elliptic Curves*, Benjamin, 1968, IV-23, Lemma 3.
+- J.-P. Serre, "Bounds for the orders of the finite subgroups of $G(k)$", in *Group Representation Theory*, EPFL Press, 2007, 405–450, Lemma 1; arXiv:1011.0346.
+- M. Shalaby, A. Vourdas, "Weak mutually unbiased bases", *J. Phys. A* 45 (2012) 052001.
+- Z.-H. Sun, Z.-W. Sun, "Fibonacci numbers and Fermat's last theorem", *Acta Arith.* 60 (1992) 371–388.
+- T. Thomas, "The character of the Weil representation", *J. London Math. Soc.* 77 (2008) 221–239, Theorem 1A and Remark 1.2.
+- J. Vinson, "The relation of the period modulo $m$ to the rank of apparition of $m$ in the Fibonacci sequence", *Fibonacci Quart.* 1 (1963) 37–45.
+- D. D. Wall, "Fibonacci series modulo $m$", *Amer. Math. Monthly* 67 (1960) 525–532.
+- A. Weil, "Sur certains groupes d'opérateurs unitaires", *Acta Math.* 111 (1964) 143–211.
+- E. P. Wigner, "On the quantum correction for thermodynamic equilibrium", *Phys. Rev.* 40 (1932) 749–759.
+- W. K. Wootters, B. D. Fields, "Optimal state-determination by mutually unbiased measurements", *Ann. Physics* 191 (1989) 363–381.
+- S. Yamamoto, "Hecke's integral formula for relative quadratic extensions of algebraic number fields", *Nagoya Math. J.* 189 (2008) 139–154, arXiv:math/0602618.
