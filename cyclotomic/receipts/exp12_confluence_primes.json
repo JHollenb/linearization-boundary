@@ -1,0 +1,322 @@
+{
+  "inputs": {
+    "artin_constant": 0.37395581361920227,
+    "base_max": 20,
+    "base_min": 1,
+    "p_minus_1_minimum_exponent_of_two": 2,
+    "pierpont_limit": 1000000000000000,
+    "sieve_limit": 10000000
+  },
+  "measured": {
+    "all_primes_heuristic": {
+      "all_primes": 664579,
+      "both_primitive_count": 58847,
+      "conditional_naive_artin_squared_expected_hits": 23205.53921254115,
+      "conditional_naive_artin_squared_rate": 0.13984295053959955,
+      "conditional_rate": 0.35462817885982884,
+      "joint_candidate_count": 165940,
+      "split_mod_5": 332136
+    },
+    "pierpont_candidate_count": 761,
+    "pierpont_heuristic": {
+      "all_primes": 103,
+      "both_primitive_count": 14,
+      "conditional_naive_artin_squared_expected_hits": 4.474974417267186,
+      "conditional_naive_artin_squared_rate": 0.13984295053959955,
+      "conditional_rate": 0.4375,
+      "joint_candidate_count": 32,
+      "split_mod_5": 32
+    },
+    "pierpont_prime_count": 103,
+    "pierpont_traits_1_to_3_up_to_1q": {
+      "109": {
+        "p_minus_1_exponents": [
+          2,
+          3
+        ],
+        "roots": [
+          11,
+          99
+        ],
+        "trait4_bases": [
+          6
+        ]
+      },
+      "3889": {
+        "p_minus_1_exponents": [
+          4,
+          5
+        ],
+        "roots": [
+          1451,
+          2439
+        ],
+        "trait4_bases": []
+      },
+      "10369": {
+        "p_minus_1_exponents": [
+          7,
+          4
+        ],
+        "roots": [
+          993,
+          9377
+        ],
+        "trait4_bases": []
+      },
+      "139969": {
+        "p_minus_1_exponents": [
+          6,
+          7
+        ],
+        "roots": [
+          18688,
+          121282
+        ],
+        "trait4_bases": []
+      },
+      "839809": {
+        "p_minus_1_exponents": [
+          7,
+          8
+        ],
+        "roots": [
+          365267,
+          474543
+        ],
+        "trait4_bases": []
+      },
+      "1179649": {
+        "p_minus_1_exponents": [
+          17,
+          2
+        ],
+        "roots": [
+          210861,
+          968789
+        ],
+        "trait4_bases": []
+      },
+      "5038849": {
+        "p_minus_1_exponents": [
+          8,
+          9
+        ],
+        "roots": [
+          2019323,
+          3019527
+        ],
+        "trait4_bases": []
+      },
+      "57395629": {
+        "p_minus_1_exponents": [
+          2,
+          15
+        ],
+        "roots": [
+          21686369,
+          35709261
+        ],
+        "trait4_bases": []
+      },
+      "10871635969": {
+        "p_minus_1_exponents": [
+          27,
+          4
+        ],
+        "roots": [
+          1965410704,
+          8906225266
+        ],
+        "trait4_bases": []
+      },
+      "77309411329": {
+        "p_minus_1_exponents": [
+          33,
+          2
+        ],
+        "roots": [
+          3485369772,
+          73824041558
+        ],
+        "trait4_bases": []
+      },
+      "880602513409": {
+        "p_minus_1_exponents": [
+          27,
+          8
+        ],
+        "roots": [
+          206819010713,
+          673783502697
+        ],
+        "trait4_bases": []
+      },
+      "2783138807809": {
+        "p_minus_1_exponents": [
+          35,
+          4
+        ],
+        "roots": [
+          807879039088,
+          1975259768722
+        ],
+        "trait4_bases": []
+      },
+      "44530220924929": {
+        "p_minus_1_exponents": [
+          39,
+          4
+        ],
+        "roots": [
+          17214947697523,
+          27315273227407
+        ],
+        "trait4_bases": []
+      },
+      "578415690713089": {
+        "p_minus_1_exponents": [
+          11,
+          24
+        ],
+        "roots": [
+          182863634376235,
+          395552056336855
+        ],
+        "trait4_bases": []
+      }
+    },
+    "rigid_family_confluent": {
+      "6": 109
+    },
+    "rigid_family_pierpont_primes": {
+      "2": 5,
+      "6": 109,
+      "8": 257,
+      "18": 2917
+    },
+    "smallest_pierpont_conjunction": 109,
+    "smallest_rigid_conjunction": 109,
+    "smallest_traits_1_to_3": 109,
+    "smallest_traits_1_to_4": 109,
+    "traits_1_to_3_up_to_10m": {
+      "109": {
+        "p_minus_1_exponents": [
+          2,
+          3
+        ],
+        "roots": [
+          11,
+          99
+        ],
+        "trait4_bases": [
+          6
+        ]
+      },
+      "3889": {
+        "p_minus_1_exponents": [
+          4,
+          5
+        ],
+        "roots": [
+          1451,
+          2439
+        ],
+        "trait4_bases": []
+      },
+      "10369": {
+        "p_minus_1_exponents": [
+          7,
+          4
+        ],
+        "roots": [
+          993,
+          9377
+        ],
+        "trait4_bases": []
+      },
+      "139969": {
+        "p_minus_1_exponents": [
+          6,
+          7
+        ],
+        "roots": [
+          18688,
+          121282
+        ],
+        "trait4_bases": []
+      },
+      "839809": {
+        "p_minus_1_exponents": [
+          7,
+          8
+        ],
+        "roots": [
+          365267,
+          474543
+        ],
+        "trait4_bases": []
+      },
+      "1179649": {
+        "p_minus_1_exponents": [
+          17,
+          2
+        ],
+        "roots": [
+          210861,
+          968789
+        ],
+        "trait4_bases": []
+      },
+      "5038849": {
+        "p_minus_1_exponents": [
+          8,
+          9
+        ],
+        "roots": [
+          2019323,
+          3019527
+        ],
+        "trait4_bases": []
+      }
+    },
+    "traits_1_to_4_up_to_1q": {
+      "109": {
+        "p_minus_1_exponents": [
+          2,
+          3
+        ],
+        "roots": [
+          11,
+          99
+        ],
+        "trait4_bases": [
+          6
+        ]
+      }
+    }
+  },
+  "mechanics_checks": {
+    "sieve and Pierpont agreement": true
+  },
+  "mechanics_pass": true,
+  "notes": [
+    "All candidates are below 2^64. SymPy uses deterministic primality tests in this range.",
+    "For Trait 4, p-1 divides B^3, hence p <= 20^3+1. The bounded base enumeration is therefore exhaustive for the stated base constraint.",
+    "Artin squared is an illustrative independence baseline only. The roots multiply to -1 and the split and Pierpont conditions change the population."
+  ],
+  "predictions": {
+    "rigid": "p=1+B^3/2 for an even B in range",
+    "trait_4": "B^3=-2 mod p and (p-1) divides B^3",
+    "traits_1_to_3": "p=1+2^a*3^b, a>=2, p=+/-1 (mod 5), both quadratic roots primitive"
+  },
+  "residuals": {
+    "conjunction_witness_failures": 0,
+    "shared_bound_discrepancies": 0,
+    "sieve_prime_count": 0
+  },
+  "specification_assertions": {
+    "109 satisfies all four traits and the rigid identity": true,
+    "bounded Trait 4 search covers its entire possible prime range": true
+  }
+}
