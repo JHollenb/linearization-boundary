@@ -16,6 +16,7 @@ The runner writes twelve JSON receipts and regenerates the [results summary](rec
 
 - [Cyclotomic Lattice Readout](MANUSCRIPT.md) is the current response to Anthropic’s first lattice paper. It contains the comparison, experiment analysis, and scope of the Lean checks.
 - [The Linearization Boundary](../linearization-boundary-paper.md) is the standalone theory paper. It proves the congruence, metaplectic fidelity, polarization, entropy, and continuum results cited by the response.
+- [109 and the Confluence Primes](../109-and-the-confluence-primes.md) explains the golden prime example and proves the two uniqueness results.
 - [Extension summary](EXTENSION_SUMMARY.md) provides the full entropy and phase-kickback tables, confluence-prime lists, and Lean statement audit.
 
 The parameter-ring calculations concern specified phase ensembles. The spectral acquisition results are finite simulations with explicit access assumptions and resource limits.
