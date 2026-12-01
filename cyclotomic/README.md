@@ -4,7 +4,7 @@ Twelve reproducible experiments on finite observations in cyclotomic rings. They
 
 ## Run the experiments
 
-Install [uv](https://docs.astral.sh/uv/) and run from the repository root.
+Install [uv](https://docs.astral.sh/uv/) and run from this `cyclotomic/` directory.
 
 ```sh
 uv run --locked python run_all.py
@@ -12,11 +12,12 @@ uv run --locked python run_all.py
 
 The runner writes twelve JSON receipts and regenerates the [results summary](receipts/SUMMARY.md). The [original specification results](receipts/original-specification/SUMMARY.md) record the initial tests and the three predictions that failed.
 
-## Read the research
+## Papers and evidence
 
-- [The Linearization Boundary extension](EXTENSION_SUMMARY.md) gives the entropy proofs, phase-kickback controls, confluence-prime lists, and Lean theorem checklist.
-- [Manuscript draft](MANUSCRIPT.md) develops the first five experiments and their proofs.
-- [Seeing What Single Measurements Miss in Post-Quantum Rings](2026-11-30-cyclotomic-observer-geometry-blog.md) introduces the observer experiments.
-- [Multi-Copy Phase Linearization, Congruence-Tower Obstructions, and Iwasawa Boundaries](Multi-Copy_Phase_Linearization__Congruence-Tower_Obstructions__and_Iwasawa_Boundaries_in_Power-of-Two_Cyclotomic_Rings.md) gives a longer account and has a [TeX companion](cyclotomic_observer_geometry.tex).
+- [Cyclotomic Lattice Readout](MANUSCRIPT.md) is the current response to Anthropic’s first lattice paper. It contains the comparison, experiment analysis, and scope of the Lean checks.
+- [The Linearization Boundary](../linearization-boundary-paper.md) is the standalone theory paper. It proves the congruence, metaplectic fidelity, polarization, entropy, and continuum results cited by the response.
+- [Extension summary](EXTENSION_SUMMARY.md) provides the full entropy and phase-kickback tables, confluence-prime lists, and Lean statement audit.
+- [Seeing What Single Measurements Miss in Post-Quantum Rings](2026-11-30-cyclotomic-observer-geometry-blog.md) introduces the initial experiments.
+- [Earlier cyclotomic manuscript](Multi-Copy_Phase_Linearization__Congruence-Tower_Obstructions__and_Iwasawa_Boundaries_in_Power-of-Two_Cyclotomic_Rings.md) and its [TeX version](cyclotomic_observer_geometry.tex) preserve the earlier nine-experiment account.
 
 The parameter-ring calculations concern specified phase ensembles. The spectral acquisition results are finite simulations with explicit access assumptions and resource limits.
