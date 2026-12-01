@@ -36,7 +36,7 @@ Section 6 is classical analysis at the golden unit. Its one theorem, the continu
 
 Section 2 proves the congruence dichotomy, Section 3 the fidelity law, the reduction types and the half-period identity, and Section 4 the tower theorem with the trace coordinate, the hidden two-dimensional sectors, and two phenomena that are not statements about a single element. Section 5 proves the two-copy and displaced-difference identities and the entropy characterization, and Section 6 compares the golden map at the real and finite places and proves the finite-to-continuum limit. Section 7 places each result in the literature. Appendix A maps every result to the long-form [proof note](../research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md), whose numbering this paper does not follow, and Appendix B lists the verification scripts in [verification/](verification/).
 
-Two companion documents carry material that is not part of the proofs. [109 and the confluence primes](109-and-the-confluence-primes.md) explains why the prime 109 serves as the running example and defines the family of primes it belongs to. The cyclotomic companion evaluates Theorem 5.2 at the ML-KEM, ML-DSA and Falcon parameters, replays the Gram and entropy tests, and compares the constructions of Section 5 with the class state of Anthropic's first lattice paper.
+Three companion documents carry material that is not part of the proofs. [109 and the confluence primes](109-and-the-confluence-primes.md) explains why the prime 109 serves as the running example and defines the family of primes it belongs to. [Golden sampling and recovery](golden-sampling-and-recovery.md) treats sampling and recovery for the golden matrix modulo $p^e$: inversion and conditioning of the sampling kernel of Remark 6.1, Taylor and Vandermonde recovery, grouped exponential sums, tight sampling with erasures, and golden extrapolation stencils. The cyclotomic companion evaluates Theorem 5.2 at the ML-KEM, ML-DSA and Falcon parameters, replays the Gram and entropy tests, and compares the constructions of Section 5 with the class state of Anthropic's first lattice paper.
 
 ## 2. Congruence Filtrations of Symmetries
 
@@ -114,6 +114,8 @@ g/N,&z\equiv ax\pmod g,\\
 \tag{Lemma 3.2}
 $$
 We use $|x\rangle\langle x|=N^{-1}\sum_m\omega^{-mx}D(0,m)$. After covariance, $U_GD(0,m)U_G^\dagger=D(bm,dm)$, whose $z$ diagonal entry vanishes unless $bm\equiv0\pmod N$. Summing over these $g$ values of $m$ gives $g/N$ when $dz\equiv x\pmod g$ and zero otherwise. Since $ad\equiv1\pmod g$, the condition is $z\equiv ax\pmod g$.
+
+**Composite moduli.** Lemma 3.1 and the position law hold, with the same proofs, for every odd modulus $N$ in place of $p^e$ and with $g=\gcd(b,N)$: the proofs use only that $2$ is invertible modulo $N$, that $\mathrm{SL}_2(\mathbb Z)\to\mathrm{SL}_2(\mathbb Z/N\mathbb Z)$ is onto, and that $d$ is invertible modulo $g$, which follows from $ad-bc=1$ and $g\mid b$. Taking $x=z=0$, the squared overlap between $U^s|0\rangle$ and $U^t|0\rangle$ is $|\langle0|U^{t-s}|0\rangle|^2=\gcd(N,b_{t-s})/N$, where $U$ is a Weil operator of $\gamma$ and $b_t$ is the upper-right entry of $\gamma^t$. For $N=pq$ with $p\ne q$ prime, a step $t$ with $\gcd(N,b_t)=p$ gives a position distribution uniform on the $q$ multiples of $p$ in $\mathbb Z/N\mathbb Z$, so every nonzero outcome $z$ has $\gcd(N,z)=p$ and reveals the factor $p$; this happens with probability $1-1/q$. For $\gamma=C$ and $N=109\cdot653$, the step $t=54$ has $b_{54}=F_{108}\equiv3706\pmod N$ and $\gcd(N,3706)=109$, so the support has $653$ points. The smallest such step is $t=27$, and the steps $t<200$ with this property are exactly the multiples of $27$. This gives no factoring advantage. Once such a step is known, matrix powering gives $b_t\bmod N$ and a classical gcd of $b_t$ with $N$ returns the same divisor, so finding the step is the hard part. The classical route is Williams's $p+1$ method, which computes $\gcd(F_n\bmod N,N)$ for a highly composite $n$ (Williams 1982); a step exists here because the rank of apparition of $109$ in the Fibonacci numbers is $27$, which divides the $3$-smooth number $108=109-1$, exactly the situation in which classical $p\pm1$ methods succeed. The numbers are checked by [composite_position_check.py](verification/composite_position_check.py), which also tests the position law on dense Weil operators for odd composite $N$ between $9$ and $45$ (random words, and powers of the golden Weil operator at $N=15,21,33,35,39$, where the proper divisors $3,5,7,11,13$ of $N$ occur as $\gcd(b,N)$) and the overlap formula for odd composite $N$ between $15$ and $63$.
 
 ### 3.2 The Fidelity Law
 
@@ -491,7 +493,7 @@ $$
 \frac{1-r_*}{1+r_*}\le\lambda_{\min}(K)\le\lambda_{\max}(K)\le
 \frac{1+r_*}{1-r_*},\qquad r_*=\rho^g .
 $$
-Here the row sums of both $K$ and the absolute tridiagonal inverse are bounded by $(1+r_*)/(1-r_*)$. For positive integer gaps this gives $\kappa_2(K)\le\varphi^6$. [Golden-transform conditioning](../research/papers/mathematics-of-hidden-information/quantum-information-and-geometry.md#sharp-real-bounds-and-the-best-place-to-repair-a-gap)
+Here the row sums of both $K$ and the absolute tridiagonal inverse are bounded by $(1+r_*)/(1-r_*)$. For positive integer gaps this gives $\kappa_2(K)\le\varphi^6$. [Theorem 3.4 of the golden sampling note](golden-sampling-and-recovery.md) proves and sharpens this bound, showing that the uniform schedule is extremal. [Golden-transform conditioning](../research/papers/mathematics-of-hidden-information/quantum-information-and-geometry.md#sharp-real-bounds-and-the-best-place-to-repair-a-gap)
 
 ### 6.3 Phase-Aligned Continuum Limit
 
@@ -574,6 +576,7 @@ A literature check on 2026-11-30 read the sources marked in the table and the re
 | Proposition 2.5 | known in substance | the $p$-th power map on unit filtrations at and above the critical level $e/(p-1)$ (Fesenko and Vostokov 2002, Ch. I, (5.7)) | the matrix form for determinant-one layers |
 | Lemma 3.1 | known | Weil 1964; Hannay and Berry 1980; Kurlberg and Rudnick 2000 | none |
 | Lemma 3.2 (position law) | known | the stabilizer-overlap formula (Gross 2006, Theorem 6 and Lemma 9; Kueng and Gross 2015, Lemma 2); the upper bound of Kim and Koirala 2023, Proposition 8 | none |
+| Composite moduli paragraph of Section 3.1 | known in substance | the position law (Lemma 3.2) for odd $N$; $\gcd(F_n\bmod N,N)$ is the Lucas-sequence $p+1$ method (Williams 1982) | the identification of the support of the Weil position distribution with the gcd of the upper-right entry |
 | Theorem 3.3, Corollary 3.4 | **not found** | the refocusing statement is known in substance: the quantum period equals the classical one for odd $N$ (Hannay and Berry 1980, as used by Koirala 2026; Faure, Nonnenmacher and De Bièvre 2003, Lemma 4) | the fidelity law for every infinite-order element, the criterion and adapted initial state, the ultrametric, and the level $e=k+2$ at which positions and fidelities decouple |
 | Theorem 3.5 | known | conjugacy classes of $\mathrm{SL}_2(\mathbb F_p)$ (Dornhoff 1971, Theorem 38.1) | none |
 | Theorem 3.6 | partial | parity realizes $-I$ (Mezzadri 2002) and commutes with the Weil representation over finite rings (Cliff, McNeilly and Szechtman 2000, §3); $W(0,0)$ conservation is Clifford covariance (Gross 2006); for Fibonacci numbers the half-period structure is Vinson 1963 | $U_\gamma^{N_e/2}=c\,\Pi$ for every element with even $h$ at every level |
@@ -594,7 +597,7 @@ A literature check on 2026-11-30 read the sources marked in the table and the re
 | Theorem 5.3 | partial | the zero-entropy class consists of full-support stabilizer states (Gross 2006, Lemma 18), whose characteristic distribution is uniform on a Lagrangian (Allcock et al. 2024, Theorem 40) | the converse for this circuit, the compatibility condition with $\zeta_4$, and the entropy bounds |
 | Section 6.1 period law | known | Wall 1960; Chandra 2026, Remark 4.7 | none |
 | Section 6.2 | known | the linear canonical transform (Collins 1970; Moshinsky and Quesne 1971) and the Mellin transform | the golden parameters |
-| Remark 6.1 | known for uniform gaps; partial otherwise | Kac, Murdock and Szegő 1953, (1.11) | irregular gaps |
+| Remark 6.1 | known for uniform gaps; partial otherwise | Kac, Murdock and Szegő 1953, §3.1(b), (3.3)–(3.9), with (1.11) | irregular gaps |
 | Theorem 6.2 | known in substance | finite approximations of Weyl systems on the grid of spacing $\sqrt{2\pi\hbar/N}$ converge to the Schrödinger representation (Digernes, Varadarajan and Varadhan 1994); the window $t_*$ is the Ehrenfest time at which coherent states begin to equidistribute under quantized hyperbolic toral automorphisms (Bonechi and De Bièvre 2000), and wave-packet and observable propagation stay accurate up to Ehrenfest times (Hagedorn and Joye 2000; Bouzouina and Robert 2002) | the golden statement with the phase alignment $A_N$, the strongly convergent interpolation, the Gaussian window bounds, and the comparison with the exact finite revival |
 | Section 6.4 | known | Hecke 1917, restated in Yamamoto 2008, (1.0.2) | none |
 
@@ -615,6 +618,7 @@ The long-form [proof note](../research/papers/mathematics-of-hidden-information/
 | Proposition 2.5 | not in the note | §2 | cyclotomic companion |
 | Lemma 3.1 | Theorem 6.4(i), Lemma 1.3 | §3.1 | `symmetry_survival_check.py` |
 | Position law (Lemma 3.2) | Lemma 3.1 | §3.1 | `golden_clock_fidelity_check.py` |
+| §3 composite-moduli paragraph | not in the note; it comes from §3.5 of the Gaussian research draft (`gaussian-and-golden-observer-geometry109.md`) | not present | `composite_position_check.py` |
 | Theorem 3.3 | Theorem 6.4, Corollary 6.5 (Theorem 3.2 for $C$) | §3.2 | `symmetry_survival_check.py` |
 | Corollary 3.4 | Corollary 3.3 (decoupling); the ultrametric is not in the note | Corollary 3.7 | `golden_clock_fidelity_check.py`, `symmetry_survival_check.py`; Lean `ultrametric_log_fidelity` in `cyclotomic/lean/` |
 | Theorem 3.5 | Theorem 6.8 | not present | `symmetry_survival_check.py` |
@@ -654,6 +658,9 @@ The scripts in [verification/](verification/) check Sections 2–4, 6.1 and 6.3 
 | [golden_clock_fidelity_check.py](verification/golden_clock_fidelity_check.py) | the position law; Corollary 3.4 at $109$ and $109^2$; Proposition 3.7, Theorem 3.8 and Corollary 3.9 at 109; the generation statement of Section 6.1 and its analogues at 29, 41, 61, 89, 101 | 40.6 s |
 | [tower_extensions_check.py](verification/tower_extensions_check.py) | Lemma 4.2, Theorem 4.3 (including the polarization of part 6), Proposition 4.4, Lemma 4.5, Theorem 4.6 (two-dimensional sectors and the multiplicity $(p-1)p^{k-1}/h$ on dense operators), Propositions 4.7 and 4.8 (Schmidt spectra at $109^2$), and Theorem 4.9 (frame spectra and orbit counts) | 34.6 s |
 | [continuum_limit_check.py](verification/continuum_limit_check.py) | Theorem 6.2: the exact factorization $\widetilde U_N=F_{c,N}^\dagger M_N(-1)F_{c,N}M_N(1)$, Weyl covariance of $U_N$, $V_N(0)=I$ and $V_N(1)=\widetilde U_N$, and the Gaussian error against the Fresnel kernel with no fitted phase, at integer times $1$–$5$ and fractional times $0.5,1.5,2.25$ for odd $N$ from $51$ to $1601$; the error falls below $10^{-11}$ at $N=1601$ for $t\le2$ and stays above $0.5$ at $t=5>t_*$ | 2.4 s |
+| [composite_position_check.py](verification/composite_position_check.py) | the composite-moduli paragraph of Section 3.1: Weyl covariance and the position law on dense Weil operators for odd composite $N$ from 9 to 45 (random words), the full position law for powers of the golden Weil operator at $N=15,21,33,35,39$ (so that the proper divisors $3,5,7,11,13$ occur as $\gcd(b,N)$), the overlap formula $\gcd(N,b_{t-s})/N$ for the golden matrix at $N$ from 15 to 63, and the arithmetic at $N=109\cdot653$ | under 1 s |
+| [golden_sampling_check.py](verification/golden_sampling_check.py) | the results of the [golden sampling note](golden-sampling-and-recovery.md), including its bound for the sampling kernel of Remark 6.1 (Theorem 3.4), in exact and double-precision arithmetic (41 checks); it imports the solver [golden_bridge_solver.py](verification/golden_bridge_solver.py) | 30 s |
+| [gaussian_shell_check.py](verification/gaussian_shell_check.py) | Section 8 of the [109 note](109-and-the-confluence-primes.md): Gaussian shells by brute force, the rank formulas for sampling along one and two lines, the Jacobi-sum identities and the point counts, at $p=5,13,29,109$ | under 1 s |
 
 In addition, [confluence_clock_data.py](verification/confluence_clock_data.py), the script of the confluence note, checks the golden trace data quoted in Sections 4.1 and 6.1 ($\operatorname{tr}C^{55}\equiv7088\pmod{109^2}$ and the leading trace digit $82$ of $C^{54}$) and the data $h_p$, $k_p$ and the parity of $h_p$ at the first confluence primes, in 0.4 s.
 
@@ -715,5 +722,6 @@ Section 5 and Proposition 2.5 are checked by the experiments of the cyclotomic c
 - D. D. Wall, "Fibonacci series modulo $m$", *Amer. Math. Monthly* 67 (1960) 525–532.
 - A. Weil, "Sur certains groupes d'opérateurs unitaires", *Acta Math.* 111 (1964) 143–211.
 - E. P. Wigner, "On the quantum correction for thermodynamic equilibrium", *Phys. Rev.* 40 (1932) 749–759.
+- H. C. Williams, "A $p+1$ method of factoring", *Math. Comp.* 39 (1982) 225–234, doi:10.1090/S0025-5718-1982-0658227-7.
 - W. K. Wootters, B. D. Fields, "Optimal state-determination by mutually unbiased measurements", *Ann. Physics* 191 (1989) 363–381.
 - S. Yamamoto, "Hecke's integral formula for relative quadratic extensions of algebraic number fields", *Nagoya Math. J.* 189 (2008) 139–154, arXiv:math/0602618.
