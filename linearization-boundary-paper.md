@@ -436,7 +436,7 @@ The continuum and return estimates concern the same integral action. The centere
 - A. Montanaro, "Learning stabilizer states by Bell sampling", arXiv:1707.04012 (2017).
 - M. Moshinsky, C. Quesne, "Linear canonical transformations and their unitary representations", *J. Math. Phys.* 12 (1971) 1772–1780.
 - R. Olofsson, "Hecke eigenfunctions of quantized cat maps modulo prime powers", *Ann. Henri Poincaré* 10 (2009).
-- D. Salmond, A. Grant, I. Grivell, T. Chan, "On the rank of random matrices over finite fields", arXiv:1404.3250, Lemma 1.
+- D. Salmond, A. Grant, I. Grivell, T. Chan, "On the rank of random matrices over finite fields", arXiv:1404.3250 (2014; v2 2016), Lemma 1.
 - J.-P. Serre, "Bounds for the orders of the finite subgroups of $G(k)$", in *Group Representation Theory*, EPFL Press, 2007, 405–450, Lemma 1; arXiv:1011.0346.
 - D. D. Wall, "Fibonacci series modulo $m$", *Amer. Math. Monthly* 67 (1960) 525–532.
 - A. Weil, "Sur certains groupes d'opérateurs unitaires", *Acta Math.* 111 (1964) 143–211.
