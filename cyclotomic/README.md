@@ -15,7 +15,7 @@ The runner writes twelve JSON receipts and regenerates the [results summary](rec
 ## Papers and evidence
 
 - [Cyclotomic Lattice Readout](MANUSCRIPT.md) is the current response to Anthropic’s first lattice paper. It contains the comparison, experiment analysis, and scope of the Lean checks.
-- [Precision-Filtered Symmetries, Ultrametric Metaplectic Clocks, and the Quadratic Linearization Trichotomy](../linearization-boundary-paper.md) is the main theory paper. It proves the congruence, metaplectic fidelity, polarization, entropy, and continuum results cited by the response.
+- [Congruence Filtrations, Ultrametric Return Fidelity, and the Quadratic Linearization Trichotomy](../linearization-boundary-paper.md) is the main theory paper. It proves the congruence, metaplectic fidelity, polarization, entropy, and continuum results cited by the response.
 - [Extension summary](EXTENSION_SUMMARY.md) provides the full entropy and phase-kickback tables, confluence-prime lists, and Lean statement audit.
 - [Seeing What Single Measurements Miss in Post-Quantum Rings](2026-11-30-cyclotomic-observer-geometry-blog.md) introduces the initial experiments.
 - [Earlier cyclotomic manuscript](Multi-Copy_Phase_Linearization__Congruence-Tower_Obstructions__and_Iwasawa_Boundaries_in_Power-of-Two_Cyclotomic_Rings.md) and its [TeX version](cyclotomic_observer_geometry.tex) preserve the earlier nine-experiment account.
