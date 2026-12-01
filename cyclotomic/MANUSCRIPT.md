@@ -1,142 +1,107 @@
-# Finite observer geometry in dyadic cyclotomic rings
+# Cyclotomic Lattice Readout: A Response to Anthropic’s Integral and Module Lattice Algorithms
 
-*Manuscript draft*
+Jacob Hollenbeck
+
+November 30, 2026
 
 ## Abstract
 
-We study five observables motivated by the base-109 and golden-map experiments. For a finite quadratic-phase ensemble, a native fourth root of unity turns a pair of squares into a product. The resulting formula predicts two-copy success probabilities of $0.999998018333$, $0.999994758908$, and $0.992877319793$ at the ML-KEM, ML-DSA, and Falcon-512 ring parameters. In the dyadic congruence tower, the golden matrix has a scalar half-turn in rank two. Over $\mathbb Z[\zeta_{2^k}]$, squaring identifies adjacent graded pieces separated by the ramification degree once the depth exceeds that degree. For relative norms, one displaced trace can erase orientation, while two offsets recover both relative coordinates. Conjugate Fourier lines recover the 12-mode Gaussian benchmark and resolve a chosen 80-mode octic shell at depth two. Exact character products give the relative class numbers of dyadic, irregular-prime, and conductor-108 controls. Finally, pairs of golden states with flat position marginals have nonuniform relative overlaps on three composite quotients. The experiments are calibrated to their observables and distinguish finite computation from the algebraic statements used to interpret it.
+Anthropic’s *Galactic quasi-polynomial quantum algorithms for integral and module lattices* uses hidden isometries at dyadic precision and a recursion through maximal real cyclotomic subfields. We examine three points of contact with finite readout. Exact fixtures reproduce the adjoint involutions in the rank-two example and distinguish a trivial scalar center from a trivial Gram fiber in rank three. In the maximal real tower, two displaced norm reads recover the relative coordinates hidden by one read. Finally, a two-copy Fourier circuit reads an exact Gram graph from supplied odd-modulus quadratic phases, while Gaussian models of the class state retain positive conditional entropy even after two tag postselections. The resulting comparison isolates the missing input conversion between the class-state procedure and a quadratic-phase readout.
 
-## 1. Setup and evidence
+## 1. The Comparison
 
-A read is a function of an arithmetic state, or a measurement of a quantum state. Its equivalence classes describe what the read erases. These experiments compare five concrete reads on fixed, reproducible inputs. The common motivation is the 109 observer geometry and the golden transfer matrix $C=\begin{pmatrix}2&1\\1&1\end{pmatrix}$. The inputs include complete small-ring enumerations, explicit matrices and torsion-unit orbits, exact character sums, and double-precision state vectors. Each experiment emits a receipt with inputs, predictions, measurements, and residuals. [Receipt index](receipts/SUMMARY.md)
+We compare with Anthropic’s first lattice paper. Its input is a lattice and its algorithmic resources include preparation of the class state. Our inputs are explicit congruence matrices, relative norm probes, or stipulated quantum preparations. The general polarization, graph, and entropy theorems are proved in the main paper of this repository, *Precision-Filtered Symmetries, Ultrametric Metaplectic Clocks, and the Quadratic Linearization Trichotomy*. Here we identify which hypotheses hold on the published constructions and record the resulting finite tests. [Anthropic Paper 1](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) · [Main paper, Section 5](../linearization-boundary-paper.md#5-the-quadratic-linearization-trichotomy)
 
-Background reference. *Gaussian and Golden Observer Geometry at 109*.
+| Paper 1 construction | Extension or control in this paper |
+|---|---|
+| Proposition 2.1, Definition 2.4, Lemma 2.5, and Example 2.7 | Verify the hidden dyadic involutions and compare scalar and noncentral Gram fibers across ranks. |
+| Definition 3.4, Construction 4.3, and Theorem 4.11 | Distinguish the class state, an odd-modulus tagged Gaussian model, and supplied access to a quadratic form. |
+| Definition 15.1, Lemmas 15.2–15.3, and §23 | Verify the real-field trace and prime structure and add a two-offset relative-norm read in the same fields. |
+| §§9.6 and 10.3 | Certify finite non-Galois controls and the non-semistable canonical-filtration example. |
 
-## 2. Two-copy quadratic-phase discrimination
+## 2. Hidden Involutions and Gram Fibers
 
-Let $q$ be an odd prime and $R=\mathbb F_q[X]/(X^n+1)$ for a power of two $n\ge4$. The clock ensemble has equal priors and state
+Paper 1 writes the adjoint group law as $x*y=x+y+2xGy$ on matrices modulo $2^{\kappa-1}$, where $G$ is the chosen Gram matrix. This law comes from composing endomorphisms of the form $I+2X$. Their squares are congruent to $I$ modulo 4. For finite integral isometries, Minkowski’s torsion obstruction makes the square the identity. The resulting subgroup can be elementary abelian inside a nonabelian ambient group. Our rank-two fixture uses the matrix from Example 2.7 and reproduces its four classes, including the identity. The rank-three case is an additional control. [Paper 1, §2](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) · [Adjoint-group receipt](receipts/exp2_slr_congruence_tower.json)
+
+| Fixture | Ambient group order | Integral isometries | Hidden subgroup order | Elements of order two |
+|---|---:|---:|---:|---:|
+| Paper 1, Example 2.7 | 256 | 8 | 4 | 3 |
+| Rank-three unimodular control | 262,144 | 48 | 8 | 7 |
+
+A center calculation explains which ambiguities disappear when rank changes. Commuting with the elementary transvections forces a central matrix in $\mathrm{SL}_r(\mathbb Z/2^e\mathbb Z)$ to be scalar, so the center consists of $uI_r$ with $u^r=1$. For $e\ge3$ the unit group is $C_2\times C_{2^{e-2}}$. The rank-two center has size four, the rank-three center is trivial, and the rank-four center has size eight for $e\ge4$. Central scalars preserve $B^{\mathsf T}B$ for invertible $B$ exactly when $u^2=1$. At rank three, a noncentral orthogonal multiplier still preserves the Gram matrix. The exact fixtures give a direct distinction between projective ambiguity and Gram ambiguity. [Scalar lift and Gram-fiber receipt](receipts/exp7_bridge2_cdw_obstructions.json)
+
+For the golden matrix $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, $C^3=8C-3I$ gives order three modulo 2 and a first scalar return $(1+2^{e-1})I$ at $3\cdot2^{e-3}$ for $e\ge3$. To see the depth dependence, write $C^{3j}=aI+bC$. Squaring changes $b$ to $b(2a+3b)$ and raises its valuation by one when $a$ is odd and $8\mid b$. Odd powers preserve this valuation, since their leading off-diagonal coefficient is multiplied by an odd integer. Thus the scalar return first occurs when $v_2(b)\ge e$. It is the indicated half-turn because $C^3=I+4D$ with $D\equiv I\pmod2$, so each successive square raises its leading level by one. The first identity return is twice as late. [Depth and matrix-order checks](receipts/SUMMARY.md#2-special-linear-congruence-towers)
+
+A related threshold occurs in the local cyclotomic tower. Let $\pi=1-\zeta_{2^k}$ and $d=v_\pi(2)=2^{k-1}$. For principal congruence subgroups of $\mathrm{SL}_r$ in the completion at $\pi$, $\Gamma_m/\Gamma_{m+1}$ identifies with $\mathfrak{sl}_r(\mathbb F_2)$ through the leading coefficient. A trace-zero residue lifts by correcting one row of its lift by the inverse determinant at level $m+1$. In
 $$
-|\psi_j\rangle=|R|^{-1/2}\sum_{u\in R}\chi(ju^2)|u\rangle,\qquad
-\chi(x)=e^{2\pi i\operatorname{Tr}_{R/\mathbb F_q}(x)/q}.
+(I+\pi^m A)^2=I+2\pi^m A+\pi^{2m}A^2
 $$
-For $c$ copies, let $w_\ell$ be the exact fraction of tuples whose square sum is $\ell$. Collect tuples with the same label into normalized, orthogonal fiber vectors. The $j$-th state in this basis has coordinates $\chi(j\ell)\sqrt{w_\ell}$, so character orthogonality gives state Gram eigenvalues $|R|w_\ell$. The equal-prior square-root measurement yields
+the last term lies above the first nonzero linear layer for $m\ge d+1$. Squaring then sends $\Gamma_m/\Gamma_{m+1}$ isomorphically to $\Gamma_{m+d}/\Gamma_{m+d+1}$ by multiplication by the residue of $2/\pi^d$. At $m=d$ both terms contribute to the same layer. The checked thresholds for $k=2,3,4$ are $3,5,9$. The quotient $\Gamma_m/\Gamma_{m+d}$ contains $d$ adjacent layers and has order $2^{d(r^2-1)}$. [Ramified lifting receipt](receipts/exp2_slr_congruence_tower.json)
+
+## 3. Two Relative Norm Reads in the Maximal Real Tower
+
+Paper 1 develops the maximal real tower $\mathcal O_N=\mathbb Z[\zeta_{4N}+\zeta_{4N}^{-1}]$ in §15 and uses restriction of scalars for the recursive lattice step in §23. Put $\theta_j=\zeta_{4N}^{\,j}+\zeta_{4N}^{-j}$ for $j\ge1$ and $\theta_0=1$. The fixtures at $N=2,4,8$ reproduce the normalized trace diagonal $(1,2,\ldots,2)$, its dual basis, and the norm-two prime $(2-\theta_1)$. They also check the minimal polynomials of $\theta_1$ by the Chebyshev identity used in Lemma 15.3. [Paper 1, §§15 and 23](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) · [Exact trace and prime checks](receipts/exp9_maximal_real_tower.json)
+
+The extension is an extra read in the same fields. Write $\tau$ for the involution of the relative step, so $\tau(\theta_1)=-\theta_1$ and $\theta_1^2=2+\theta_2$. A nonzero known offset $h$ gives the displaced norm read
 $$
-P_c=\frac{1}{|R|}\left(\sum_\ell\sqrt{w_\ell}\right)^2.
+B_h(x)=N_{\mathrm{rel}}(x+h)-N_{\mathrm{rel}}(x)-N_{\mathrm{rel}}(h)
+      =\operatorname{Tr}_{\mathrm{rel}}(x\tau(h)).
 $$
-For this abelian orbit the bound is also optimal. Averaging any measurement over the group gives a covariant measurement with the same success. Its representative positive operator has diagonal $1/|R|$ on the occupied characters. Positivity bounds the off-diagonal entries by $1/|R|$, and the rank-one representative of the square-root measurement attains that bound with the phases aligned.
+If $x\tau(h)=a+\theta_1b$, the pair $(h,\theta_1 h)$ returns $(2a,-2(2+\theta_2)b)$. Both relative coordinates are determined in the fraction field, and a single read has integral kernel $\mathcal O_N\cap h\,E_{N/2}\theta_1$, where $E_{N/2}$ is the lower fraction field. This is the concrete displaced polarization law of the main paper (Lemma 5.1 and Section 5.3). All 68 scalar cases in the three real fields reconstruct exactly. [Displaced polarization proof](../linearization-boundary-paper.md#53-conjugate-pairs-and-displaced-quadrature) · [Maximal real fixtures](receipts/SUMMARY.md#9-maximal-real-subfield-tower)
 
-Set $z=X^{n/2}$, so $z^2=-1$. The map $(u,v)\mapsto(u+zv,u-zv)$ is invertible, with determinant $-2z$. In each CRT field slot of size $Q$, the product distribution has mass $(2Q-1)/Q^2$ at zero and $(Q-1)/Q^2$ at any other value. Its $r$-fold convolution has nontrivial Fourier coefficient $Q^{-r}$, and the single-square distribution has one preimage at zero and two at each nonzero square. Thus
-$$
-P_1(\mathbb F_Q)=Q^{-2}\left(1+\frac{Q-1}{\sqrt2}\right)^2,\qquad
-P_{2r}(\mathbb F_Q)=Q^{-2}\left(\sqrt{1+(Q-1)Q^{-r}}+(Q-1)\sqrt{1-Q^{-r}}\right)^2.
-$$
-For $m$ independent slots, $P_c(R)=P_c(\mathbb F_Q)^m$. The even-copy expression uses a square root of $-1$ in the slot.
+The relative cyclotomic extension with trace-zero coordinate $X$ gives the analogous pair $(h,Xh)$. The first read vanishes in 36 of 192 scalar fixtures, and the pair reconstructs all 192. The trace-dual lattice of the relative different gives the precision bound used for the modular Gram checks. The associated Fourier-shell experiment gives a concrete comparison between refining one embedding and adding a conjugate read. On the chosen 80-mode octic shell modulo $17^e$, one embedding at $e=3$ has rank 72 and two embeddings at $e=2$ have rank 80. These ranks concern the selected finite modes. The two-offset recovery is a statement about explicit norm reads, while the recursive lattice algorithm in Paper 1 uses the canonical filtration. [Relative descent and shell receipts](receipts/exp3_dyadic_descent.json)
 
-| Input | CRT slots $m$ | Slot size $Q$ | $P_1$ | $P_2$ | Evidence |
-| --- | ---: | ---: | ---: | ---: | --- |
-| $\mathbb F_{109}$ | 1 | 109 | 0.503807344898 | 0.998430192166 | Full computational-basis Gram calculation |
-| $n=4,q=5$ | 2 | 25 | 0.266984884575 | 0.986485282795 | Exact counts and isometric fiber Gram calculation |
-| $n=4,q=17$ | 4 | 17 | 0.075773888742 | 0.960938924176 | One-slot enumeration and CRT product |
-| ML-KEM $(256,3329)$ | 128 | 11,082,241 | $2.93876\times10^{-39}$ | 0.999998018333 | Exact slot formulas |
-| ML-DSA $(256,8380417)$ | 256 | 8,380,417 | $8.63639\times10^{-78}$ | 0.999994758908 | Exact slot formulas |
-| Falcon-512 $(512,12289)$ | 512 | 12,289 | $7.72025\times10^{-155}$ | 0.992877319793 | Exact slot formulas |
+## 4. The Class-State Interface
 
-The two $q=5$ slots verify all $625^2$ input pairs through the CRT product, and the two-copy matrix residual is $2.66\times10^{-15}$. At 109, the two-copy full states have dimension $11{,}881$ per tick and the residual is $9.99\times10^{-16}$. The large-ring rows are ensemble calculations from public parameter values. Their probabilities are conditional on preparing the stipulated coherent tick states.
+Definition 3.4 superposes dual-lattice bases $B$ and full-rank Hermite-normal-form matrices $T$, with truncated real weights determined by the Gram form and $T$. Its orthogonal labels record the basis class $B\bmod 2^\kappa J$, the full $\operatorname{Gram}(B)$, and $T$. Construction 4.3 uses copies in subgroup-state conversion. Theorem 4.11 bounds applications of the preparation circuit by $N=2\mu w^{\kappa-2}$. In the numerical example of §8 with $m=1024$, the paper gives $N\approx2^{841}$ and estimates about $N/2\approx2^{840}$ class-state preparations per execution of the indicated decoder circuit. [Paper 1, Definition 3.4, §§4 and 8](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
 
-The controls distinguish the algebraic identity from the receiver’s observed coverage. Over $\mathbb F_7$, $u^2+v^2$ is a norm from a quadratic extension and is surjective, with counts $1$ at zero and $8$ elsewhere. In $\mathbb Z_8[X]/(X^4+1)$, the proposed linear map has a 16-element kernel. In the degree-two rings modulo 4 and 8, the native trace collapses labels in its radical, and the exact receiver probabilities differ from those obtained with a faithful coefficient character. [Phase receiver receipt](receipts/exp1_two_copy_phase.json)
+Our finite tests compare three inputs. A supplied quadratic phase has uniform magnitudes and encodes a symmetric matrix in relative phase. An odd-modulus Gaussian has an amplitude envelope and can carry explicit squared-norm tags. The native class state has dyadic precision and the basis, Gram, and auxiliary labels above. The first two permit a controlled test of the same odd-modulus circuit. A mapping from the third input to the first would need to be supplied as a separate reduction. [Scope of the conversion controls](EXTENSION_SUMMARY.md#5-scope-of-the-conclusions)
 
-## 3. Central returns and ramified congruence layers
+### 4.1 Prepared Phase and Oracle Controls
 
-The center of $\mathrm{SL}_r(\mathbb Z/p^e\mathbb Z)$ consists of scalars $uI_r$ with $u^r=1$. Commuting with all elementary transvections forces a matrix to be scalar. We enumerated the dyadic scalar roots for ranks $2,3,4$ and levels $1$ through $6$, obtaining center sizes $1,2,4,4,4,4$, $1,1,1,1,1,1$, and $1,2,4,8,8,8$, respectively. At 109, the cyclic unit group gives sizes $2,3,4$ at each tested depth.
+With a supplied flat quadratic phase and perfect additive pairing, the two-copy change $T_{\zeta_4}$ followed by a partial inverse Fourier transform gives the graph of the modular Gram form. Independent graph shots identify it when their first coordinates span in every CRT factor. For instance, two shots at rank two over $\mathbb F_5\times\mathbb F_5$ span with probability $9216/15625$. Each shot costs two preparations. All seven replay fixtures recover the tested modular matrices or singular kernels, with largest graph-vector residual $4.30\times10^{-16}$ on a $43{,}046{,}721$-coordinate two-copy state. The Hermitian fixtures use conjugate copies. Identical-copy Hermitian controls have distances $1.33333$ and $1.38564$ from the target graphs. [Gram sampling law](../linearization-boundary-paper.md#52-odd-modulus-recovery) · [Gram replay](receipts/exp6_bridge1_gram_linearization.json)
 
-At $p=2$, $C^3=I+4A$ with $A\equiv I\pmod2$. Squaring at level $m\ge2$ raises the leading level by one, so at depth $e\ge3$,
-$$
-C^{3\cdot 2^{e-3}}\equiv(1+2^{e-1})I\pmod{2^e}.
-$$
-For minimality, $C$ has order three modulo 2, and $C^3=8C-3I$. In $aI+bC$ with $a$ odd and $8\mid b$, squaring changes $b$ to $b(2a+3b)$, increasing its valuation by one. Odd powers preserve the valuation of $b$. Hence the first scalar return is at $3\cdot2^{e-3}$, and the first identity return is twice as late. These orders were checked through $e=7$. The dyadic rank-three controls $C\oplus[1]$ and the companion of $x^3-x^2-1$ have trivial scalar center at every tested level. The first lifting step differs from the stable regime: modulo 8, Cayley–Hamilton gives $(I+2A)^2\equiv I+4(A+\det(A)I)$ for trace-zero $A\bmod2$. The receipt checks eight binary matrices and 64 determinant-one lifts.
+The scalar discrimination benchmarks evaluate the optimal measurement on **specified phase ensembles** with the given ring parameters. The second copy changes the ensemble’s distinguishability. The invertible change of variables exposes the product counts used in the calculation. [Scalar-clock receipt](receipts/exp1_two_copy_phase.json)
 
-**Ramified squaring.** In the completion at $\pi=1-\zeta_{2^k}$, write $d=2^{k-1}$, $2=u\pi^d$ with $u$ a unit, and $\Gamma_m=\ker(\mathrm{SL}_r\to\mathrm{SL}_r\bmod\pi^m)$. Reducing the initial coefficient of $I+\pi^m A$ identifies $\Gamma_m/\Gamma_{m+1}$ with $\mathfrak{sl}_r(\mathbb F_2)$. The determinant differential is the trace. A trace-zero residue has a determinant-one lift since an arbitrary lift can be corrected at level $m+1$ with a diagonal unit. Now
-$$
-(I+\pi^m A)^2=I+u\pi^{m+d}A+\pi^{2m}A^2 .
-$$
-For $m\ge d+1$, squaring induces $\Gamma_m/\Gamma_{m+1}\to\Gamma_{m+d}/\Gamma_{m+d+1}$ by the invertible scalar $\bar u$. At $m=d$ both contributions enter the same layer. The product of opposite elementary transvections supplies a quadratic contribution at level $2m$ and was checked at 56 combinations of $k=2,3,4$, $r=2,3$, and $1\le m\le2d$. The thresholds are $3,5,9$. The longer quotient $\Gamma_m/\Gamma_{m+d}$ has $d$ filtration steps and order $2^{d(r^2-1)}$. [Congruence tower receipt](receipts/exp2_slr_congruence_tower.json)
+| Ring parameters | CRT slots | One-copy success | Two-copy success |
+|---|---:|---:|---:|
+| $(n,q)=(256,3329)$, ML-KEM | 128 | $2.9388\times10^{-39}$ | $0.9999980183$ |
+| $(256,8380417)$, ML-DSA | 256 | $8.6364\times10^{-78}$ | $0.9999947589$ |
+| $(512,12289)$, Falcon-512 | 512 | $7.7203\times10^{-155}$ | $0.9928773198$ |
 
-## 4. Relative norm quadrature and Fourier shell ranks
+The positive access control supplies the additive oracle for $u\mapsto u^{\mathsf T} S u$ directly. A character eigenstate on its target leaves the ancilla factored and inserts the quadratic phase in one query. The subsequent two-copy read passes the graph test. This query count assumes the oracle as input. The cost of obtaining such access to a Gram form from a class state is the unresolved step. [Oracle and graph receipt](receipts/exp11_phase_kickback_audit.json)
 
-Write $X=\zeta_{2^k}$ and $\tau(X)=-X$ for the automorphism over $K_{k-1}$. The norm $N(x)=x\tau(x)$ preserves the ambiguity $x\leftrightarrow -x$. The baseline-subtracted offset measurement is
-$$
-D_h(x)=N(x+h)-N(x)-N(h)=\operatorname{Tr}_{K_k/K_{k-1}}(x\tau(h)).
-$$
-If $x\tau(h)=a+Xb$, then
-$$
-(D_h(x),D_{Xh}(x))=(2a,-2X^2b).
-$$
-For nonzero known $h$, inverting these two coordinates and dividing by $\tau(h)$ recovers $x$ over the fraction field. A single read vanishes for $x=Xh$, since $X N(h)$ has zero trace. This gives a counterexample at every $k$, independently of the data.
+### 4.2 Gaussian Amplitudes and Tag Removal
 
-The relative uniformizer has norm $\pi_{k-1}$, so a specimen of valuation $e$ has norm valuation $e$ downstairs. The relative different has upper valuation $d$, from the derivative $2X$ of the relative minimal polynomial. The trace ideal of upper depth $a$ has lower valuation $\lfloor(a+d)/2\rfloor$, by the trace duality of the different. At $a=e+s$, this gives the lower bound for the displaced read. The 192 scalar rows cover $k=2,3,4,5$, $e=1,2,3$, $s=1,2$, and eight torsion-unit pairs per panel. The first read vanishes in 36 rows, and the two-read reconstruction residual is zero in every row.
+The Gaussian control in exp6 retains $2.958112$ bits of conditional entropy. A separate $q=5$ squared-norm-tagged toy retains $4.383282$ bits, compared with $1.82\times10^{-30}$ bits for its matched phase control. One active tag sector of the toy has four occupied entries in a pre-Fourier row of length 25. The support bound alone gives that normalized sector a positive entropy, and the tag weight enters the conditional mixture bound. [Conditional entropy theorem](../linearization-boundary-paper.md#54-the-conditional-entropy-boundary) · [Tagged row and phase control](receipts/SUMMARY.md#class-state-style-control)
 
-The matrix fixtures read relative norms entrywise on $G=B^\dagger B$ at the fixed offsets $1,X$. Two offsets reconstruct $G\bmod\pi^{3d+4}$ at the recorded lower-ring coefficient precisions. At $k=4,5$, the coefficient moduli round up the lower uniformizer precision to 20 and 40 digits. For invertible square $B$, equality of Gram matrices yields left unitary equivalence by $U=B'B^{-1}$. Conjugate twins give a collision for the baseline and first offset in 15 of the 16 fixtures. The Gaussian rank-one unit case permits recovery from the baseline. Singular fixtures with different unitary classes can have equal Grams modulo the target.
+Exp10 sweeps $q\in\{3,5,13,17\}$ and $r\in\{1,2\}$. Tagged rank-two panels at $q=13,17$ report the exact $A=0$ slice. The other tagged panels cover all outcomes using symmetry orbits. Gaussian support and modulus determine how much of the gap the analytic bounds capture. A constant-modulus phase perturbation also gives positive entropy, as expected from the phase compatibility condition. These controls separate amplitude variation, tag sparsity, and phase mismatch. [Entropy sweep and scope](receipts/exp10_entropy_barrier.json) · [Full entropy and bound tables](EXTENSION_SUMMARY.md#1-conditional-fourier-entropy)
 
-For the Fourier calculation, choose a generator for each split prime ideal and form the products of two generators, including repetitions. Rotate the products by torsion units. At each embedding root $\rho$ modulo $q^e$, the Fourier column of mode $v$ depends on the label $v(\rho)$. An invertible Fourier row transformation turns the measurement into integer incidence rows indexed by those labels, so stacking embedding rows gives exact rational ranks.
+Exp11 applies equal-tag postselection and coherent tag erasure to the odd-modulus toy. A tag-only unitary preserves the unread data marginal by invariance of partial trace. Measuring a Fourier-zero tag and conditioning on it does erase the label, but the resulting data state retains the Gaussian magnitude envelope. For a normalized envelope $f$ on $M$ points, its squared overlap with any flat-amplitude state is at most $M^{-1}(\sum_u |f(u)|)^2$ by the triangle inequality. This bound explains why changing the phase alone can leave a gap even in the successful erasure branch. [Tag-erasure derivation](EXTENSION_SUMMARY.md#2-kickback-and-class-state-conversion-controls)
 
-| Shell | Modes | Depth 1 ranks as embeddings are added | Depth 2 | Depth 3 |
-| --- | ---: | --- | --- | --- |
-| Gaussian, $q=109$ | 12 | $5,9$ | $9,12$ | $12,12$ |
-| Gaussian, $q=17$ | 12 | $5,9$ | $9,12$ | $12,12$ |
-| $\mathbb Z[\zeta_8]$, $q=17$ | 80 | $17,33,49,57$ | $57,80,80,80$ | $72,80,80,80$ |
+| $(q,r)$ | Equal-tag success | Equal-tag entropy in bits | Fourier-zero tag success | Postselected entropy in bits |
+|---|---:|---:|---:|---:|
+| $(3,1)$ | 0.3810 | 3.0218 | 0.3333 | 3.0818 |
+| $(3,2)$ | 0.2771 | 5.6203 | 0.2000 | 6.1635 |
+| $(5,1)$ | 0.3513 | 4.4614 | 0.1667 | 4.3456 |
+| $(5,2)$ | 0.2373 | 8.8150 | 0.0714 | 8.6913 |
 
-The octic ranks describe the chosen finite family. The unrestricted norm shell contains infinitely many unit rotations. [Norm and shell receipt](receipts/exp3_dyadic_descent.json)
+The four-copy variant uses two independent pairs. Requiring both equal-tag tests to pass squares the single-pair success probability, and the conditional entropies add. The positive entropies characterize these postselected reads and preparations. [Complete tag and oracle receipt](receipts/SUMMARY.md#11-gram-oracle-kickback-and-gaussian-tags)
 
-## 5. Class-number and non-Galois controls
+### 4.3 What Remains Open
 
-For each conductor $M$, the calculation enumerates odd characters and computes the primitive generalized Bernoulli values $B_{1,\chi^\ast}=f_\chi^{-1}\sum_{a=1}^{f_\chi}a\chi^\ast(a)$. It evaluates $h^-(M)=Q_Mw_M\prod_{\chi\ {\rm odd}}(-B_{1,\chi^\ast}/2)$ exactly in a rational cyclotomic polynomial quotient. Here $Q_M$ is the Hasse unit index and $w_M$ is the order of the roots of unity.
+The comparison leaves an input conversion question. Can copies of the actual dyadic class state, with its native basis-class and Gram labels, provide the coherent access required for an odd-modulus quadratic-phase readout at a cost below the stated subgroup-state preparation scale? A positive result would specify the reduction and account for class-state preparations, success probability, and the remaining decoder resources. A lower bound would need a declared access model and an argument covering the allowed conversions. The entropy and kernel theorems give exact criteria for the circuit studied here, and the controls measure plausible tag-only operations on the toy.
 
-| Conductors | $h^-$ | Primary behavior |
-| --- | --- | --- |
-| $4,8,16,32,64$ | $1,1,1,1,17$ | Each is odd. The all-level dyadic invariants $\lambda_2=\mu_2=0$ follow from Weber’s oddness theorem. |
-| $37,59,67$ | $37,41241,853513$ | Each has $v_p(h^-)=1$ and one irregular index, respectively $32,44,58$. The minus invariant has $\lambda_p^-\ge1$. |
-| $108$ | $19$ | There is one odd character with zero Stickelberger action modulo 19. Its kernel is $\{1,53\}$. |
+## 5. Arithmetic and Spectral Controls
 
-For each irregular index $2j$, the Stickelberger eigenvalue $p^{-1}\sum_{a=1}^{p-1}a\,\omega(a)^{2j-1}$ has valuation one. Here $\omega$ is the Teichmüller character and the positive exponent comes from $\sigma_a^{-1}$ acting on the $\omega^{1-2j}$-eigenspace. The finite calculations use the supplied conductors. The dyadic all-level conclusion uses Weber’s theorem. [Weber’s proof](https://web.math.princeton.edu/~kk2703/kallal_weber.pdf)
+The finite Stickelberger calculations measure class-relation indices in a group-ring coefficient lattice. For the tested prime-power conductors the minus indices agree with the relative class numbers, including $17$ at conductor 64 and $37$ at conductor 37. The dyadic class numbers illustrate Weber’s all-level oddness theorem. These controls track the class-relation algebra used in separate ideal-lattice pipelines. Paper 1’s maximal-real recursion uses restriction of scalars and the canonical filtration. [Class-number computation](receipts/exp4_iwasawa_obstruction.json) · [Exact indices and pipeline scope](receipts/SUMMARY.md#7-stickelberger-indices-and-scalar-lift-fibers)
 
-For $f_p(X)=X^p-X-1$ at $p=7,11,13,17$, the exact discriminant is
-$$
-\operatorname{disc}(f_p)=(-1)^{p(p-1)/2}\left(p^p-(p-1)^{p-1}\right).
-$$
-Indeed $f_p'=pX^{p-1}-1$, and at a derivative root $\alpha$, $f_p(\alpha)=-1-(p-1)\alpha/p$. Taking the product over these roots in the resultant gives the stated difference. The first 50 unramified primes for each polynomial give factor degrees and hence Frobenius cycle types. At primes $3,2,19,53$, respectively, a suitable power of a Frobenius element is a transposition. The exact irreducibility checks give transitive actions of prime degree, hence primitive actions. In a primitive group containing a transposition, the graph formed by its conjugate transpositions is connected, and the edge transpositions generate $S_p$. The root field has odd prime degree and only the roots of unity $\pm1$. Its splitting field has a quadratic discriminant subfield. [Class-number and Galois receipt](receipts/exp4_iwasawa_obstruction.json)
+For the four tested polynomials $X^p-X-1$, $p=7,11,13,17$, exact discriminants and Frobenius cycle types certify full symmetric Galois groups. The corresponding odd-degree root fields lack quadratic subfields. These are finite controls for the scope of the power-of-two tower, beside Paper 1’s discussion of excluded rings in §9.6. The $\mathbb Z[\sqrt{-5}]$ control in §10.3 is a distinct issue. Its canonical embedding has basis squared norms $2,10$, and multiplication by $\sqrt{-5}$ takes the generator of the shortest line outside that line. [Paper 1, §§9.6 and 10.3](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) · [Exact arithmetic fixtures](receipts/SUMMARY.md#4-iwasawa-and-non-galois-controls)
 
-## 6. Golden relative returns
+The composite-quotient overlaps provide a control on what a coherent relative read can reveal when endpoint position marginals are flat. The simulated spectral lag acquisition obtains witnesses on three small fixtures. Its unconditional two-draw hit rates of $11.47\%,14.47\%,8.60\%$ are below the respective uniform-random-lag hit rates of $19.05\%,22.22\%,18.89\%$. The trial costs differ, and the simulation records no end-to-end quantum speedup. [Overlap and spectral receipts](receipts/SUMMARY.md#5-relative-return-overlap) · [Relative-lag comparison](receipts/SUMMARY.md#8-metaplectic-history-peak-differences)
 
-On $\ell^2(\mathbb Z/N\mathbb Z)$ for odd $N$, use the unitary $U=\mathcal F^\dagger L^{-1}\mathcal F L$, where $L$ multiplies by $e^{2\pi i(2^{-1}x^2\bmod N)/N}$ and $\mathcal F$ is the orthonormal forward transform. For $|\psi_t\rangle=U^t|0\rangle$, the Weyl stabilizer obtained from the momentum-axis subgroup is parametrized by $(b_t z,d_t z)$, where $b_t=(C^t)_{12}=F_{2t}$ and $d_t=(C^t)_{22}$. If $g_t=\gcd(N,b_t)$, the diagonal members force support on multiples of $g_t$ because $\gcd(d_t,g_t)=1$. The translation members act transitively on that support, so every occupied site has probability $g_t/N$. Unitarity gives
-$$
-|\langle\psi_s|\psi_t\rangle|^2=
-|\langle0|U^{t-s}|0\rangle|^2=
-\frac{\gcd(N,F_{2(t-s)})}{N}.
-$$
+## 6. Reproducibility and Formal Scope
 
-| Quotient size | Ticks | Relative gcd | Squared overlap | Absolute residual |
-| ---: | --- | ---: | ---: | ---: |
-| $403=13\cdot31$ | $1,8$ | 13 | $1/31$ | $5.55\times10^{-17}$ |
-| $493=17\cdot29$, Gaussian split ideal | $1,8$ | 29 | $1/17$ | $1.60\times10^{-16}$ |
-| $697=17\cdot41$, octic split ideal | $2,11$ | 17 | $1/41$ | $1.21\times10^{-16}$ |
+The suite stores every fixture and receipt, including the original specification outcomes. The replay guide covers twelve experiments. Exp12 records the auxiliary golden-prime enumeration. It finds seven three-trait hits through $10^7$ and fourteen within the Pierpont search through $10^{15}$. Its bounded fourth-trait search has the sole hit $(p,B)=(109,6)$ for $B\le20$. The uniqueness comes from the bound: without it the trait holds whenever $-2$ is a cube modulo $p$, which happens at 103 of the first 148 members of the three-trait family, and the exact fold $B^3=2(p-1)$ holds at 22 of them, the first after 109 being $5038849=216^3/2+1$. The traits under which 109 is unique for every prime are proved in [109 and the confluence primes](../109-and-the-confluence-primes.md). The general return law and continuum theorem of the main paper (Theorem 3.3 and Theorem 6.2) apply without the census. [Replay guide](README.md) · [Original specification outcomes](receipts/original-specification/SUMMARY.md) · [Prime traits, bounds, and lists](EXTENSION_SUMMARY.md#3-confluence-prime-enumeration)
 
-The computation uses full complex vectors and evaluates the quantity measured by a SWAP test as an inner product. The two split quotients were constructed from supplied primes and chosen roots; their tick pairs were selected by an exact modular Fibonacci scan. Each endpoint position marginal agrees with uniform to $1.74\times10^{-17}$ per site. After position dephasing at $403$, the Hilbert–Schmidt overlap is $1/403$ and the trace distance is zero within numerical precision. The relative observable reveals the gcd at the supplied lag; tick acquisition has its own cost. [Relative overlap receipt](receipts/exp5_relative_overlap.json)
-
-## 7. Comparison with Cyclotomic Quantum Lattice Algorithms
-
-*Reserved for the Anthropic paper. Fill the paper-side entries from the PDF, with the version date and theorem or section numbers.*
-
-| Comparison dimension | This manuscript | Anthropic paper result and source |
-| --- | --- | --- |
-| Ring, rank, and parameters | Power-of-two cyclotomic rings and finite quotients; ranges and controls in Sections 2–6 | Pending |
-| Input and access model | Specified coherent clock states, exact arithmetic fixtures, and constructed quotient states | Pending |
-| Output and success criterion | Discrimination, reconstruction, exact invariant, or overlap for the stated observable | Pending |
-| Algorithmic resources | Count or CRT evaluation and classical replay; state preparation and end-to-end problem reduction are separate costs | Pending |
-| Use of cyclotomic splitting or the dyadic tower | Product law, adjacent congruence layers, and relative trace coordinates proved above | Pending |
-| Relation to the paper’s theorem | Test whether any construction is a shared subroutine under the same assumptions, and identify the additional steps needed for a reduction | Pending |
-
-## 8. Reproducibility and limitations
-
-Run `uv run python run_all.py` in the project directory. The corrected specification checks require the adjacent-layer squaring law on the ramified fixtures, zero two-offset scalar reconstruction residuals, and the exact minus-sign discriminant for the four trinomials. The six original artifacts preserve the initial failed predictions. The revised run uses the same measurements. On the original revision, an independent Astra replay reproduced all five JSON receipts and the summary byte for byte. PARI/GP independently reproduced the nine relative class numbers and unit indices. [Runner](run_all.py) · [Revised summary](receipts/SUMMARY.md) · [Original summary](receipts/original-specification/SUMMARY.md)
-
-The finite outputs identify which signatures are visible under their particular read and which assumptions make recovery possible. The ingredients are a split product for the phase receiver, residue-graded squaring for the congruence tower, two independent trace coordinates for norm descent, character products for the global arithmetic control, and coherent access to a pair of golden states for relative returns. These assumptions keep the claims directly testable against the receipts.
+The local Lean 4.26.0 project checks six algebraic components. It covers the symmetric Gram expansion, the inverse and scalar surjectivity tests, the dyadic kernel and coefficient count, the ramified exponent threshold, the clipped-divisibility ultrametric, and the maximal-real quadrature identity. The audit records zero admitted proofs and zero custom axioms. The written proofs of Weil fidelity, conditional Fourier entropy, and continuum convergence are in the companion theory paper. Anthropic’s Lean project certifies its own lattice results and has its own assumptions and machine model. [Local Lean scope](EXTENSION_SUMMARY.md#4-lean-formalization) · [Local proof source](lean/LinearizationBoundary.lean) · [Anthropic formalization](https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices)

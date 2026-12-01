@@ -8,7 +8,7 @@ November 30, 2026
 
 Reading an integral lattice or dynamical state modulo $p^m$ induces a congruence filtration of hidden symmetries whose structure splits by the order of the symmetry. A nontrivial symmetry of finite order can be hidden only at $(p,m)=(2,1)$, where the hidden part of a finite group is an elementary abelian $2$-group of commuting involutions; this covers the isometry groups of positive-definite lattices. A symmetry of infinite order is hidden at every precision of every prime, with one cyclic layer of order $p$ per digit past a threshold $k$. For $\mathrm{SL}_2(\mathbb Z)$ at an odd prime we assemble the whole tower into one theorem. Every infinite-order element is a clock of split, null or non-split type. Quantizing it in the finite Weil representation on $\mathbb C^{p^e}$ makes the negative log-fidelity between principal return states the exact $p$-adic ultrametric $d_F(j,j')=\max(0,e-k-v_p(j'-j))\ln p$, from the position state when the upper-right entry is a unit modulo $p$ and from an adapted stabilizer state otherwise. When the first-digit period is even, the half-period is the sign at every depth and its Weil lift is spatial parity. The trace reads the layer at level $m$ through the quadratic form $\det$ at valuation $2m$, so for split and non-split clocks the return test by trace detects only level $\lceil e/2\rceil$, and for every clock it loses the sign, which a polarization of traces recovers. A reversor pairs eigenvectors into hidden qubits that the first-digit clock preserves, the hidden clock erases and no coarse Weyl operator sees. Digit entanglement is not a clock invariant, and the condition-number ladder of cyclic Weyl tomography is the same for every clock because it comes from the full group.
 
-For quadratic-phase reads, the ideal $(2\iota)$ controls the invertibility of the two-copy change of variables $T_\iota(u,v)=(u+\iota v,u-\iota v)$, and the involution decides whether ordinary or conjugate copies polarize. In odd-characteristic rings containing $\zeta_4$, two ordinary copies of a Gram phase state become an exact graph state $|a\rangle|Sa\rangle$, and the optimal read of a quadratic clock rises from order $2^{-m}$ in the number $m$ of field factors to a closed form that tends to one. In dyadic quotients the change of variables has a $2^n$-element kernel. For the invertible read we characterize zero conditional Fourier entropy by flat amplitudes and a compatible quadratic phase, and bound the entropy of nonuniform and tagged slices. The golden matrix links these finite phenomena to the real Mellin and theta transforms of $\mathbb Z[\varphi]$; at $p=109$ it is a split clock of period $54$ with $k=1$.
+For quadratic-phase reads, the ideal $(2\iota)$ controls the invertibility of the two-copy change of variables $T_\iota(u,v)=(u+\iota v,u-\iota v)$, and the involution decides whether ordinary or conjugate copies polarize. In odd-characteristic rings containing $\zeta_4$, two ordinary copies of a Gram phase state become an exact graph state $|a\rangle|Sa\rangle$, and the optimal read of a quadratic clock rises from order $2^{-m}$ in the number $m$ of field factors to a closed form that tends to one. In dyadic quotients the change of variables has a $2^n$-element kernel. For the invertible read we characterize zero conditional Fourier entropy by flat amplitudes and a compatible quadratic phase, and bound the entropy of nonuniform and tagged slices. The golden matrix links these finite phenomena to the real Mellin and theta transforms of $\mathbb Z[\varphi]$; at $p=109$ it is a split clock of period $54$ with $k=1$. On a centered grid of spacing $\sqrt{2\pi\hbar/N}$ the phase-aligned finite golden operators converge strongly to the real metaplectic operator, a centered Gaussian is reproduced up to the Ehrenfest time $\ln N/(2\ln\varphi^2)$, and the finite maps instead revive exactly after $h_pp^{\max(0,e-k_p)}$ steps at $N=p^e$.
 
 ## 1. Introduction
 
@@ -22,7 +22,7 @@ An observation is a map $q\colon X\to Y$ from a structured state space to a reco
 - **One fidelity law for every clock (Theorem 3.3, Corollary 3.4).** For every infinite-order $\gamma\in\mathrm{SL}_2(\mathbb Z)$ and odd $p$, the return states $U_\gamma^{hj}|\psi_0\rangle$ on $\mathbb C^{p^e}$ have fidelity $p^{-(e-s)}$ with $s=\min(e,k+v_p(j'-j))$, where $|\psi_0\rangle$ is the position state $|x\rangle$ when $\gamma_{12}\not\equiv0\pmod p$ (more generally, when the layer matrix has a unit upper-right entry) and an adapted stabilizer state $U_g|x\rangle$ otherwise. The law depends on $\gamma$ only through the first-digit period $h$ and the threshold $k$.
 - **The tower theorem (Theorem 4.1).** At an odd prime the reading of $\mathbb Z^2$ and its quantum lift at precision $p^e$ has the following structure. Finite-order symmetries are never hidden, and only $\pm I$ and reversors normalize a clock. Every infinite-order symmetry is a clock of one of three types, all obeying the law above. An even period puts the sign at every depth. The trace reads split and non-split clocks at doubled depth, and every clock without the sign. The hidden layers carry qubits.
 - **The linearization trichotomy (Lemma 5.1, Theorems 5.2 and 5.3).** The ideal $(2\iota)$ and the sign $-\iota\sigma(\iota)$ decide which two-copy or displaced read linearizes a quadratic phase, and an exact entropy criterion decides when the invertible read is deterministic.
-- **Two places of one unit (Section 6).** The golden matrix $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ gives hyperbolic dynamics, Mellin diagonalization and Hecke theta unfolding over $\mathbb R$, and the ultrametric clock of Corollary 3.4 at every odd prime.
+- **Two places of one unit (Section 6, Theorem 6.2).** The golden matrix $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ gives hyperbolic dynamics, Mellin diagonalization and Hecke theta unfolding over $\mathbb R$, and the ultrametric clock of Corollary 3.4 at every odd prime. The two are joined by a finite-to-continuum limit: the phase-aligned finite operators converge strongly to the real one, with a logarithmic window for a Gaussian, while the finite maps have exact revivals that the real flow lacks.
 
 ### 1.3 What Is New
 
@@ -30,9 +30,11 @@ The group-theoretic half of Sections 2–4 is classical, and Section 7 gives sou
 
 The two-copy read of Section 5 is an instance of a known technique. Cancelling a quadratic phase by combining copies with coefficients whose squares sum to zero goes back to Decker, Høyer, Ivanyos and Santha, and Allcock, Doriguello, Ivanyos and Santha use a square root of $-1$ in exactly this way to turn a qudit stabilizer state into its conjugate before Bell sampling. What Section 5 adds is the ring form, with the non-scalar $\zeta_4=X^{n/2}$ and the invertibility criterion $(2\iota)=R$, the exact coherent graph-state identity, the closed forms for the quadratic clock, the dyadic kernel, and the conditional-entropy characterization, whose zero-entropy class is the full-support stabilizer states of Gross subject to a compatibility condition with $\zeta_4$.
 
+Section 6 is classical analysis at the golden unit. Its one theorem, the continuum limit (Theorem 6.2), works in the finite approximations of Weyl systems of Digernes, Varadarajan and Varadhan, and its time window is the Ehrenfest time at which coherent states begin to spread under quantized hyperbolic maps (Bonechi and De Bièvre). What it adds is the golden statement with the phase alignment, a strongly convergent interpolation, and the comparison with the exact finite revival.
+
 ### 1.4 Layout and Companion Documents
 
-Section 2 proves the congruence dichotomy, Section 3 the fidelity law, the clock types and the sign level, and Section 4 the tower theorem with the trace coordinate, the hidden qubits, and two phenomena that are not statements about clocks. Section 5 proves the two-copy and displaced-read identities and the entropy characterization, and Section 6 compares the golden map at the real and finite places. Section 7 places each result in the literature. Appendix A maps every result to the long-form [proof note](../research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md), whose numbering this paper does not follow, and Appendix B lists the verification scripts in [verification/](verification/).
+Section 2 proves the congruence dichotomy, Section 3 the fidelity law, the clock types and the sign level, and Section 4 the tower theorem with the trace coordinate, the hidden qubits, and two phenomena that are not statements about clocks. Section 5 proves the two-copy and displaced-read identities and the entropy characterization, and Section 6 compares the golden map at the real and finite places and proves the finite-to-continuum limit. Section 7 places each result in the literature. Appendix A maps every result to the long-form [proof note](../research/papers/mathematics-of-hidden-information/golden-clock-fidelity-and-sl2-generation.md), whose numbering this paper does not follow, and Appendix B lists the verification scripts in [verification/](verification/).
 
 Two companion documents carry material that is not part of the proofs. [109 and the confluence primes](109-and-the-confluence-primes.md) explains why the prime 109 serves as the running example and defines the family of primes it belongs to. The cyclotomic companion evaluates Theorem 5.2 at the ML-KEM, ML-DSA and Falcon parameters, replays the Gram and entropy controls, and compares the reads of Section 5 with the class state of Anthropic's first lattice paper.
 
@@ -447,6 +449,16 @@ For the quantitative bound, each Fourier probability is at most $M^{-1}\|c_a\|_1
 
 For nonnegative untagged amplitudes, the only zero-entropy input is the uniform state. For a norm-tagged model, the lower bound applies whenever an active tag restricts the row support. The theorem concerns the specified invertible two-copy Fourier read at an odd modulus. A real-amplitude state given at dyadic precision falls under Regime III instead, and applying this read to it requires an explicit conversion to the odd-modulus phase model, which this paper does not supply. The comparison with the class state of Anthropic's first lattice paper, where this question arises, is in the cyclotomic companion.
 
+**Remark 5.4 (Graph mass and nonlinear deterministic reads).** Let $w_a=\Pr(\mathsf A=a)$ and $p_a(y)=\Pr(\mathsf Y=y\mid\mathsf A=a)$. For a proposed linear map $S$ the read lands on its graph with probability
+$$
+P_{\mathrm{graph}}(S)=\sum_a w_ap_a(Sa)\le\sum_a w_a\max_yp_a(y),
+$$
+which is one exactly when every active row is concentrated at $Sa$. Zero conditional entropy alone does not force a linear graph: for a general joint state whose rows are supported at $y=a^2$ with $a$ uniform in $\mathbb F_5$, the entropy is zero, but a line $a\mapsto sa$ meets the parabola only at $a=0$ and $a=s$, so the best linear graph has mass $2/5$. For two identical copies in Theorem 5.3 the structure is tighter. With $u=(a+b)/2$ and $v=-J(a-b)/2$, the zero-entropy phase $f(u)=\lambda(u)\beta(u,u/2)$ gives the row phase
+$$
+f(u)f(v)=\lambda\bigl((I-J)a/2\bigr)\,\lambda\bigl((I+J)b/2\bigr)\,\beta(a,b/2),
+$$
+so the Fourier label is an affine additive function of $a$. Over $\mathbb F_5$ with $J=2$, multiplying a Gram phase by $\chi(u)$ shifts the graph to $y=Sa+4$. The additive part need not be linear over the coefficient ring: in $\mathbb F_{25}$ with $J=2$ and $\chi$ the trace character to $\mathbb F_5$, the phase $f(u)=\chi(u^6)$ gives $y=a^5$, since the trace pairing makes Frobenius self-adjoint and the row phase is $\chi(a^5b)$. That graph is linear over $\mathbb F_5$ and not over $\mathbb F_{25}$. The homogeneous $R_q$-linear Gram graph of Theorem 5.2 has zero intercept and an $R_q$-linear label map, and once the graph law is known the spanning probability of Section 5.2 gives the chance that sampled inputs determine it.
+
 ## 6. The Golden Map at Real and Finite Places
 
 ### 6.1 The Golden Return Clock
@@ -481,7 +493,54 @@ $$
 $$
 Here the row sums of both $K$ and the absolute tridiagonal inverse are bounded by $(1+r_*)/(1-r_*)$. For positive integer gaps this gives $\kappa_2(K)\le\varphi^6$. [Golden-transform conditioning](../research/papers/mathematics-of-hidden-information/quantum-information-and-geometry.md#sharp-real-bounds-and-the-best-place-to-repair-a-gap)
 
-### 6.3 Golden Theta Unfolding
+### 6.3 Phase-Aligned Continuum Limit
+
+Fix $\hbar>0$. For odd $N$ use the finite Fourier transform $\mathcal F_N$ with kernel $N^{-1/2}e^{-2\pi imj/N}$ and the modular lens
+$$
+(\widehat L_N)_{jj}=e^{2\pi i(2^{-1}\bmod N)j^2/N}.
+$$
+Then $U_N=\mathcal F_N^\dagger\widehat L_N^{-1}\mathcal F_N\widehat L_N$ implements $C$ in the convention of Section 3. Set
+$$
+\Delta_N=\sqrt{2\pi\hbar/N},\qquad
+q_j=\Delta_N(j-N/2),\quad p_m=\Delta_N(m-N/2),\qquad
+L_N=N\Delta_N .
+$$
+The spacing decreases while the centered box grows, with $\hbar$ fixed. Let $I_N$ embed a vector as its cellwise constant amplitude divided by $\sqrt{\Delta_N}$ on the cells centered at $q_j$ and as zero outside them; its adjoint takes the scaled cell averages. Put $A_N=\operatorname{diag}((-1)^j)$ and $(F_{c,N})_{mj}=N^{-1/2}e^{-ip_mq_j/\hbar}$, and write $M_N(u)$ for multiplication by the sampled chirp $e^{iuq_j^2/(2\hbar)}$ or $e^{iup_m^2/(2\hbar)}$ in the relevant coordinate.
+
+**Theorem 6.2 (Continuum convergence and finite revivals).** With $\widetilde U_N=A_NU_NA_N$, the following hold.
+
+1. For each fixed integer $t$, $I_N\widetilde U_N^tI_N^\dagger$ converges strongly to $U(t)$ as odd $N$ tends to infinity. On a fixed Schwartz input the aligned sampled evolution has error $O_{f,t,M}(N^{-M})$ for every $M$, and the reconstructed $L^2$ error is $O_{f,t}(N^{-1/2})$.
+2. There is a continuous unitary interpolation $W_N(s)$ through all the integer ticks for which $I_NW_N(s)I_N^\dagger f\to U(s)f$ uniformly on compact real-time intervals for every $f\in L^2(\mathbb R)$.
+3. Let $\lambda=\varphi^2$ and take the centered minimum-uncertainty Gaussian with position and momentum variances $\hbar/2$. Define $t_*(N)=\ln N/(2\ln\lambda)$. For each $0<\eta<1$, the sampled error at integer times $0\le t\le(1-\eta)t_*(N)$ is bounded by a polynomial in $N$ times $e^{-cN^\eta}$ for some $c>0$, and the reconstructed error is $O(N^{-\eta/2})$ over this window. For $t\ge(1+\eta)t_*(N)$ the continuum state's position mass inside the box tends to zero as $N\to\infty$. Along $N=p^e$ the exact finite revival time is $h_pp^{\max(0,e-k_p)}$, while $U(t)$ has no nonzero projective period.
+
+*Proof.* Expanding the centered phase gives $F_{c,N}=e^{-i\pi N/2}A_N\mathcal F_NA_N$. Since $2^{-1}\equiv(N+1)/2\pmod N$ and $(-1)^{j^2}=(-1)^j$, expanding the centered square also gives $\widehat L_N=e^{-i\pi N/4}M_N(1)$. The scalar phases cancel in the four factors, giving the exact equality
+$$
+\widetilde U_N=F_{c,N}^\dagger M_N(-1)F_{c,N}M_N(1).
+$$
+The real-line product of these same four operators, with the $\hbar$-normalized Fourier transform $\mathcal F_\hbar$, implements $C$, and its integral kernel is the Fresnel kernel of Section 6.2 at $t=1$. For example, multiplying the two Fourier kernels with the intervening momentum chirp gives the free-propagation kernel $e^{-i\pi/4}(2\pi\hbar)^{-1/2}e^{i(x-y)^2/(2\hbar)}$, and the position chirp supplies the extra $e^{iy^2/(2\hbar)}$.
+
+For a Schwartz function let $(S_Nf)_j=\sqrt{\Delta_N}f(q_j)$. Each chirp commutes with sampling in its own coordinate. For a Fourier factor, extend the finite sum to the whole half-integer lattice and apply Poisson summation. The difference between the extended quadrature and $\mathcal F_\hbar f(p_m)$ is a sum of translated Fourier values at $p_m+\ell L_N$, $\ell\ne0$, with factors $(-1)^\ell$. On the retained grid $|p_m+\ell L_N|\ge(|\ell|-1/2)L_N$, and the omitted position samples satisfy the corresponding Schwartz tail bound. These two bounds, with arbitrarily many powers of decay and the factor $\sqrt{\Delta_N}$, give
+$$
+\|F_{c,N}S_Nf-S_N\mathcal F_\hbar f\|_{\ell^2}=O_{f,M}(N^{-M}).
+$$
+The adjoint Fourier step obeys the same estimate by the corresponding Poisson calculation. Chirps and Fourier transforms preserve the Schwartz class, and telescoping the finitely many unitary factors proves the fixed-tick sampled estimate, including negative ticks. On a fixed Schwartz input, replacing center samples by cell averages and reconstructing the continuum output each cost $O(\Delta_N)$ by the first-derivative bound and the Schwartz tail. Since $I_NWI_N^\dagger$ is a contraction for each finite unitary $W$, density gives the strong limit for all $L^2$ inputs. Each reconstructed finite operator has a nontrivial kernel, so its operator-norm distance from $U(t)$ is at least one, and the convergence is strong but not in norm.
+
+For a fractional part $r\in[0,1]$ put
+$$
+b=b_r,\qquad x=\frac{\sqrt5\tanh(s_0r/2)-1}{2},
+\qquad z=\frac{\sqrt5\tanh(s_0r/2)+1}{2}.
+$$
+The product of a lower shear of coefficient $x$, an upper shear of coefficient $b$ and a lower shear of coefficient $z$ equals $C^r$; for $r>0$ this follows from $x=(d_r-1)/b$ and $z=(a_r-1)/b$, with continuity at zero. Its finite implementation is
+$$
+V_N(r)=M_N(x)F_{c,N}^\dagger M_N(-b)F_{c,N}M_N(z),
+$$
+with endpoints $V_N(0)=I$ and $V_N(1)=\widetilde U_N$. For $s=k+r$ with $k=\lfloor s\rfloor$ put $W_N(s)=\widetilde U_N^kV_N(r)$. The corresponding real product is the metaplectic path from the identity. Uniformly bounded chirp strengths give uniform Schwartz seminorm bounds for the intermediate states when $s$ ranges over a compact interval, so the Poisson and cell estimates are uniform there, and the density argument applies again. The interpolation need only pass through the native integer ticks; its limiting composition law follows from convergence and the continuum group law.
+
+For the Gaussian, the covariance at tick $t$ is $(\hbar/2)C^t(C^t)^{\mathsf T}$. Intermediate Fourier and chirp factors transform it by fixed canonical matrices. In every such frame the two marginal widths and their reciprocals are bounded by constants times $\lambda^t$, and the position width at integer tick $t$ is bounded below by a positive constant times $\lambda^t$. Gaussian tails bound both the position truncation and the translated Fourier terms by polynomial factors times $e^{-cN/\lambda^{2t}}$, and telescoping over $O(\ln N)$ factors gives the sampled bound before $(1-\eta)t_*$. For reconstruction, the position derivative norm is bounded by a constant times $\lambda^t$ through the momentum variance, giving cell error $O(\Delta_N\lambda^t)=O(N^{-\eta/2})$ in this window. Beyond $(1+\eta)t_*$ the ratio of box width to continuum position width is $O(N^{-\eta/2})$, so the mass inside the box vanishes, and the outside mass alone forces the error of any reconstruction supported in the box to have limit inferior at least one. The finite revival follows from Corollary 3.4 and the scalar lift of the identity. A nonzero $t$ changes the unstable eigenvalue to $\lambda^t\ne1$, so covariance excludes a scalar real-line propagator. $\square$
+
+The window $t_*(N)=\ln N/(2\ln\lambda)$ is the Ehrenfest time $|\ln\hbar_{\mathrm{eff}}|/(2\gamma)$ with $\hbar_{\mathrm{eff}}\propto1/N$ and Lyapunov exponent $\gamma=\ln\lambda=s_0$, the time at which Bonechi and De Bièvre find coherent states begin to equidistribute under quantized hyperbolic toral automorphisms. At $N=109^e$ the window has order $e$, $t_*=e\ln109/(4\ln\varphi)$, while the exact finite revival time is $54\cdot109^{e-1}$. Both statements concern the same golden map and describe different time scales for the indicated preparation. The script `continuum_limit_check.py` checks the exact factorization, the covariance, the Gaussian error at integer and fractional times for $N$ from $51$ to $1601$, and the loss of agreement beyond $t_*$.
+
+### 6.4 Golden Theta Unfolding
 
 Let $K=\mathbb Q(\sqrt5)$, with $\bar\alpha$ the other embedding of $\alpha\in K$, and define
 $$
@@ -495,7 +554,7 @@ $$
 \qquad(\operatorname{Re}s>1).
 $$
 
-**Remark 6.2 (Archimedean and $p$-adic readings).** The same matrix $C$ has the following two place-by-place readings.
+**Remark 6.3 (Archimedean and $p$-adic readings).** The same matrix $C$ has the following two place-by-place readings.
 
 | Place | State space and transform | Dynamics of $C$ | Observable structure |
 |---|---|---|---|
@@ -536,9 +595,10 @@ A literature check on 2026-11-30 read the sources marked in the table and the re
 | Section 6.1 period law | known | Wall 1960; Chandra 2026, Remark 4.7 | none |
 | Section 6.2 | known | the linear canonical transform (Collins 1970; Moshinsky and Quesne 1971) and the Mellin transform | the golden parameters |
 | Remark 6.1 | known for uniform gaps; partial otherwise | Kac, Murdock and Szegő 1953, (1.11) | irregular gaps |
-| Section 6.3 | known | Hecke 1917, restated in Yamamoto 2008, (1.0.2) | none |
+| Theorem 6.2 | known in substance | finite approximations of Weyl systems on the grid of spacing $\sqrt{2\pi\hbar/N}$ converge to the Schrödinger representation (Digernes, Varadarajan and Varadhan 1994); the window $t_*$ is the Ehrenfest time at which coherent states begin to equidistribute under quantized hyperbolic toral automorphisms (Bonechi and De Bièvre 2000), and wave-packet and observable propagation stay accurate up to Ehrenfest times (Hagedorn and Joye 2000; Bouzouina and Robert 2002) | the golden statement with the phase alignment $A_N$, the strongly convergent interpolation, the Gaussian window bounds, and the comparison with the exact finite revival |
+| Section 6.4 | known | Hecke 1917, restated in Yamamoto 2008, (1.0.2) | none |
 
-The precision filtration of Section 2 therefore rests on Minkowski's theorem, the uniformity of congruence subgroups, and the behaviour of $p$-th powers on unit filtrations of local fields. The quantized cat map and its finite Weil representation go back to Hannay and Berry and were studied at prime powers by Kurlberg and Rudnick, Kelmer, and Olofsson, where the questions are equidistribution and sup norms of Hecke eigenfunctions rather than return-time fidelities. Section 5 is an instance of the copy-combining technique of Decker, Høyer, Ivanyos and Santha and of Allcock, Doriguello, Ivanyos and Santha. The NIST moduli 3329, 8380417 and 12289 are all $1$ modulo $4$, so a scalar square root of $-1$ already exists there and their Corollary 44 applies directly; the ring form with $\zeta_4=X^{n/2}$ matters when $q\equiv3\pmod4$ and $n\ge2$. Section 6 is classical analysis evaluated at the golden unit.
+The precision filtration of Section 2 therefore rests on Minkowski's theorem, the uniformity of congruence subgroups, and the behaviour of $p$-th powers on unit filtrations of local fields. The quantized cat map and its finite Weil representation go back to Hannay and Berry and were studied at prime powers by Kurlberg and Rudnick, Kelmer, and Olofsson, where the questions are equidistribution and sup norms of Hecke eigenfunctions rather than return-time fidelities. Section 5 is an instance of the copy-combining technique of Decker, Høyer, Ivanyos and Santha and of Allcock, Doriguello, Ivanyos and Santha. The NIST moduli 3329, 8380417 and 12289 are all $1$ modulo $4$, so a scalar square root of $-1$ already exists there and their Corollary 44 applies directly; the ring form with $\zeta_4=X^{n/2}$ matters when $q\equiv3\pmod4$ and $n\ge2$. Section 6 is classical analysis evaluated at the golden unit, and Theorem 6.2 sits inside the finite-approximation and Ehrenfest-time literature. For Theorem 6.2 the check read only the abstracts and secondary descriptions of Digernes, Varadarajan and Varadhan 1994, Bonechi and De Bièvre 2000, Hagedorn and Joye 2000, and Bouzouina and Robert 2002, so a closer statement of the golden case may exist.
 
 The verdict "not found" for Theorem 3.3 is conditional. The check could not read Hannay and Berry 1980, Knabe 1990, Keating 1991, Percival and Vivaldi 1987, Cliff, McNeilly and Szechtman 2000, Keating and Mezzadri 2000, or Olofsson 2009, which treats Hecke eigenfunctions modulo prime powers and is the most likely place for prior statements about prime-power return structure. Theorem 3.3 follows in a few lines from Lemma 3.2 and Lemma 2.1, so it may be folklore.
 
@@ -574,25 +634,30 @@ The long-form [proof note](../research/papers/mathematics-of-hidden-information/
 | Lemma 5.1 | not in the note | Lemma 4.1 | cyclotomic companion |
 | Theorem 5.2 | not in the note | Theorem 4.2 | cyclotomic companion |
 | Theorem 5.3 | not in the note | Theorem 4.4 | cyclotomic companion |
+| Remark 5.4 | not in the note | not present | |
 | §6.1 generation statement | Theorem 5.9 | §5.1 | `golden_clock_fidelity_check.py` |
 | Remark 6.1 | not in the note (quantum-information note, golden-transform conditioning) | §3.3 | |
 | §6.2 | not in the note | §5.2 | |
-| §6.3 | not in the note | §5.3 | |
-| Remark 6.2 | not in the note | Remark 5.2 | |
+| Theorem 6.2 | not in the note | not present | `continuum_limit_check.py` |
+| §6.4 | not in the note | §5.3 | |
+| Remark 6.3 | not in the note | Remark 5.2 | |
+
+The `standalone-papers` branch (commit `71026e8`) carries a shorter version of this paper that keeps the earlier draft's numbering and adds two results. Its Theorem 3.2, Corollary 3.7 and Corollary 3.11 are Theorem 3.3, Corollary 3.4 and Corollary 3.9 here; its Lemma 4.1 and Theorems 4.2 and 4.4 are Lemma 5.1 and Theorems 5.2 and 5.3; its Section 4.5 is Remark 5.4; its Theorem 5.1, the continuum limit, is Theorem 6.2; and its Remark 5.2 is Remark 6.3. It states the clock types and the sign level of Section 3.3 in prose, and it does not contain the tower theorem of Section 4, the literature table or the references.
 
 ## Appendix B. Verification
 
-The scripts in [verification/](verification/) check Sections 2–4 and 6.1 numerically and in exact arithmetic. They need only `numpy` and `sympy` and are run from `verification/`; `tower_extensions_check.py` imports `symmetry_survival_check.py`. The runtimes are from one sequential run on 2026-11-30 on an Apple M3 Pro laptop with Python 3.10.14, numpy 2.1.1 and sympy 1.14.0, and every script reported that all checks passed.
+The scripts in [verification/](verification/) check Sections 2–4, 6.1 and 6.3 numerically and in exact arithmetic. They need only `numpy` and `sympy` and are run from `verification/`; `tower_extensions_check.py` imports `symmetry_survival_check.py`. The runtimes are from one sequential run on 2026-11-30 on an Apple M3 Pro laptop with Python 3.10.14, numpy 2.1.1 and sympy 1.14.0, and every script reported that all checks passed.
 
 | Script | What it checks | Runtime |
 |---|---|---|
 | [symmetry_survival_check.py](verification/symmetry_survival_check.py) | Theorem 2.2 on automorphism groups of definite lattices; Theorem 2.3 on integer matrices; Corollary 2.4 for the golden form; Lemma 3.1 covariance; Theorem 3.3 against dense covariant unitaries for split, null and non-split clocks, including the cases $A_{12}\equiv0$ and their adapted start; Theorems 3.5 and 3.6, with $U^{N_e/2}=c\,\Pi$ and the conserved $W(0,0)$; Theorem 4.1(1) | 59.3 s |
 | [golden_clock_fidelity_check.py](verification/golden_clock_fidelity_check.py) | the position law; Corollary 3.4 at $109$ and $109^2$; Proposition 3.7, Theorem 3.8 and Corollary 3.9 at 109; the generation statement of Section 6.1 and its analogues at 29, 41, 61, 89, 101 | 40.6 s |
 | [tower_extensions_check.py](verification/tower_extensions_check.py) | Lemma 4.2, Theorem 4.3 (including the polarization of part 6), Proposition 4.4, Lemma 4.5, Theorem 4.6 (qubit planes and the multiplicity $(p-1)p^{k-1}/h$ on dense operators), Propositions 4.7 and 4.8 (Schmidt spectra at $109^2$), and Theorem 4.9 (frame spectra and orbit counts) | 34.6 s |
+| [continuum_limit_check.py](verification/continuum_limit_check.py) | Theorem 6.2: the exact factorization $\widetilde U_N=F_{c,N}^\dagger M_N(-1)F_{c,N}M_N(1)$, Weyl covariance of $U_N$, $V_N(0)=I$ and $V_N(1)=\widetilde U_N$, and the Gaussian error against the Fresnel kernel with no fitted phase, at integer times $1$–$5$ and fractional times $0.5,1.5,2.25$ for odd $N$ from $51$ to $1601$; the error falls below $10^{-11}$ at $N=1601$ for $t\le2$ and stays above $0.5$ at $t=5>t_*$ | 2.4 s |
 
 In addition, [confluence_clock_data.py](verification/confluence_clock_data.py), the script of the confluence note, checks the golden trace data quoted in Sections 4.1 and 6.1 ($\operatorname{tr}C^{55}\equiv7088\pmod{109^2}$ and the leading trace digit $82$ of $C^{54}$) and the clock data $h_p$, $k_p$ and the sign at the first confluence primes, in 0.4 s.
 
-Section 5 and Proposition 2.5 are checked by the experiments of the cyclotomic companion in [cyclotomic/](cyclotomic/) (`run_all.py`, receipts in `cyclotomic/receipts/`), and six of their algebraic components are formalized in [cyclotomic/lean/](cyclotomic/lean/). Those files are carried over unchanged from the `master` branch and were not re-run for this version. The numerical values quoted in Sections 3.4 and 5.2 ($P_1$, $P_2$, $P_4$ at 109 and $P_2$ at 7) are evaluations of the closed forms of Corollary 3.9.
+Section 5 and Proposition 2.5 are checked by the experiments of the cyclotomic companion in [cyclotomic/](cyclotomic/) (`run_all.py`, receipts in `cyclotomic/receipts/`), and six of their algebraic components are formalized in [cyclotomic/lean/](cyclotomic/lean/). Those files come from the `master` branch, with the manuscript and README taken from the `standalone-papers` branch (commit `71026e8`), whose versions are newer; the experiments were not re-run for this version. The numerical values quoted in Sections 3.4 and 5.2 ($P_1$, $P_2$, $P_4$ at 109 and $P_2$ at 7) are evaluations of the closed forms of Corollary 3.9.
 
 ## References
 
@@ -603,10 +668,13 @@ Section 5 and Proposition 2.5 are checked by the experiments of the cyclotomic c
 - M. Baake, "Reversing symmetry groups of cat maps", arXiv:math/9911061 (1999).
 - M. Ban, K. Kurokawa, R. Momose, O. Hirota, "Optimum measurements for discrimination among symmetric quantum states and parameter estimation", *Int. J. Theor. Phys.* 36 (1997) 1269–1288.
 - W. J. Bates, "A wavefront shearing interferometer", *Proc. Phys. Soc.* 59 (1947) 940–950.
+- F. Bonechi, S. De Bièvre, "Exponential mixing and $|\ln\hbar|$ time scales in quantized hyperbolic maps on the torus", *Comm. Math. Phys.* 211 (2000) 659–686, arXiv:chao-dyn/9910014.
+- A. Bouzouina, D. Robert, "Uniform semiclassical estimates for the propagation of quantum observables", *Duke Math. J.* 111 (2002) 223–252.
 - A. Chandra, "Arithmetic landscape functions for the discrete cat map", arXiv:2607.24857 (2026), Lemma 4.3 and Remark 4.7.
 - G. Cliff, D. McNeilly, F. Szechtman, "Weil representations of symplectic groups over rings", *J. London Math. Soc.* (2) 62 (2000) 423–436.
 - S. A. Collins, "Lens-system diffraction integral written in terms of matrix optics", *J. Opt. Soc. Am.* 60 (1970) 1168–1177.
 - T. Decker, P. Høyer, G. Ivanyos, M. Santha, "Polynomial time quantum algorithms for certain bivariate hidden polynomial problems", *Quantum Inf. Comput.* 14 (2014) 790–806, arXiv:1305.1543.
+- T. Digernes, V. S. Varadarajan, S. R. S. Varadhan, "Finite approximations to quantum systems", *Rev. Math. Phys.* 6 (1994) 621–648.
 - J. D. Dixon, M. P. F. du Sautoy, A. Mann, D. Segal, *Analytic Pro-$p$ Groups*, 2nd ed., Cambridge University Press, 1999.
 - L. Dornhoff, *Group Representation Theory, Part A*, Marcel Dekker, 1971, Theorem 38.1.
 - Y. C. Eldar, G. D. Forney, "On quantum detection and the square-root measurement", *IEEE Trans. Inf. Theory* 47 (2001) 858–872.
@@ -614,6 +682,7 @@ Section 5 and Proposition 2.5 are checked by the experiments of the cyclotomic c
 - I. B. Fesenko, S. V. Vostokov, *Local Fields and Their Extensions*, 2nd ed., American Mathematical Society, 2002, Ch. I, (5.7).
 - D. Gross, "Hudson's theorem for finite-dimensional quantum systems", *J. Math. Phys.* 47 (2006) 122107, arXiv:quant-ph/0602001.
 - D. Gross, S. Nezami, M. Walter, "Schur–Weyl duality for the Clifford group with applications: property testing, a robust Hudson theorem, and de Finetti representations", *Comm. Math. Phys.* 385 (2021) 1325–1393.
+- G. A. Hagedorn, A. Joye, "Exponentially accurate semiclassical dynamics: propagation, localization, Ehrenfest times, scattering, and more general states", *Ann. Henri Poincaré* 1 (2000) 837–883, arXiv:math-ph/9911036.
 - J. H. Hannay, M. V. Berry, "Quantization of linear maps on a torus — Fresnel diffraction by a periodic grating", *Physica D* 1 (1980) 267–290.
 - E. Hecke, "Über die Kroneckersche Grenzformel für reelle quadratische Körper und die Klassenzahl relativ-Abelscher Körper", 1917, in *Mathematische Werke*, 198–207.
 - R. Howe, "On the character of Weil's representation", *Trans. Amer. Math. Soc.* 177 (1973) 287–298.
