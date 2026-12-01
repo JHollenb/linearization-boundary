@@ -33,9 +33,11 @@ A center calculation explains which ambiguities disappear when rank changes. Com
 For the golden matrix $C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, $C^3=8C-3I$ gives order three modulo 2 and a first scalar return $(1+2^{e-1})I$ at $3\cdot2^{e-3}$ for $e\ge3$. To see the depth dependence, write $C^{3j}=aI+bC$. Squaring changes $b$ to $b(2a+3b)$ and raises its valuation by one when $a$ is odd and $8\mid b$. Odd powers preserve this valuation, since their leading off-diagonal coefficient is multiplied by an odd integer. Thus the scalar return first occurs when $v_2(b)\ge e$. It is the indicated half-turn because $C^3=I+4D$ with $D\equiv I\pmod2$, so each successive square raises its leading level by one. The first identity return is twice as late. [Depth and matrix-order checks](receipts/SUMMARY.md#2-special-linear-congruence-towers)
 
 A related threshold occurs in the local cyclotomic tower. Let $\pi=1-\zeta_{2^k}$ and $d=v_\pi(2)=2^{k-1}$. For principal congruence subgroups of $\mathrm{SL}_r$ in the completion at $\pi$, $\Gamma_m/\Gamma_{m+1}$ identifies with $\mathfrak{sl}_r(\mathbb F_2)$ through the leading coefficient. A trace-zero residue lifts by correcting one row of its lift by the inverse determinant at level $m+1$. In
+
 $$
 (I+\pi^m A)^2=I+2\pi^m A+\pi^{2m}A^2
 $$
+
 the last term lies above the first nonzero linear layer for $m\ge d+1$. Squaring then sends $\Gamma_m/\Gamma_{m+1}$ isomorphically to $\Gamma_{m+d}/\Gamma_{m+d+1}$ by multiplication by the residue of $2/\pi^d$. At $m=d$ both terms contribute to the same layer. The checked thresholds for $k=2,3,4$ are $3,5,9$. The quotient $\Gamma_m/\Gamma_{m+d}$ contains $d$ adjacent layers and has order $2^{d(r^2-1)}$. [Ramified lifting receipt](receipts/exp2_slr_congruence_tower.json)
 
 ## 3. Two Relative Norm Reads in the Maximal Real Tower
@@ -43,10 +45,12 @@ the last term lies above the first nonzero linear layer for $m\ge d+1$. Squaring
 Paper 1 develops the maximal real tower $\mathcal O_N=\mathbb Z[\zeta_{4N}+\zeta_{4N}^{-1}]$ in §15 and uses restriction of scalars for the recursive lattice step in §23. Put $\theta_j=\zeta_{4N}^{\,j}+\zeta_{4N}^{-j}$ for $j\ge1$ and $\theta_0=1$. The fixtures at $N=2,4,8$ reproduce the normalized trace diagonal $(1,2,\ldots,2)$, its dual basis, and the norm-two prime $(2-\theta_1)$. They also check the minimal polynomials of $\theta_1$ by the Chebyshev identity used in Lemma 15.3. [Paper 1, §§15 and 23](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) · [Exact trace and prime checks](receipts/exp9_maximal_real_tower.json)
 
 The extension is an extra read in the same fields. Write $\tau$ for the involution of the relative step, so $\tau(\theta_1)=-\theta_1$ and $\theta_1^2=2+\theta_2$. A nonzero known offset $h$ gives the displaced norm read
+
 $$
 B_h(x)=N_{\mathrm{rel}}(x+h)-N_{\mathrm{rel}}(x)-N_{\mathrm{rel}}(h)
       =\operatorname{Tr}_{\mathrm{rel}}(x\tau(h)).
 $$
+
 If $x\tau(h)=a+\theta_1b$, the pair $(h,\theta_1 h)$ returns $(2a,-2(2+\theta_2)b)$. Both relative coordinates are determined in the fraction field, and a single read has integral kernel $\mathcal O_N\cap h\,E_{N/2}\theta_1$, where $E_{N/2}$ is the lower fraction field. This is the concrete displaced polarization law of the main paper (Lemma 5.1 and Section 5.3). All 68 scalar cases in the three real fields reconstruct exactly. [Displaced polarization proof](../linearization-boundary-paper.md#53-conjugate-pairs-and-displaced-quadrature) · [Maximal real fixtures](receipts/SUMMARY.md#9-maximal-real-subfield-tower)
 
 The relative cyclotomic extension with trace-zero coordinate $X$ gives the analogous pair $(h,Xh)$. The first read vanishes in 36 of 192 scalar fixtures, and the pair reconstructs all 192. The trace-dual lattice of the relative different gives the precision bound used for the modular Gram checks. The associated Fourier-shell experiment gives a concrete comparison between refining one embedding and adding a conjugate read. On the chosen 80-mode octic shell modulo $17^e$, one embedding at $e=3$ has rank 72 and two embeddings at $e=2$ have rank 80. These ranks concern the selected finite modes. The two-offset recovery is a statement about explicit norm reads, while the recursive lattice algorithm in Paper 1 uses the canonical filtration. [Relative descent and shell receipts](receipts/exp3_dyadic_descent.json)
