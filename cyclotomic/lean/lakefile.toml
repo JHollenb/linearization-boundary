@@ -1,0 +1,5 @@
+name = "linearization_boundary"
+defaultTargets = ["LinearizationBoundary"]
+
+[[lean_lib]]
+name = "LinearizationBoundary"
