@@ -5,14 +5,14 @@
 Let $G=R_q^r$, $M=|G|$, and use the unitary additive Fourier transform. For odd $q$, $T_{\zeta_4}$ is a permutation. For every first-register outcome $a$ of positive probability, the normalized second-register slice is proportional to
 
 $$
-c_a(b)\ \propto\ \Psi((a+b)/2)\,\Psi((a-b)/(2\zeta_4)).
+c_a(b)\ \propto\ \Psi((a+b)/2)\\,\Psi((a-b)/(2\zeta_4)).
 $$
 
-Set $p_a(y)=|\widehat c_a(y)|^2$. Shannon entropy dominates collision entropy by Jensen's inequality for $-\log_2$, and $\sum_y p_a(y)^2\le\max_y p_a(y)$. The triangle inequality bounds each Fourier amplitude by $\|c_a\|_1/\sqrt M$. Therefore
+Set $p_a(y)=|\widehat c_a(y)|^2$. Shannon entropy dominates collision entropy by Jensen's inequality for $-\log_2$, and $\sum_y p_a(y)^2\le\max_y p_a(y)$. The triangle inequality bounds each Fourier amplitude by $\\|c_a\\|_1/\sqrt M$. Therefore
 
 $$
 H_1(p_a)\ge H_2(p_a)\ge H_\infty(p_a)\ge
-\log_2 M-2\log_2\|c_a\|_1 .
+\log_2 M-2\log_2\\|c_a\\|_1 .
 $$
 
 For $C_a(d)=\sum_b c_a(b+d)\overline{c_a(b)}$, the Fourier transform of the periodic autocorrelation is the squared Fourier magnitude, with the unitary normalization factor $\sqrt M$. Plancherel gives
@@ -29,17 +29,17 @@ Writing this as a four-index sum requires conjugating the second correlation fac
 
 $$
 H_1(p_a)\ge\sum_t w_t H_1(|\widehat c_{a,t}|^2)\ge
-\sum_t w_t\bigl(\log_2 M-2\log_2\|c_{a,t}\|_1\bigr)
+\sum_t w_t\bigl(\log_2 M-2\log_2\\|c_{a,t}\\|_1\bigr)
 \ge\sum_t w_t\log_2(M/S_t).
 $$
 
 The corresponding bound valid at the end of the full entropy chain for a mixture is
 
 $$
-H_\infty(p_a)\ge-\log_2\!\left(M^{-1}\sum_t w_t\|c_{a,t}\|_1^2\right).
+H_\infty(p_a)\ge-\log_2\\!\left(M^{-1}\sum_t w_t\\|c_{a,t}\\|_1^2\right).
 $$
 
-The Gaussian envelopes used here have constant magnitude within each squared-norm sector, giving $\|c_{a,t}\|_1^2=S_t$.
+The Gaussian envelopes used here have constant magnitude within each squared-norm sector, giving $\\|c_{a,t}\\|_1^2=S_t$.
 
 The phase and untagged Gaussian calculations factor exactly into one-coordinate transforms. The tagged sweeps at rank one and at rank two for $q=3,5$ cover every $a$ using signed-permutation orbits. The tagged rank-two panels for $q=13,17$ report the exact $a=0$ slice. In particular, $q=17,r=2$ has $M=83{,}521$ and $6{,}975{,}757{,}441$ two-copy coordinates, so the central-slice table entry is a conditional observation. In the odd split cases, $\mathbb F_q[i]$ denotes a quotient algebra, and the two names supplied for modulus 5 denote the same ring. At dyadic moduli the nontrivial kernel obstructs the proposed basis permutation, independently of the input amplitudes. [Full entropy and residual tables](receipts/SUMMARY.md#10-conditional-fourier-entropy) · [Receipt](receipts/exp10_entropy_barrier.json)
 
@@ -65,7 +65,7 @@ $(5,2)$ & $1.0250965\times10^{-15}$ \\
 \end{tabular}
 ```
 
-**Untagged Gaussian.** $L=\log_2 M-2\log_2\|c_a\|_1$.
+**Untagged Gaussian.** $L=\log_2 M-2\log_2\\|c_a\\|_1$.
 
 ```latex
 \begin{longtable}{lrrrrr}
@@ -222,7 +222,7 @@ The dependency-free [Lean project](lean/lakefile.toml) built with Lean 4.26.0 an
 | `two_copy_gram_identity` | Over a commutative ring, the symmetric finite matrix sum cancels both cross terms. Taking the full index list gives the rank $r$ form. |
 | `two_copy_map_invertible_iff_unit` | The scalar block determinant is $-2\zeta_4$ and a supplied inverse of 2 gives the two-sided coordinatewise inverse. The scalar surjectivity converse is proved separately. |
 | `dyadic_kernel_characterization` | $T_{\zeta_4}(u,v)=0$ exactly when $2v=0$ and $u=-\zeta_4v$. The coefficient-choice theorem and exact duplicate-free enumeration give $2^n$ choices for $n$ coefficients. |
-| `ramified_squaring_threshold` | $2m>d+m$ is equivalent to $m\ge d+1$. |
+| `ramified_squaring_threshold` | $2m\gt d+m$ is equivalent to $m\ge d+1$. |
 | `ultrametric_log_fidelity` | At depth $e-k$, the clipped-divisibility distance is symmetric, has zero diagonal, and satisfies the strong triangle inequality. Its valuation recognizes every divisibility cut up to the depth. |
 | `maximal_real_quadrature_identity` | A ring involution fixing $a,b$ and negating $\theta_1$ yields reads $2a$ and $-2(2+\theta_2)b$. |
 
